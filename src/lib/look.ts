@@ -1,3 +1,4 @@
 import type { Model } from '@/data/catalog';
-import { familyCard, finishCard } from '@/media';
-export const modelImage = (m: Model) => (m.finish ? finishCard[m.finish] : familyCard[m.family]);
+import { finishCard } from '@/media';
+import { bodyCard } from '@/media/bodies';
+export const modelImage = (m: Model) => (m.finish ? finishCard[m.finish] : bodyCard[m.body!]);

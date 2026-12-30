@@ -30,8 +30,8 @@ export const nav = [
 
 export const footerNav = [
   { title: 'Hitachi range', links: [
-    { href: '/air-conditioners/signature', label: 'Signature Series' }, { href: '/air-conditioners/toushi-plus', label: 'Toushi+' }, { href: '/air-conditioners/senpai', label: 'Senpai' },
-    { href: '/air-conditioners/kaze-plus', label: 'Kaze Plus' }, { href: '/air-conditioners/cassette-inverter', label: 'Cassette Inverter' }, { href: '/business#sidesmart', label: 'air365 SideSmart' }] },
+    { href: '/air-conditioners/signature', label: 'Signature Series' }, { href: '/air-conditioners/sumo', label: 'Sumo' }, { href: '/air-conditioners/yoshi', label: 'Yoshi' }, { href: '/air-conditioners/izen', label: 'iZen' }, { href: '/air-conditioners/toushi-plus', label: 'Toushi+' },
+    { href: '/air-conditioners?type=window', label: 'Window ACs' }, { href: '/air-conditioners?type=cassette', label: 'Cassettes' }, { href: '/business/toushi-pro', label: 'Ducted systems' }, { href: '/business/air365-max', label: 'air365 Max VRF' }] },
   { title: 'Choose', links: [
     { href: '/size-finder', label: 'Find your size' }, { href: '/compare', label: 'Compare models' }, { href: '/technology', label: 'Technology' }, { href: '/features', label: 'Features' }, { href: '/aircloud-go', label: 'airCloud Go app' }] },
   { title: 'Swipetrend', links: [

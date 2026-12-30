@@ -4,6 +4,7 @@ import { Canvas } from '@react-three/fiber';
 import { Environment, OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
 import type { Finish } from '@/data/catalog';
+import { Body } from './Body';
 import { Unit } from './Unit';
 
 /** Painted wall with roller texture and the soft darkening a wall-mounted box leaves around itself. */
@@ -33,13 +34,13 @@ function Wall({ dark }: { dark: boolean }) {
 const LAMP = [[0, 0, 0], [0.28, 0.1, 0.1], [-0.24, 0.16, -0.1], [0.06, -0.26, 0.16], [-0.1, 0.3, 0.1]] as const;
 
 /** Drag-to-turn view of the indoor unit on its wall. Vertical swipes still scroll the page. */
-export default function Viewer({ finish, width, still, onReady }: { finish: Finish | 'white'; width: number; still: boolean; onReady: () => void }) {
+export default function Viewer({ finish, width, still, body, onReady }: { finish: Finish | 'white'; width: number; still: boolean; body?: string; onReady: () => void }) {
   return (
     <Canvas shadows dpr={[1, 1.5]} frameloop="demand" resize={{ scroll: false }} camera={{ fov: 26, position: [-0.85, -0.12, 2.5], near: 0.1, far: 14 }} gl={{ toneMapping: THREE.AgXToneMapping, toneMappingExposure: 1.5 }} aria-hidden="true">
       <Suspense fallback={null}>
         {LAMP.map((o, i) => <directionalLight key={i} position={[-2.1 + o[0], 2.3 + o[1], 2.1 + o[2]]} intensity={3.1 / LAMP.length} color="#fff1df" castShadow shadow-mapSize={[1024, 1024]} shadow-radius={5} shadow-bias={-0.0004} shadow-normalBias={0.004} shadow-camera-left={-1.1} shadow-camera-right={1.1} shadow-camera-top={0.9} shadow-camera-bottom={-0.9} shadow-camera-near={0.5} shadow-camera-far={7} />)}
         <Wall dark={finish === 'grey'} />
-        <group scale={[width / 950, 1, 1]}><Unit finish={finish} digits={24} still={still} /></group>
+        {body ? <Body id={body} /> : <group scale={[width / 950, 1, 1]}><Unit finish={finish} digits={24} still={still} /></group>}
         <Environment files="/room.hdr" environmentIntensity={0.55} />
         <Ready onReady={onReady} />
         <OrbitControls target={[0, 0.1, 0.05]} enableZoom={false} enablePan={false} minAzimuthAngle={-1.05} maxAzimuthAngle={1.05} minPolarAngle={1.25} maxPolarAngle={2.1} rotateSpeed={0.6} />

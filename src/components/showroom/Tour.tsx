@@ -6,6 +6,7 @@ import { spotById, stopById, stops, type Spot } from '@/data/showroom';
 import interior from '@/media/store-interior.webp';
 import { Btn } from '@/components/ui';
 import { useMounted, useReducedMotion, useWebGL } from '@/lib/hooks';
+import { Safe3D } from '@/components/three/Safe3D';
 import type { View } from './Panorama';
 import './tour.css';
 
@@ -94,7 +95,7 @@ export function Tour() {
       {spot && (
         <aside ref={panel} className="tour__panel" tabIndex={-1} aria-label={spot.title}>
           <button type="button" className="tour__x" onClick={() => { setSpot(null); opener.current?.focus({ preventScroll: true }); }} aria-label="Close">×</button>
-          {spot.view && gl && <div className="tour__ac"><Viewer key={spot.id} finish={spot.view.finish} width={spot.view.width} still={reduced} onReady={() => {}} /><span>Drag to turn it</span></div>}
+          {spot.view && gl && <div className="tour__ac"><Safe3D key={spot.id} onFail={() => setSpot({ ...spot, view: undefined })}><Viewer finish={spot.view.finish} width={spot.view.width} still={reduced} onReady={() => {}} /></Safe3D><span>Drag to turn it</span></div>}
           <h2 className="d3">{spot.title}</h2><p className="muted">{spot.body}</p>
           <div className="btns">{spot.links.map(([l, h], i) => <Btn key={h} href={h} small variant={i ? 'line' : 'brand'}>{l}</Btn>)}{spot.view && <Btn href="/contact?topic=quote" small variant="line">Get a quote</Btn>}</div>
         </aside>

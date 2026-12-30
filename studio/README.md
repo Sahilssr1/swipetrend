@@ -16,6 +16,8 @@ python env.py                          # out/room.hdr, the room it reflects
 python export.py                       # writes src/media/*.webp
 ```
 
+Catalogue units: `python catalogue.py` writes the model data; `python bodies.py web all` makes `web/*.glb` with baked shade; `python bodies.py card all 1400 1000 72` makes the pictures (needs `hit.ttf`, Archivo expanded bold, beside it); `python bodies_publish.py` puts them in the site. Compress the GLBs with the meshopt command below into `public/ac3d`. `python rooms.py izen 2000 1250 72` renders the room scenes (izen, yoshi, maxroof).
+
 The store walk-through lives in `showroom/`: put four TTFs there first (`hit` Archivo expanded bold, `air` Open Sans bold, `body` Open Sans, `script` Dancing Script), then `python shop.py a 800 32` (test views a, b, c, d), `python shop.py p-wall 6144 26` (one 360° picture, about 20 minutes on 4 cores) and `python publish.py`.
 
 The hero camera in `plate.py` and `src/data/plates.ts` must match: the live air and digits are drawn over the photograph from the same position.

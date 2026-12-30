@@ -2,7 +2,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState, type CSSProperties } from 'react';
-import { airThrow, models } from '@/data/catalog';
+import { airThrow, isCassette, isWindow, models } from '@/data/catalog';
 import { front } from '@/media';
 import { Ref } from '@/components/ui';
 import './scale.css';
@@ -21,7 +21,7 @@ export function ToScale({ note }: { note: number }) {
   const [i, setI] = useState(1);
   const u = units[i];
   const win = u.id === 'window';
-  const count = models.filter(m => (win ? m.family === 'kaze-plus' : m.dims[0] === u.w && m.family !== 'cassette-inverter')).length;
+  const count = models.filter(m => (win ? isWindow(m) : m.dims?.[0] === u.w && !isCassette(m))).length;
   const reach = airThrow[u.w];
   const top = VH - u.top - u.h;
   const fade = (on: boolean): CSSProperties => ({ opacity: on ? 1 : 0, transition: 'opacity .4s' });

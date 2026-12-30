@@ -3,7 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { families, familyById, modelsOf } from '@/data/catalog';
-import { familyCard, familyScene, scenes } from '@/media';
+import { familyCard, familyScene } from '@/media';
 import { ProductView, View } from '@/components/product/ProductView';
 import { Arrow, Notes, Out, Ref } from '@/components/ui';
 import { JsonLd } from '@/components/ui/JsonLd';
@@ -25,8 +25,8 @@ export default async function Page({ params }: Props) {
   const list = modelsOf(f.id);
   const ids: NoteId[] = ['energy', 'throw', ...f.highlights.flatMap(h => (h.note && h.note !== 'throw' ? [h.note] : []))];
   const n = (id: NoteId) => ids.indexOf(id) + 1;
-  const scene = f.id === 'senpai' ? { img: scenes.heat, alt: 'Outdoor unit on a sunlit terracotta wall' } : familyScene[f.id];
-  const others = families.filter(x => x.id !== f.id).slice(0, 4);
+  const scene = familyScene[f.id];
+  const others = [...families.filter(x => x.id !== f.id && x.kind === f.kind), ...families.filter(x => x.kind !== f.kind)].slice(0, 4);
   return (
     <>
       <JsonLd data={crumbs([['Home', '/'], ['Air conditioners', '/air-conditioners'], [f.name, `/air-conditioners/${f.id}`]])} />
@@ -43,7 +43,7 @@ export default async function Page({ params }: Props) {
       </section>
       <div className="scene"><Image src={scene.img} alt={scene.alt} fill sizes="100vw" placeholder="blur" /></div>
       <section className="sec" aria-labelledby="more-title"><div className="wrap">
-        <div className="head-row"><h2 id="more-title" className="d2"><Words>Look around</Words></h2><p className="lead">Specifications come from the <Out href={f.source}>official {f.name} page</Out>.</p></div>
+        <div className="head-row"><h2 id="more-title" className="d2"><Words>Look around</Words></h2><p className="lead">Specifications come from {f.url ? <Out href={f.url}>{f.source}</Out> : f.source}.</p></div>
         <div className="range">{others.map(o => <Link key={o.id} href={`/air-conditioners/${o.id}`} className="tile tile--cut"><div className="tile__img"><Image src={familyCard[o.id]} alt="" sizes="24vw" /></div><div className="tile__txt"><h3 className="d3">{o.name}</h3><p>{o.line}</p><p className="tile__facts small"><span>{o.kind}</span><Arrow /></p></div></Link>)}</div>
       </div></section>
       <Notes ids={ids} />

@@ -3,9 +3,11 @@
 See README.md for commands and layout. Rules that are easy to break:
 
 - **No invented claims.** Every specification or performance figure needs a published Hitachi source, a note in `src/data/notes.ts`, and a `<Ref>` where it appears. No testimonials, prices or awards.
+- **Model data** is typed from Hitachi India’s 2026 catalogues in `studio/catalogue.py`, which writes `src/data/models.json` and `commercial.json`. Edit the script, never the JSON. `null` means the catalogue gives no value: say so or leave the row out, never fill it in.
+- **3D models**: one builder per body in `studio/bodies.py` gives both the picture (`src/media/body-*.webp`) and the web model (`public/ac3d`). Wall units use `three/Viewer`, everything else `three/Studio`.
 - The site belongs to **Swipetrend Pvt. Ltd.**, an authorised Hitachi dealer. Write as "we" for Swipetrend, never as Hitachi. Company facts come only from the company profile (`src/data/company.ts`).
 - Keep the footer line saying this is the dealer's website, not Hitachi's.
-- The logo is one vector, `components/ui/Logo.tsx` (files for print and social in `studio/logo/`): the client's mark in its own navy `--logo`, name in Saira Italic, white on dark grounds. Don't recolour or retype it. Site colours: navy `--night`, deep navy `--brand` for buttons, gold `--gold` / `--gold-fill` for highlights and `--gold-ink` for text. No bright blue: the client rejected it.
+- The logo is the client's own mark (an S with a crossing bar) redrawn as one vector in `components/ui/Logo.tsx`, name in Unbounded, navy `--logo` on light and white on dark; SVG files in `studio/logo/current/`. The client rejected the Crossflow tile (the other files in `studio/logo/`); new ideas are with them. Site colours: navy `--night`, deep navy `--brand` for buttons, gold `--gold` / `--gold-fill` for highlights and `--gold-ink` for text. No bright blue: the client rejected it.
 - The contact form never sends data anywhere; it opens the visitor's own WhatsApp or email.
 - Pictures are 3D illustrations from `studio/`. Store photos are Swipetrend's own. Don't add photos taken from Hitachi's site.
 - One typeface (Outfit). In the hero its weight follows the temperature: heavier in heat, lighter in cool.

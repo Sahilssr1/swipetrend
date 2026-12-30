@@ -3,27 +3,29 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { families, featureInfo, modelById, models, modelsOf, throwOf, type Feature, type Model } from '@/data/catalog';
+import { families, featureInfo, isWindow, modelById, models, modelsOf, throwOf, type Feature, type Model } from '@/data/catalog';
 import { modelImage } from '@/lib/look';
 import { num, tons } from '@/lib/format';
 import { MAX, useCompare } from '@/lib/compare';
 import { Btn, Stars } from '@/components/ui';
 
 type Row = { label: string; get: (m: Model) => React.ReactNode; key: (m: Model) => string | number; best?: 'min' | 'max'; per?: boolean };
+const NP = 'Not published';
 const ROWS: Row[] = [
   { label: 'Size class', get: m => tons(m.tons), key: m => m.tons },
   { label: 'BEE rating', get: m => <Stars n={m.stars} />, key: m => m.stars, best: 'max' },
   { label: 'Rated cooling', get: m => `${num(m.watts)} W`, key: m => m.watts },
+  { label: 'Heating', get: m => (m.heatWatts ? `${num(m.heatWatts)} W` : 'Cooling only'), key: m => m.heatWatts ?? 0 },
   { label: 'ISEER', get: m => m.iseer, key: m => m.iseer, best: 'max' },
   { label: 'Energy a year', get: m => `${num(m.kwh)} units`, key: m => m.kwh, best: 'min' },
-  { label: 'Sound level', get: m => `${m.db} dB(A)`, key: m => m.db, best: 'min' },
-  { label: 'Airflow', get: m => `${num(m.cfm)} CFM`, key: m => m.cfm, best: 'max' },
+  { label: 'Sound level', get: m => (m.db ? `${m.db} dB(A)` : NP), key: m => m.db ?? NP, best: 'min' },
+  { label: 'Airflow', get: m => (m.cfm ? `${num(m.cfm)} CFM` : NP), key: m => m.cfm ?? NP, best: 'max' },
   { label: 'Air throw', get: m => (throwOf(m) ? `${throwOf(m)} m` : 'Not published'), key: m => throwOf(m) ?? 0 },
-  { label: 'Rated power input', get: m => `${num(m.inputW)} W`, key: m => m.inputW, best: 'min' },
-  { label: 'Compressor', get: m => m.compressor, key: m => m.compressor },
-  { label: 'Refrigerant', get: m => m.refrigerant, key: m => m.refrigerant },
-  { label: 'Indoor size (W × H × D)', get: m => `${m.dims.join(' × ')} mm`, key: m => m.dims.join() },
-  { label: 'Outdoor size (W × H × D)', get: m => (m.odu ? `${m.odu.join(' × ')} mm` : 'Single unit'), key: m => m.odu?.join() ?? '' },
+  { label: 'Rated power input', get: m => (m.inputW ? `${num(m.inputW)} W` : NP), key: m => m.inputW ?? NP, best: 'min' },
+  { label: 'Compressor', get: m => m.compressor ?? NP, key: m => m.compressor ?? NP },
+  { label: 'Refrigerant', get: m => m.refrigerant ?? NP, key: m => m.refrigerant ?? NP },
+  { label: 'Indoor size (W × H × D)', get: m => (m.dims ? `${m.dims.join(' × ')} mm` : NP), key: m => m.dims?.join() ?? NP },
+  { label: 'Outdoor size (W × H × D)', get: m => (m.odu ? `${m.odu.join(' × ')} mm` : isWindow(m) ? 'Single unit' : NP), key: m => m.odu?.join() ?? '' },
   { label: 'Compressor warranty', get: m => m.warranty.compressor ?? 'Not published', key: m => m.warranty.compressor ?? '' },
 ];
 
@@ -57,7 +59,7 @@ export function CompareTable() {
             <table className="cmp" style={{ minWidth: `${10 + ms.length * 14}rem` }}>
               <thead><tr><th scope="col"><span className="sr">Specification</span></th>{ms.map(m => <th key={m.id} scope="col"><Link href={`/air-conditioners/${m.family}?model=${m.id}`} style={{ textDecoration: 'none' }}><Image src={modelImage(m)} alt="" sizes="16rem" /><b>{m.name}</b><span className="small muted num">{m.code}</span></Link><br /><button className="link small" style={{ minHeight: '2.4rem' }} onClick={() => toggle(m.id)}>Remove<span className="sr"> {m.code}</span></button></th>)}</tr></thead>
               <tbody>
-                {ROWS.filter(r => !diff || !same(r)).map(r => { const vals = ms.map(m => Number(r.key(m))); const top = r.best && !same(r) && ms.length > 1 ? Math[r.best](...vals) : undefined; return <tr key={r.label} data-same={same(r) || undefined}><th scope="row">{r.label}</th>{ms.map((m, i) => <td key={m.id} data-best={(top !== undefined && vals[i] === top) || undefined}>{r.get(m)}</td>)}</tr>; })}
+                {ROWS.filter(r => !diff || !same(r)).map(r => { const vals = ms.map(m => Number(r.key(m))); const known = vals.filter(v => !Number.isNaN(v)); const top = r.best && !same(r) && known.length > 1 ? Math[r.best](...known) : undefined; return <tr key={r.label} data-same={same(r) || undefined}><th scope="row">{r.label}</th>{ms.map((m, i) => <td key={m.id} data-best={(top !== undefined && vals[i] === top) || undefined}>{r.get(m)}</td>)}</tr>; })}
                 {feats.filter(f => !diff || !ms.every(m => m.features.includes(f))).map(f => <tr key={f} data-same={(ms.length > 1 && ms.every(m => m.features.includes(f))) || undefined}><th scope="row">{featureInfo[f].label}</th>{ms.map(m => <td key={m.id}>{m.features.includes(f) ? 'Yes' : <span className="muted">Not listed</span>}</td>)}</tr>)}
               </tbody>
             </table>

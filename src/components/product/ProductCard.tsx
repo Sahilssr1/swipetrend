@@ -18,7 +18,7 @@ export function ProductCard({ m, eager }: { m: Model; eager?: boolean }) {
         <div><dt>Size</dt><dd>{tons(m.tons)}</dd></div>
         <div><dt>ISEER</dt><dd className="num">{m.iseer}</dd></div>
         <div><dt>Units a year</dt><dd className="num">{num(m.kwh)}</dd></div>
-        <div><dt>Sound</dt><dd className="num">{m.db} dB(A)</dd></div>
+        <div><dt>Cooling</dt><dd className="num">{num(m.watts / 1000, 2)} kW</dd></div>
       </dl>
       <CompareButton id={m.id} name={`${m.name} ${m.code}`} />
     </article>

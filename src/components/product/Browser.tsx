@@ -2,24 +2,25 @@
 import { useSearchParams } from 'next/navigation';
 import { useDeferredValue, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { families, models, type Model } from '@/data/catalog';
+import { familyById, isCassette, isWindow, models, type Model } from '@/data/catalog';
 import { useMounted } from '@/lib/hooks';
 import { ProductCard } from './ProductCard';
 
+const kind = (m: Model) => familyById(m.family)!.kind;
 const TYPES: Record<string, { label: string; is: (m: Model) => boolean }> = {
-  inverter: { label: 'Inverter split', is: m => ['signature', 'toushi-plus'].includes(m.family) },
-  fixed: { label: 'Fixed-speed split', is: m => m.family === 'senpai' },
-  window: { label: 'Window', is: m => m.family === 'kaze-plus' },
-  cassette: { label: 'Cassette', is: m => m.family === 'cassette-inverter' },
+  inverter: { label: 'Inverter split', is: m => kind(m) === 'Inverter split' },
+  fixed: { label: 'Fixed-speed split', is: m => kind(m) === 'Fixed-speed split' },
+  window: { label: 'Window', is: isWindow },
+  cassette: { label: 'Cassette', is: isCassette },
 };
 const SIZES = [...new Set(models.map(m => m.tons))].sort((a, b) => a - b);
 const STARS = [5, 4, 3, 2, 1];
-const HAS = { iceclean: 'iceClean', wifi: 'Wi-Fi built in', octa: 'Octa Sensor', display: 'Temperature display' } as const;
+const HAS = { iceclean: 'iceClean', wifi: 'Wi-Fi built in', hotcold: 'Hot & Cold', hybrid: 'Hybrid Convertible', octa: 'Octa Sensor', display: 'Temperature display' } as const;
 const SORT: Record<string, { label: string; by: (a: Model, b: Model) => number }> = {
   range: { label: 'Range order', by: () => 0 },
   cost: { label: 'Lowest energy use', by: (a, b) => a.kwh - b.kwh },
   iseer: { label: 'Most efficient', by: (a, b) => b.iseer - a.iseer },
-  quiet: { label: 'Quietest', by: (a, b) => a.db - b.db },
+  quiet: { label: 'Quietest, where published', by: (a, b) => (a.db ?? 99) - (b.db ?? 99) },
   size: { label: 'Smallest to largest', by: (a, b) => a.watts - b.watts },
 };
 
@@ -47,7 +48,7 @@ export function Browser() {
     const p = new URLSearchParams(query); const g = (k: string) => p.get(k)?.split(',').filter(Boolean) ?? [];
     const [type, size, stars, has, width] = [g('type'), g('size'), g('stars'), g('has'), g('width')];
     return models
-      .filter(m => (!type.length || type.some(t => TYPES[t]?.is(m))) && (!size.length || size.includes(String(m.tons))) && (!stars.length || stars.includes(String(m.stars))) && has.every(h => m.features.includes(h as Model['features'][number])) && (!width.length || (width.includes(String(m.dims[0])) && m.family !== 'cassette-inverter')))
+      .filter(m => (!type.length || type.some(t => TYPES[t]?.is(m))) && (!size.length || size.includes(String(m.tons))) && (!stars.length || stars.includes(String(m.stars))) && has.every(h => m.features.includes(h as Model['features'][number])) && (!width.length || (width.includes(String(m.dims?.[0])) && !isCassette(m))))
       .sort((SORT[p.get('sort') ?? 'range'] ?? SORT.range).by);
   }, [query]);
 
@@ -78,10 +79,9 @@ export function Browser() {
             </AnimatePresence>
           </div>
         ) : (
-          <div className="empty"><h2 className="d3">No Hitachi model matches all of that.</h2><p className="muted">Try removing a filter. Larger sizes, for example, only come as cassettes.</p><button className="btn" onClick={() => commit(new URLSearchParams())}>Show all {models.length} models</button></div>
+          <div className="empty"><h2 className="d3">No Hitachi model matches all of that.</h2><p className="muted">Try removing a filter. Larger sizes, for example, only come as cassettes or ducted systems.</p><button className="btn" onClick={() => commit(new URLSearchParams())}>Show all {models.length} models</button></div>
         )}
       </div>
     </div>
   );
 }
-export const familyNames = families.map(f => f.name);
