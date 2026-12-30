@@ -21,7 +21,7 @@
   --max: 100rem;
   --sec: clamp(5.5rem, 12vw, 11.5rem);
   --head: 4.25rem;
-  --top: 6.1rem;
+  --top: 6rem;
   --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
   --f: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
   color-scheme: light;

@@ -43,7 +43,7 @@ export function Header() {
   return (
     <header className="hdr" data-solid={solid || open || undefined}>
       {site.concept && (
-        <p className="hdr__note"><span>Independent design concept, not the official Hitachi website.</span> <a href={site.official} target="_blank" rel="noreferrer">Go to the official site<span className="sr"> (opens in a new tab)</span></a></p>
+        <p className="hdr__note">Independent design concept, not the official Hitachi website.</p>
       )}
       <div className="hdr__bar wrap">
         <Link href="/" className="hdr__logo" aria-label="Hitachi Air Conditioners, home">Hitachi <span>Air Conditioners</span></Link>

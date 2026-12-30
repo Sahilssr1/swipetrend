@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { footerNav, site } from '@/data/site';
-import { Btn, Out } from '@/components/ui';
+import { Btn } from '@/components/ui';
 import './footer.css';
 
 export function Footer() {
@@ -26,7 +26,7 @@ export function Footer() {
         </div>
         <div className="ftr__legal muted small">
           <p>This is an independent design concept. It is not operated, endorsed or authorised by Hitachi, Ltd. or Bosch Home Comfort Group. Hitachi is a trademark of Hitachi, Ltd.; Hitachi Cooling &amp; Heating products are made and sold by Bosch Home Comfort Group. Product images are 3D illustrations drawn from published dimensions, not photographs.</p>
-          <p>Specifications can change without notice. Check the <Out href={site.official}>official Hitachi site</Out> or a dealer before you buy.</p>
+          <p>Specifications can change without notice. Check with Hitachi or a dealer before you buy.</p>
         </div>
       </div>
     </footer>

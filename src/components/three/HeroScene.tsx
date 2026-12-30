@@ -16,8 +16,8 @@ const wallFrag = /* glsl */ `
   float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(hash(i),hash(i+vec2(1,0)),f.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x), f.y); }
   float box(vec2 p, vec2 b, float r){ vec2 q = abs(p) - b + r; return length(max(q,0.)) + min(max(q.x,q.y),0.) - r; }
   void main(){
-    vec3 cold = vec3(.545,.665,.715), hot = vec3(.775,.330,.150);
-    vec3 col = mix(cold, hot, smoothstep(0., 1., uHeat));
+    vec3 cold = vec3(.520,.665,.735), hot = vec3(.775,.330,.150);
+    vec3 col = mix(cold, hot, smoothstep(.12, .95, uHeat));
     // low sun through a blind: rakes across the wall, strongest when hot
     vec2 s = vec2(vP.x * .86 + vP.y * .5, vP.y * .86 - vP.x * .5);
     float slats = smoothstep(.40, .58, abs(fract(s.y * 5.4) - .5) * 2.);
@@ -29,7 +29,7 @@ const wallFrag = /* glsl */ `
     vec2 b = vec2(${(UNIT.w / 2).toFixed(3)}, ${(UNIT.h / 2).toFixed(3)});
     float castS = 1. - smoothstep(-.02, mix(.16, .05, uHeat), box(p - vec2(.07, -.10), b, .04));
     float ao = 1. - smoothstep(-.02, .11, box(p, b, .03));
-    col = mix(col, col * vec3(1.62, 1.50, 1.30), sun * (1. - castS * .95));
+    col = mix(col, col * mix(vec3(1.30, 1.27, 1.22), vec3(1.62, 1.50, 1.30), uHeat), sun * (1. - castS * .95));
     col *= 1. - castS * mix(.20, .34, uHeat) - ao * .16;
     col *= .985 + grain * .035;
     col *= 1. - .16 * dot(vP * vec2(.22, .32), vP * vec2(.22, .32));

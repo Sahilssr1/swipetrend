@@ -16,5 +16,5 @@ export const faqs: { id: string; topic: 'Choosing' | 'Running' | 'Care' | 'App' 
   { id: 'voice', topic: 'App', q: 'Can I use Alexa or Google Home?', a: 'Yes. airCloud Go works with Amazon Echo and Google Home. English is supported on both.' },
   { id: 'share', topic: 'App', q: 'Can my family use the app too?', a: 'You can invite up to 20 people and limit what children and guests can change.' },
   { id: 'complaint', topic: 'Help', q: 'How do I book a service or raise a complaint?', a: 'Call Hitachi customer care on 1860-233-4448 or message 75678 84848 on WhatsApp. Have your model number and purchase date ready.', link: ['All support options', '/support'] },
-  { id: 'official', topic: 'Help', q: 'Is this the official Hitachi website?', a: 'No. This is an independent design concept built from Hitachi’s published product information. The official site is hitachiaircon.com/in.', link: ['About this site', '/about-this-site'] },
+  { id: 'official', topic: 'Help', q: 'Is this the official Hitachi website?', a: 'No. This is an independent design concept built from Hitachi’s published product information.', link: ['About this site', '/about-this-site'] },
 ];

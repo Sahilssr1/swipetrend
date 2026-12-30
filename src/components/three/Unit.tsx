@@ -13,20 +13,18 @@ export function Unit({ finish = 'white', digits, swing = true }: { finish?: Fini
   const { scene } = useGLTF('/ac.glb', false);
   const flap = useRef<THREE.Object3D>(null);
   const root = useMemo(() => scene.clone(true), [scene]);
-  const [marble, silver] = useTexture(['/marble.webp', '/silver.webp']);
-  const mats = useMemo(() => {
-    const tex = (t: THREE.Texture) => { const c = t.clone(); c.colorSpace = THREE.SRGBColorSpace; c.wrapS = c.wrapT = THREE.RepeatWrapping; c.flipY = false; c.anisotropy = 8; c.needsUpdate = true; return c; };
+  const [map] = useTexture(finish === 'marble' || finish === 'silver' ? [`/${finish}.webp`] : []);
+  const [skin, base] = useMemo(() => {
     const P = THREE.MeshPhysicalMaterial;
-    return {
-      white: [new P({ color: '#f2f4f4', roughness: 0.32, clearcoat: 0.5, clearcoatRoughness: 0.12 }), '#eceeee'],
-      grey: [new P({ color: '#3b4046', roughness: 0.36, metalness: 0.55, clearcoat: 0.4, clearcoatRoughness: 0.1 }), '#33383d'],
-      silver: [new P({ map: tex(silver), color: '#ffffff', roughness: 0.36, metalness: 0.8 }), '#a5a9ac'],
-      marble: [new P({ map: tex(marble), roughness: 0.16, clearcoat: 0.8, clearcoatRoughness: 0.06 }), '#e6e6e3'],
-    } as Record<Finish | 'white', [THREE.MeshPhysicalMaterial, string]>;
-  }, [marble, silver]);
+    let tex: THREE.Texture | null = null;
+    if (map) { tex = map.clone(); tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.flipY = false; tex.anisotropy = 8; tex.needsUpdate = true; }
+    if (finish === 'grey') return [new P({ color: '#3b4046', roughness: 0.36, metalness: 0.55, clearcoat: 0.4, clearcoatRoughness: 0.1 }), '#33383d'] as const;
+    if (finish === 'silver') return [new P({ map: tex, roughness: 0.36, metalness: 0.8 }), '#a5a9ac'] as const;
+    if (finish === 'marble') return [new P({ map: tex, roughness: 0.16, clearcoat: 0.8, clearcoatRoughness: 0.06 }), '#e6e6e3'] as const;
+    return [new P({ color: '#f2f4f4', roughness: 0.32, clearcoat: 0.5, clearcoatRoughness: 0.12 }), '#eceeee'] as const;
+  }, [map, finish]);
 
   useEffect(() => {
-    const [skin, base] = mats[finish];
     const shell = new THREE.MeshPhysicalMaterial({ color: base, roughness: 0.42, metalness: finish === 'grey' ? 0.4 : 0 });
     const dark = new THREE.MeshStandardMaterial({ color: '#0d1012', roughness: 0.7 });
     root.traverse(o => {
@@ -38,8 +36,8 @@ export function Unit({ finish = 'white', digits, swing = true }: { finish?: Fini
       else m.material = shell;
     });
     flap.current = root.getObjectByName('flap') ?? null;
-    return () => shell.dispose();
-  }, [root, mats, finish]);
+    return () => { shell.dispose(); skin.dispose(); skin.map?.dispose(); };
+  }, [root, skin, base, finish]);
 
   useFrame(({ clock }, dt) => {
     if (!flap.current) return;
