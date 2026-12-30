@@ -25,13 +25,13 @@ export const spots: Spot[] = [
   { id: 'desk', at: [2.35, 2.8, 1.02], label: 'Front desk', title: 'Sit down with us', body: 'Bring your room sizes or a floor plan. We help you choose, prepare a quotation and arrange the installation.', links: [['Get a quote', '/contact'], ['Call +91 98357 43417', 'tel:+919835743417']] },
   { id: 'table', at: [-0.95, -0.55, 0.78], label: 'Planning table', title: 'Planning table', body: 'Where most rooms get planned. Tell us the size, how many people use it and which way it faces.', links: [['How we work', '/services']] },
 ];
-export interface Stop { id: string; name: string; at: V3; yaw: number; pitch: number; hi: StaticImageData; mid: StaticImageData; low: StaticImageData; spots: string[]; go: string[] }
+export interface Stop { id: string; name: string; at: V3; yaw: number; pitch: number; /** opening field of view, radians */ fov?: number; hi: StaticImageData; mid: StaticImageData; low: StaticImageData; spots: string[]; go: string[] }
 /** Places whose final picture is rendered. The others stay out of the menu, the floor rings and the links until theirs is. */
-const ready = ['entrance', 'wall'];
+const ready = ['entrance', 'wall', 'signature'];
 const all: Stop[] = [
   { id: 'entrance', name: 'Entrance', at: [1.35, -1.35, 1.5], yaw: -0.42, pitch: -0.05, hi: e6, mid: e4, low: e1, spots: ['desk', 'vrf', 'cassette', 'choose', 'table', 'r1', 'x1', 's1'], go: ['wall', 'signature', 'reception', 'commercial'] },
   { id: 'wall', name: 'AC wall', at: [0.05, -1.95, 1.46], yaw: Math.PI, pitch: -0.02, hi: w6, mid: w4, low: w1, spots: ['x1', 'x2', 'x3', 'x4', 'r1', 'r2', 'r3', 's1', 'desk'], go: ['entrance', 'signature', 'reception'] },
-  { id: 'signature', name: 'Signature Series', at: [-2.35, -1.6, 1.45], yaw: -Math.PI / 2, pitch: -0.02, hi: s6, mid: s4, low: s1, spots: ['s1', 's2', 'table', 'r3', 'choose'], go: ['wall', 'entrance'] },
+  { id: 'signature', name: 'Signature Series', at: [-2.35, -1.6, 1.45], yaw: -Math.PI / 2, pitch: 0.05, fov: 1.42, hi: s6, mid: s4, low: s1, spots: ['s1', 's2', 'table', 'r3', 'choose'], go: ['wall', 'entrance'] },
   { id: 'reception', name: 'Front desk', at: [1.55, 1.05, 1.48], yaw: 0.62, pitch: -0.06, hi: r6, mid: r4, low: r1, spots: ['desk', 'vrf', 'cassette', 'choose', 'r1'], go: ['commercial', 'entrance', 'wall'] },
   { id: 'commercial', name: 'VRF corner', at: [0.15, 2.55, 1.46], yaw: 0.3, pitch: -0.03, hi: c6, mid: c4, low: c1, spots: ['vrf', 'desk', 'cassette'], go: ['reception', 'entrance'] },
 ];

@@ -31,7 +31,7 @@ export function Tour() {
     const next = stopById(id); const v = view.current; const from = v.yaw;
     setSpot(null); if (id !== stopId) { setSharp(false); setStopId(id); } setTouched(true);
     // arrive facing what that spot is about, turning the short way round
-    v.yaw = from + wrap(next.yaw - from); v.pitch = next.pitch; v.vy = v.vp = 0; v.fov = FOV; draw.current();
+    v.yaw = from + wrap(next.yaw - from); v.pitch = next.pitch; v.vy = v.vp = 0; v.fov = next.fov ?? FOV; draw.current();
   }, [stopId]);
 
   // Place the markers: same projection as the shader, drawn as real buttons so they work with a keyboard.

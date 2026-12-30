@@ -4,7 +4,8 @@ from PIL import Image
 D=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','src','media',''); S=os.path.dirname(os.path.abspath(__file__))
 UNTURNED=()
 AT=dict(entrance=(1.35,-1.35),wall=(.05,-1.95),signature=(-2.35,-1.6),reception=(1.55,1.05),commercial=(.15,2.55))
-for n in ('entrance','wall','signature','reception','commercial'):
+ONLY=sys.argv[1:]
+for n in (ONLY or list(AT)):
     f=f'{S}/out/p-{n}.png'; ok=os.path.exists(f)
     if not ok:
         if os.path.exists(D+f'pano-{n}.webp'): continue
