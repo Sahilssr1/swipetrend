@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { nav, site } from '@/data/site';
+import { nav } from '@/data/site';
 import { useCompare } from '@/lib/compare';
 import './header.css';
 
@@ -42,9 +42,6 @@ export function Header() {
   const active = (href: string) => path === href || path.startsWith(`${href}/`);
   return (
     <header className="hdr" data-solid={solid || open || undefined}>
-      {site.concept && (
-        <p className="hdr__note">Independent design concept, not the official Hitachi website.</p>
-      )}
       <div className="hdr__bar wrap">
         <Link href="/" className="hdr__logo" aria-label="Hitachi Air Conditioners, home">Hitachi <span>Air Conditioners</span></Link>
         <nav aria-label="Main" className="hdr__nav">

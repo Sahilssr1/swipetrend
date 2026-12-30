@@ -5,8 +5,6 @@ export const site = {
   indexable: process.env.NEXT_PUBLIC_ALLOW_INDEXING === 'true',
   description:
     'Explore Hitachi split, window and cassette air conditioners for India: published specifications, running costs, room sizing and side-by-side comparison.',
-  /** Set to false only once the brand owner has authorised the site. */
-  concept: true,
   links: {
     dealers: 'https://www.hitachiaircon.com/in/where-to-buy',
     care: 'https://www.hitachiaircon.com/in/customer-care',

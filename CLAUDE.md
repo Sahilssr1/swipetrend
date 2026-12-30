@@ -3,7 +3,7 @@
 See README.md for commands and layout. Rules that are easy to break:
 
 - **No invented claims.** Every specification or performance figure needs a published Hitachi source, a note in `src/data/notes.ts`, and a `<Ref>` where it appears. No testimonials, prices or awards.
-- Keep the concept notice and `noindex` until the brand owner authorises the site.
+- Keep the concept notice in the footer and `noindex` until the brand owner authorises the site.
 - The contact form never sends data anywhere; it opens the visitor's own WhatsApp or email.
 - Pictures are 3D illustrations from `studio/`. Don't add photos taken from Hitachi's site.
 - One typeface (Archivo). Its width axis is part of the design: wide in heat, tight in cool.
