@@ -27,7 +27,7 @@ export const spots: Spot[] = [
 ];
 export interface Stop { id: string; name: string; at: V3; yaw: number; pitch: number; /** opening field of view, radians */ fov?: number; hi: StaticImageData; mid: StaticImageData; low: StaticImageData; spots: string[]; go: string[] }
 /** Places whose final picture is rendered. The others stay out of the menu, the floor rings and the links until theirs is. */
-const ready = ['entrance', 'wall', 'signature', 'reception'];
+const ready = ['entrance', 'wall', 'signature', 'reception', 'commercial'];
 const all: Stop[] = [
   { id: 'entrance', name: 'Entrance', at: [1.35, -1.35, 1.5], yaw: -0.42, pitch: -0.05, hi: e6, mid: e4, low: e1, spots: ['desk', 'vrf', 'cassette', 'choose', 'table', 'r1', 'x1', 's1'], go: ['wall', 'signature', 'reception', 'commercial'] },
   { id: 'wall', name: 'AC wall', at: [0.05, -1.95, 1.46], yaw: Math.PI, pitch: -0.02, hi: w6, mid: w4, low: w1, spots: ['x1', 'x2', 'x3', 'x4', 'r1', 'r2', 'r3', 's1', 'desk'], go: ['entrance', 'signature', 'reception'] },
