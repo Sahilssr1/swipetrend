@@ -10,6 +10,7 @@ python tex.py                          # marble texture
 python plate.py hot d 2400 1350 72     # hero photographs: hot|cool, d (2400x1350) or m (1080x2400)
 python products.py toushi 80           # signature-grey|silver|marble, toushi, senpai, kaze, cassette, sidesmart, front-*
 python scenes.py day 2000 1250 64      # day night marble office roof heat windowac explode coil-dust|frost|wash
+python scenes_outdoor.py heat 2000 1250 72  # heat roof windowac office (use these over the ones in scenes.py)
 python live.py                         # out/ac.glb and out/ao.png (baked occlusion) for the 3D viewer
 python env.py                          # out/room.hdr, the room it reflects
 python export.py                       # writes src/media/*.webp
