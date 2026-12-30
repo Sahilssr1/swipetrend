@@ -9,7 +9,7 @@
 .tech__fig b { display: block; font-size: clamp(4rem, 8.8vw, 9.46rem); line-height: 0.88; letter-spacing: -0.045em; font-weight: 460; margin-bottom: 0.7rem; }
 .tech__fig span { color: var(--ink-2); }
 .tech__txt { display: grid; gap: 1.1rem; align-content: start; }
-.tech__name { font-weight: 600; color: var(--red-2); }
+.tech__name { font-weight: 600; color: var(--brand-2); }
 .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin-top: 0.8rem; } .trio figure { margin: 0; } .trio img { border-radius: var(--r); } .trio figcaption { font-size: 0.92rem; padding-top: 0.4rem; }
 @media (max-width: 860px) { .tech { grid-template-columns: 1fr; } }
 
@@ -49,7 +49,7 @@
 .lines { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(0.75rem, 1.12vw, 1.2rem); }
 .lines li { background: var(--wall-2); border-radius: var(--r-lg); padding: 1.5rem; display: grid; gap: 0.5rem; align-content: start; min-height: 13rem; }
 .sec--white .lines li { background: var(--wall); }
-.lines .big { font-size: clamp(1.5rem, 1.84vw, 1.89rem); font-weight: 460; letter-spacing: -0.03em; line-height: 1.1; text-decoration: none; overflow-wrap: anywhere; } .lines a.big:hover { color: var(--red); }
+.lines .big { font-size: clamp(1.5rem, 1.84vw, 1.89rem); font-weight: 460; letter-spacing: -0.03em; line-height: 1.1; text-decoration: none; overflow-wrap: anywhere; } .lines a.big:hover { color: var(--brand); }
 .lines .small { margin-top: auto; }
 @media (max-width: 900px) { .lines { grid-template-columns: 1fr; } .lines li { min-height: 0; } }
 
@@ -64,3 +64,4 @@
 .state { min-height: 100svh; display: grid; align-content: center; background: linear-gradient(180deg, var(--hot), #eec3a6); padding-block: calc(var(--top) + 2rem) 4rem; } .state .wrap { display: grid; gap: 1.5rem; justify-items: start; }
 .load { min-height: 100svh; padding-top: calc(var(--top) + 6rem); } .load i { display: block; background: var(--wall-3); border-radius: var(--r); animation: pulse 1.4s ease-in-out infinite; }
 .uses .spotlight-card { background-color: var(--night-2) !important; }
+.hero-img[data-hdr='dark']::before { content: ''; position: absolute; z-index: 1; inset: 0 0 auto; height: 11rem; background: linear-gradient(180deg, rgb(11 31 56 / 0.86), rgb(11 31 56 / 0)); }

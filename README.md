@@ -1,6 +1,6 @@
-# Hitachi Air Conditioners: website concept
+# Swipetrend Pvt. Ltd. website
 
-An independent design concept for Hitachi air conditioners in India. It is not affiliated with Hitachi, Ltd. or Bosch Home Comfort Group.
+Website of Swipetrend Pvt. Ltd., an authorised Hitachi AC dealer and HVAC company in Patna.
 
 Next.js (App Router, static), TypeScript, React Three Fiber, GSAP ScrollTrigger, Motion, Lenis and [React Bits](https://reactbits.dev).
 
@@ -16,9 +16,9 @@ npm run lint && npm run typecheck
 | Variable | Purpose |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Origin for canonical URLs, sitemap and social cards |
-| `NEXT_PUBLIC_ALLOW_INDEXING` | `true` lets search engines index the site. Off by default: turn it on only with the brand owner's permission |
+| `NEXT_PUBLIC_ALLOW_INDEXING` | Set to `false` to keep search engines out |
 
-The independent-concept notice is in `src/components/layout/Footer.tsx`.
+Company details, services, sectors and project references are in `src/data/site.ts` and `src/data/company.ts`.
 
 ## Where things live
 

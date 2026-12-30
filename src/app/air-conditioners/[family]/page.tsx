@@ -17,7 +17,7 @@ export const dynamicParams = false;
 export const generateStaticParams = () => families.map(f => ({ family: f.id }));
 export async function generateMetadata({ params }: Props) {
   const f = familyById((await params).family); if (!f) return {};
-  return meta(`${f.name} ${f.kind.toLowerCase()} AC`, `${f.intro} See published specifications, running cost and warranty for ${modelsOf(f.id).length} model${modelsOf(f.id).length > 1 ? 's' : ''}.`, `/air-conditioners/${f.id}`);
+  return meta(`Hitachi ${f.name} ${f.kind.toLowerCase()} AC`, `${f.intro} See published specifications, running cost and warranty for ${modelsOf(f.id).length} model${modelsOf(f.id).length > 1 ? 's' : ''}.`, `/air-conditioners/${f.id}`);
 }
 export default async function Page({ params }: Props) {
   const f = familyById((await params).family); if (!f) notFound();

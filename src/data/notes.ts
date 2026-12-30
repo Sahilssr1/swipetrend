@@ -35,7 +35,7 @@ export const notes = {
     url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=1598508',
   },
   sizing: {
-    text: 'Uses the rule in Hitachi India’s capacity guide: room area in square feet × 120 BTU. Treat the result as a starting point. A dealer should confirm it on site.',
+    text: 'Uses the rule in Hitachi India’s capacity guide: room area in square feet × 120 BTU. Treat the result as a starting point. We will confirm it on site.',
     url: `${base}/magazine/how-to-calculate-the-room-air-conditioner-capacity-requirement-based-on-square-feet`,
   },
   inverter: {

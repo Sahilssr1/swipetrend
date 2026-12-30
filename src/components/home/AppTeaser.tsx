@@ -2,7 +2,7 @@ import { Btn } from '@/components/ui';
 import { PhoneDemo } from './PhoneDemo';
 export function AppTeaser() {
   return (
-    <section className="sec sec--night app" aria-labelledby="app-title">
+    <section className="sec sec--white app" aria-labelledby="app-title">
       <div className="wrap app__in">
         <div className="app__a"><h2 id="app-title" className="d2">Leave work. The room gets the message.</h2><p className="lead">airCloud Go links the AC to your phone. It can start cooling as you head home and switch off when you leave.</p><Btn href="/aircloud-go">About airCloud Go</Btn></div>
         <PhoneDemo />

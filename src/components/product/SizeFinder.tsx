@@ -35,7 +35,7 @@ export function SizeFinder() {
             <defs><linearGradient id="air" x1="0" x2="1"><stop stopColor="#9dbfce" stopOpacity=".95" /><stop offset="1" stopColor="#9dbfce" stopOpacity="0" /></linearGradient><clipPath id="rm"><rect x={x} y={y} width={W} height={H} /></clipPath></defs>
             <rect x={x} y={y} width={W} height={H} fill="#fbfcfc" stroke="#12171a" strokeWidth="4" />
             <g clipPath="url(#rm)">{cassette ? <circle cx={170} cy={165} r={Math.max(W, H) * 0.62} fill="#9dbfce" opacity=".45" /> : top && <path d={`M${x} ${165 - uw / 2} L${x + Math.max(W, reach * S)} ${165 - H * 0.75} V${165 + H * 0.75} L${x} ${165 + uw / 2}Z`} fill="url(#air)" />}</g>
-            {top && (cassette ? <rect x={170 - uw / 2} y={165 - uw / 2} width={uw} height={uw} rx="2" fill="#12171a" /> : <rect x={x} y={165 - uw / 2} width={(top.dims[2] / 304.8) * S + 2} height={uw} rx="1.5" fill="#cf0a1e" />)}
+            {top && (cassette ? <rect x={170 - uw / 2} y={165 - uw / 2} width={uw} height={uw} rx="2" fill="#12171a" /> : <rect x={x} y={165 - uw / 2} width={(top.dims[2] / 304.8) * S + 2} height={uw} rx="1.5" fill="#1259a6" />)}
             <g fill="none" stroke="#12171a" strokeOpacity=".4" strokeWidth="1.5"><rect x={x + W - 6.5 * S - 3} y={165 - 2.5 * S} width={6.5 * S} height={5 * S} rx="4" /><rect x={x + W - 1.7 * S - 3} y={165 - 2.1 * S} width={1.2 * S} height={2 * S} rx="3" /><rect x={x + W - 1.7 * S - 3} y={165 + 0.1 * S} width={1.2 * S} height={2 * S} rx="3" /></g>
             <text x="170" y={y + H + 20} textAnchor="middle">{l} ft</text><text x={x + W + 10} y="165" textAnchor="start" dy="5">{w} ft</text>
           </svg>
@@ -48,12 +48,12 @@ export function SizeFinder() {
             <div><b>{top ? top.tons : '2+'}</b>{top ? 'ton size class' : 'units, or a central system'}</div>
           </div>
           <fieldset className="pick"><legend>Does any of this apply?</legend><div className="chips">{FACTORS.map(x => <label key={x} className="chip"><input type="checkbox" className="sr" checked={f.includes(x)} onChange={() => setF(f.includes(x) ? f.filter(y => y !== x) : [...f, x])} /><span>{x}</span></label>)}</div></fieldset>
-          <p aria-live="polite" className={f.length ? '' : 'muted'}>{f.length ? 'These add heat that floor area alone can’t show. Ask the dealer whether to go one size up.' : 'The rule covers floor area only. Tick anything that adds heat.'}</p>
+          <p aria-live="polite" className={f.length ? '' : 'muted'}>{f.length ? 'These add heat that floor area alone can’t show. Ask us whether to go one size up.' : 'The rule covers floor area only. Tick anything that adds heat.'}</p>
         </div>
       </div>
       <div className="wrap" style={{ paddingTop: 'clamp(3.5rem,7vw,6.5rem)' }}>
         {picks.length ? (<><div className="head-row"><h2 className="d2">Models that cover it</h2><p className="lead">The smallest rated capacity that meets {num(btu)} BTU/h, most efficient first.</p></div><div className="grid">{picks.map(m => <ProductCard key={m.id} m={m} />)}</div><p className="small muted" style={{ marginTop: '1rem' }}>{tons(top.tons)} is the nominal class from the model number; rated output is {num(top.btu)} BTU/h.</p></>)
-          : (<div className="empty"><h2 className="d3">That’s bigger than one of these units can cover.</h2><p className="muted">{num(btu)} BTU/h needs several cassettes or a VRF system. A dealer can plan it with you.</p><div className="btns"><Btn href="/business">Systems for large spaces</Btn><Btn href="/contact?topic=business" variant="line">Ask about a project</Btn></div></div>)}
+          : (<div className="empty"><h2 className="d3">That’s bigger than one of these units can cover.</h2><p className="muted">{num(btu)} BTU/h needs several cassettes or a VRF system. We can plan it with you.</p><div className="btns"><Btn href="/business">Systems for large spaces</Btn><Btn href="/contact?topic=business" variant="line">Ask about a project</Btn></div></div>)}
       </div>
     </>
   );

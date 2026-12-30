@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { nav } from '@/data/site';
+import { Logo } from '@/components/ui/Logo';
 import { useCompare } from '@/lib/compare';
 import './header.css';
 
@@ -43,13 +44,13 @@ export function Header() {
   return (
     <header className="hdr" data-solid={solid || open || undefined}>
       <div className="hdr__bar wrap">
-        <Link href="/" className="hdr__logo" aria-label="Hitachi Air Conditioners, home">Hitachi <span>Air Conditioners</span></Link>
+        <Link href="/" className="hdr__logo" aria-label="Swipetrend, home"><Logo /></Link>
         <nav aria-label="Main" className="hdr__nav">
           {nav.map(n => <Link key={n.href} href={n.href} aria-current={active(n.href) ? 'page' : undefined}>{n.label}</Link>)}
         </nav>
         <div className="hdr__end">
           <Link href="/compare" className="hdr__cmp" aria-label={`Compare models, ${ids.length} selected`}>Compare{ids.length > 0 && <b className="num">{ids.length}</b>}</Link>
-          <Link href="/size-finder" className="btn btn--red btn--sm hdr__cta">Find your size</Link>
+          <Link href="/contact" className="btn btn--brand btn--sm hdr__cta">Get a quote</Link>
           <button ref={btn} className="hdr__burger" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(o => !o)}><span className="sr">{open ? 'Close menu' : 'Open menu'}</span><i /><i /></button>
         </div>
       </div>
@@ -68,6 +69,7 @@ export function Header() {
                 <Link href="/size-finder" onClick={() => setOpen(false)}>Find your size</Link>
                 <Link href="/compare" onClick={() => setOpen(false)}>Compare models</Link>
                 <Link href="/aircloud-go" onClick={() => setOpen(false)}>airCloud Go</Link>
+                <Link href="/support" onClick={() => setOpen(false)}>Support</Link>
                 <Link href="/faqs" onClick={() => setOpen(false)}>FAQs</Link>
                 <Link href="/contact" onClick={() => setOpen(false)}>Contact</Link>
               </div>

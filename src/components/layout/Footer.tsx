@@ -1,5 +1,7 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { footerNav, site } from '@/data/site';
+import full from '@/media/logo-full-light.png';
 import { Btn } from '@/components/ui';
 import './footer.css';
 
@@ -9,13 +11,13 @@ export function Footer() {
       <div className="wrap">
         <div className="ftr__top">
           <h2 className="d1">Come in from<br />the heat.</h2>
-          <div className="btns"><Btn href="/size-finder" variant="red">Find your size</Btn><Btn href={site.links.dealers} variant="line">Find a dealer</Btn></div>
+          <div className="btns"><Btn href="/contact" variant="brand">Get a quote</Btn><Btn href={site.store.map} variant="line">Visit the store</Btn></div>
         </div>
         <div className="ftr__grid">
           <div className="ftr__care">
-            <h3 className="d4">Hitachi customer care</h3>
-            <p><a className="ftr__phone num" href={site.care.phoneHref}>{site.care.phone}</a></p>
-            <p className="muted">or WhatsApp <a className="link" href={`https://wa.me/${site.care.whatsappId}`} target="_blank" rel="noreferrer">{site.care.whatsapp}</a></p>
+            <Image src={full} alt="Swipetrend Pvt. Ltd." sizes="180px" className="ftr__logo" />
+            {site.phones.map(p => <p key={p.href}><a className="ftr__phone num" href={p.href}>{p.label}</a></p>)}
+            <p><a className="link ftr__mail" href={`mailto:${site.email}`}>{site.email}</a></p>
           </div>
           {footerNav.map(col => (
             <nav key={col.title} aria-label={col.title}>
@@ -24,9 +26,10 @@ export function Footer() {
             </nav>
           ))}
         </div>
+        <div className="ftr__places">{[site.store, site.office].map(p => <address key={p.title}><b>{p.title}</b>{p.lines.join(', ')}</address>)}</div>
         <div className="ftr__legal muted small">
-          <p>This is an independent design concept. It is not operated, endorsed or authorised by Hitachi, Ltd. or Bosch Home Comfort Group. Hitachi is a trademark of Hitachi, Ltd.; Hitachi Cooling &amp; Heating products are made and sold by Bosch Home Comfort Group. Product images are 3D illustrations drawn from published dimensions, not photographs.</p>
-          <p>Specifications can change without notice. Check with Hitachi or a dealer before you buy.</p>
+          <p>{site.legal} is an authorised dealer of Hitachi air conditioners. This is the dealer’s own website, not Hitachi’s. Hitachi is a trademark of Hitachi, Ltd.; Hitachi Cooling &amp; Heating products are made by Bosch Home Comfort Group.</p>
+          <p>Product pictures are 3D illustrations. Specifications can change without notice, so please confirm them with us before you buy.</p>
         </div>
       </div>
     </footer>

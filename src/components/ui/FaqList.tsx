@@ -14,7 +14,7 @@ export function FaqList() {
         <div className="chips" role="group" aria-label="Topic">{[null, ...topics].map(x => <label key={x ?? 'all'} className="chip"><input type="radio" name="topic" className="sr" checked={t === x} onChange={() => setT(x)} /><span>{x ?? 'All'}</span></label>)}</div></div>
       <h2 className="sr">Questions</h2>
       <p className="sr" role="status">{list.length} questions</p>
-      {list.length ? <Accordion items={list.map(f => ({ id: f.id, title: f.q, body: <><p>{f.a}</p>{f.link && <p><Link className="link" href={f.link[1]}>{f.link[0]}</Link></p>}</> }))} /> : <div className="empty"><h2 className="d3">No answer to that yet.</h2><p className="muted">Try another word, or ask customer care.</p><Link href="/contact" className="btn">Write to Hitachi</Link></div>}
+      {list.length ? <Accordion items={list.map(f => ({ id: f.id, title: f.q, body: <><p>{f.a}</p>{f.link && <p><Link className="link" href={f.link[1]}>{f.link[0]}</Link></p>}</> }))} /> : <div className="empty"><h2 className="d3">No answer to that yet.</h2><p className="muted">Try another word, or ask us.</p><Link href="/contact" className="btn">Write to us</Link></div>}
     </>
   );
 }

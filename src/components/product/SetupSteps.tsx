@@ -10,5 +10,5 @@ const steps = [
   ['Done', 'The app confirms the setup. The AC may go offline for a short while to update its software.'],
 ];
 export function SetupSteps() {
-  return <div className="steps-wrap"><Stepper theme="light" indicator="bars" width={620} radius={14} accentColor="#cf0a1e" nextButtonText="Next step" completeButtonText="Finish" completedContent={<div><h3 className="d3">All paired.</h3><p className="muted">If it didn’t work, press Mode and On Timer together on the remote to re-enter pairing mode, then start again.</p></div>}>{steps.map(([t, b], i) => <div key={t}><p className="small muted">Step {i + 1} of {steps.length}</p><h3 className="d3">{t}</h3><p className="lead">{b}</p></div>)}</Stepper></div>;
+  return <div className="steps-wrap"><Stepper theme="light" indicator="bars" width={620} radius={14} accentColor="#1259a6" nextButtonText="Next step" completeButtonText="Finish" completedContent={<div><h3 className="d3">All paired.</h3><p className="muted">If it didn’t work, press Mode and On Timer together on the remote to re-enter pairing mode, then start again.</p></div>}>{steps.map(([t, b], i) => <div key={t}><p className="small muted">Step {i + 1} of {steps.length}</p><h3 className="d3">{t}</h3><p className="lead">{b}</p></div>)}</Stepper></div>;
 }

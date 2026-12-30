@@ -49,11 +49,11 @@ export function Hero() {
       </div>
       <div className="wrap hero__body">
         <h1 id="hero-title" className="hero__title">
-          <span className="sr">54° outside, 24° in here. Hitachi air conditioners.</span>
+          <span className="sr">54° outside, 24° in here. Hitachi air conditioners from Swipetrend, Patna.</span>
           <span aria-hidden="true"><span className="nowrap">54° outside,</span><br /><span className="nowrap"><Counter value={shown} fontSize="1em" tabular={false} suffix="°" duration={0.55} bounce={0.08} motionBlur={false} fade={0.02} /> in here.</span></span>
         </h1>
         <div className="hero__foot">
-          <p className="hero__lead">Signature Series and Toushi+ are designed to keep cooling when it is up to 54 °C outside.<Ref n={1} /> Drag the dial and set the room yourself.</p>
+          <p className="hero__lead">Swipetrend is a Hitachi Exclusive Brand Store in Patna. Our Signature Series and Toushi+ ACs are designed for up to 54 °C outside.<Ref n={1} /></p>
           <div className="dial">
             <label htmlFor="dial" className="dial__label"><span>Room temperature</span><output htmlFor="dial" aria-live="off">{word(shown)}{shown === 24 && <Ref n={2} />}</output></label>
             <div className="dial__ticks" aria-hidden="true">{Array.from({ length: MAX - MIN + 1 }, (_, i) => <i key={i} data-major={(i + MIN) % 2 === 0 || undefined} data-on={i + MIN === shown || undefined}><span className="num">{(i + MIN) % 2 === 0 ? i + MIN : ''}</span></i>)}</div>

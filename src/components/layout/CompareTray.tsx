@@ -17,7 +17,7 @@ export function CompareTray() {
           <ul>{ids.map(id => { const m = modelById(id)!; return <li key={id}><span><b>{m.name}</b> <span className="num">{m.code}</span></span><button onClick={() => toggle(id)} aria-label={`Remove ${m.name} ${m.code}`}>×</button></li>; })}</ul>
           <div className="tray__end">
             <button className="link" onClick={clear}>Clear</button>
-            {ids.length > 1 ? <Link href="/compare" className="btn btn--red btn--sm">Compare {ids.length}</Link> : <span className="small">Add one more, up to {MAX}</span>}
+            {ids.length > 1 ? <Link href="/compare" className="btn btn--brand btn--sm">Compare {ids.length}</Link> : <span className="small">Add one more, up to {MAX}</span>}
           </div>
         </motion.section>
       )}

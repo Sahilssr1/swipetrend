@@ -64,8 +64,8 @@ export function View({ family, list, m, energyNote, throwNote }: { family: Famil
             <div><dt>{split ? 'Indoor unit width' : 'Width'}</dt><dd>{m.dims[0]} mm</dd></div>
             <div><dt>{reach ? <>Air throw<Ref n={throwNote} /></> : 'Airflow'}</dt><dd>{reach ? `${reach} m` : `${m.cfm} CFM`}</dd></div>
           </dl>
-          <div className="btns"><Btn href={`/contact?topic=dealer&model=${m.id}`} variant="red">Ask about this model</Btn><CompareButton id={m.id} name={m.code} className="cmp-btn" /></div>
-          <p className="small muted">Prices vary by city and season, so we do not show one. <Link className="link" href="/size-finder">Check the size</Link> before you ask for a quote.</p>
+          <div className="btns"><Btn href={`/contact?topic=quote&model=${m.id}`} variant="brand">Get a quote for this</Btn><CompareButton id={m.id} name={m.code} className="cmp-btn" /></div>
+          <p className="small muted">Prices change through the season, so ask us for today’s. <Link className="link" href="/size-finder">Check the size</Link> first if you are not sure.</p>
         </div>
       </section>
 

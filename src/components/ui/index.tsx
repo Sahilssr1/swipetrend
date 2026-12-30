@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { ComponentProps, ReactNode } from 'react';
 import { notes, type NoteId } from '@/data/notes';
 
-type BtnProps = { href: string; variant?: 'ink' | 'red' | 'line'; small?: boolean; children: ReactNode } & Omit<ComponentProps<'a'>, 'href'>;
+type BtnProps = { href: string; variant?: 'ink' | 'brand' | 'line'; small?: boolean; children: ReactNode } & Omit<ComponentProps<'a'>, 'href'>;
 export function Btn({ href, variant = 'ink', small, children, className = '', ...rest }: BtnProps) {
   const cls = `btn ${variant === 'ink' ? '' : `btn--${variant}`} ${small ? 'btn--sm' : ''} ${className}`;
   return /^(https?:|tel:|mailto:)/.test(href) ? <a href={href} className={cls} {...(href.startsWith('http') && { target: '_blank', rel: 'noreferrer' })} {...rest}>{children}</a> : <Link href={href} className={cls} {...rest}>{children}</Link>;
