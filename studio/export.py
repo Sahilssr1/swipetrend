@@ -9,7 +9,7 @@ for m in('hot','cool'):
         if im.size!=sz: print('wait',m,d,im.size); continue
         a=np.asarray(im).astype('f4')/255
         if m=='cool':   # lift the shade and steer it to a clean blue
-            a=np.clip(a*np.array([1.10,1.185,1.235]),0,None); a=a/(1+np.clip(a-.82,0,None)*.9)
+            a=np.clip(a*np.array([1.10,1.185,1.235]),0,None); pk=a.max(-1,keepdims=True); a=a*np.where(pk>.78,(.78+.2*np.tanh((pk-.78)/.2))/np.maximum(pk,1e-4),1)   # roll off by peak so hue holds
         else: a=np.clip(a*np.array([1.05,1.02,.985]),0,1)
         Image.fromarray((np.clip(a,0,1)*255+.5).astype('u1')).save(D+f'plate-{m}-{d}.webp',quality=88,method=5); print('plate',m,d)
 for f in sorted(glob.glob(V+'*.png')):
