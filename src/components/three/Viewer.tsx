@@ -17,12 +17,14 @@ function Wall({ dark }: { dark: boolean }) {
     // window light pools on the upper left of the wall and falls away
     const p = document.createElement('canvas'); p.width = p.height = 256; const q = p.getContext('2d')!; const rg = q.createRadialGradient(104, 104, 10, 118, 118, 150);
     rg.addColorStop(0, 'rgba(24,28,32,0)'); rg.addColorStop(0.45, 'rgba(24,28,32,.16)'); rg.addColorStop(1, 'rgba(24,28,32,.62)'); q.fillStyle = rg; q.fillRect(0, 0, 256, 256);
-    return [b, new THREE.CanvasTexture(k), new THREE.CanvasTexture(p)];
+    // covers the whole wall; the edge colour carries on past the drawn gradient
+    const pt = new THREE.CanvasTexture(p); pt.repeat.set(9 / 4.4, 6 / 3.4); pt.offset.set((1 - 9 / 4.4) / 2, (1 - 6 / 3.4) / 2);
+    return [b, new THREE.CanvasTexture(k), pt];
   }, []);
   return (
     <>
       <mesh receiveShadow><planeGeometry args={[9, 6]} /><meshStandardMaterial color={dark ? '#7d868b' : '#c6c7c2'} roughness={0.94} bumpMap={bump} bumpScale={0.7} /></mesh>
-      <mesh position={[0, 0.1, 0.0015]}><planeGeometry args={[4.4, 3.4]} /><meshBasicMaterial map={pool} transparent depthWrite={false} toneMapped={false} /></mesh>
+      <mesh position={[0, 0.1, 0.0015]}><planeGeometry args={[9, 6]} /><meshBasicMaterial map={pool} transparent depthWrite={false} toneMapped={false} /></mesh>
       <mesh position={[0, 0.135, 0.002]}><planeGeometry args={[1.42, 0.71]} /><meshBasicMaterial map={contact} transparent opacity={0.55} depthWrite={false} toneMapped={false} /></mesh>
     </>
   );
@@ -33,11 +35,11 @@ const LAMP = [[0, 0, 0], [0.28, 0.1, 0.1], [-0.24, 0.16, -0.1], [0.06, -0.26, 0.
 /** Drag-to-turn view of the indoor unit on its wall. Vertical swipes still scroll the page. */
 export default function Viewer({ finish, width, still, onReady }: { finish: Finish | 'white'; width: number; still: boolean; onReady: () => void }) {
   return (
-    <Canvas shadows dpr={[1, 1.75]} frameloop={still ? 'demand' : 'always'} camera={{ fov: 26, position: [-0.85, -0.12, 2.5], near: 0.1, far: 14 }} gl={{ toneMapping: THREE.AgXToneMapping, toneMappingExposure: 1.5 }} aria-hidden="true">
+    <Canvas shadows dpr={[1, 1.5]} frameloop="demand" resize={{ scroll: false }} camera={{ fov: 26, position: [-0.85, -0.12, 2.5], near: 0.1, far: 14 }} gl={{ toneMapping: THREE.AgXToneMapping, toneMappingExposure: 1.5 }} aria-hidden="true">
       <Suspense fallback={null}>
         {LAMP.map((o, i) => <directionalLight key={i} position={[-2.1 + o[0], 2.3 + o[1], 2.1 + o[2]]} intensity={3.1 / LAMP.length} color="#fff1df" castShadow shadow-mapSize={[1024, 1024]} shadow-radius={5} shadow-bias={-0.0004} shadow-normalBias={0.004} shadow-camera-left={-1.1} shadow-camera-right={1.1} shadow-camera-top={0.9} shadow-camera-bottom={-0.9} shadow-camera-near={0.5} shadow-camera-far={7} />)}
         <Wall dark={finish === 'grey'} />
-        <group scale={[width / 950, 1, 1]}><Unit finish={finish} digits={24} swing={!still} /></group>
+        <group scale={[width / 950, 1, 1]}><Unit finish={finish} digits={24} still={still} /></group>
         <Environment files="/room.hdr" environmentIntensity={0.55} />
         <Ready onReady={onReady} />
         <OrbitControls target={[0, 0.1, 0.05]} enableZoom={false} enablePan={false} minAzimuthAngle={-1.05} maxAzimuthAngle={1.05} minPolarAngle={1.25} maxPolarAngle={2.1} rotateSpeed={0.6} />

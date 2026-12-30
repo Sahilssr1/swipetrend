@@ -9,6 +9,7 @@ See README.md for commands and layout. Rules that are easy to break:
 - One typeface (Outfit). In the hero its weight follows the temperature: heavier in heat, lighter in cool.
 - Class names are global. Check for clashes before adding a short one.
 - Filters keep their state in the URL; read `window.location.search` when writing, not `useSearchParams`.
+- **Scrolling must stay smooth.** Every canvas uses `frameloop="demand"`: the hero draws only the air and pauses while scrolling, the coil dissolve redraws only when its progress changes, and the viewer only when turned. Photographs are plain images. Profile the home page after touching any of them.
 - 3D is client-only, pauses off-screen, and must have an image fallback plus a reduced-motion path.
 - Pages that open on a dark picture set `data-hdr="dark"` on that section.
 - Verify with `npm run build`, then Playwright at 1440, 820, 390 and 320 px, with and without reduced motion.

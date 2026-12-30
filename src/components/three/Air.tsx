@@ -3,7 +3,7 @@ import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 
-const N = 130;
+const N = 78;
 const vert = /* glsl */ `
   attribute vec4 seed;
   uniform float uTime, uSwing, uFlow;
@@ -22,7 +22,7 @@ const vert = /* glsl */ `
     vec3 q = path(min(t + .02, 1.02));
     vec3 dir = normalize(q - p + 1e-5);
     vec3 side = normalize(cross(dir, normalize(cameraPosition - (modelMatrix * vec4(p,1.)).xyz)));
-    p += side * position.x * (.004 + t * .030) * (.5 + seed.w * 1.3);
+    p += side * position.x * (.005 + t * .040) * (.5 + seed.w * 1.3);
     vX = position.x; vT = t; vPhase = seed.y; vFade = .45 + .55 * seed.z;
     gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.);
   }`;
@@ -43,7 +43,7 @@ const frag = /* glsl */ `
 export function Air({ state }: { state: React.RefObject<{ flow: number; swing: number }> }) {
   const mat = useRef<THREE.ShaderMaterial>(null);
   const geo = useMemo(() => {
-    const strip = new THREE.PlaneGeometry(2, 1, 1, 36); strip.translate(0, 0.5, 0);
+    const strip = new THREE.PlaneGeometry(2, 1, 1, 22); strip.translate(0, 0.5, 0);
     const g = new THREE.InstancedBufferGeometry(); g.index = strip.index; g.setAttribute('position', strip.attributes.position);
     let s = 7; const rnd = () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
     const seeds = new Float32Array(N * 4);

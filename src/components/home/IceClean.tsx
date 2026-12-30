@@ -16,12 +16,16 @@ const steps = [
   { img: coil.wash, alt: 'The same fins clean, with water droplets running down them', title: 'Then lets go.', body: 'The frost melts and rinses dust, mould and bacteria off the metal. No ladder, no brush.' },
 ];
 
+const SRCS = steps.map(s => s.img.src);
+
 export function IceClean({ firstNote }: { firstNote: number }) {
   const reduced = useReducedMotion();
   const gl = useWebGL();
-  const [near, inRange] = useNear<HTMLDivElement>('60% 0px');
+  const [near, inRange] = useNear<HTMLDivElement>('150% 0px', true);
   const pin = useRef<HTMLDivElement>(null);
   const progress = useRef(0);
+  const draw = useRef<(p: number) => void>(() => {});
+  const bind = useCallback((fn: (p: number) => void) => { draw.current = fn; fn(progress.current); }, []);
   const [step, setStep] = useState(0);
   const [ready, setReady] = useState(false);
   const onReady = useCallback(() => setReady(true), []);
@@ -34,7 +38,8 @@ export function IceClean({ firstNote }: { firstNote: number }) {
       onUpdate: s => {
         // hold on each state for a moment, dissolve in between
         const p = s.progress;
-        progress.current = gsap.utils.clamp(0, 1, (p - 0.16) / 0.26) + gsap.utils.clamp(0, 1, (p - 0.58) / 0.26);
+        const next = gsap.utils.clamp(0, 1, (p - 0.16) / 0.26) + gsap.utils.clamp(0, 1, (p - 0.58) / 0.26);
+        if (next !== progress.current) { progress.current = next; draw.current(next); }
         setStep(p < 0.3 ? 0 : p < 0.7 ? 1 : 2);
       },
     });
@@ -49,7 +54,7 @@ export function IceClean({ firstNote }: { firstNote: number }) {
           <div className="ice__pin">
             <div className="ice__img" data-ready={ready || undefined}>
               {steps.map((s, i) => <Image key={s.title} src={s.img} alt={s.alt} fill sizes="100vw" data-on={i <= step || undefined} />)}
-              {gl && !reduced && inRange && <Dissolve srcs={steps.map(s => s.img.src)} progress={progress} active={inRange} onReady={onReady} />}
+              {gl && !reduced && inRange && <Dissolve srcs={SRCS} bind={bind} onReady={onReady} />}
             </div>
             <div className="ice__copy wrap">
               {steps.map((s, i) => (

@@ -15,7 +15,7 @@ export function SmoothScroll() {
   useEffect(() => {
     if (reduced) return;
     gsap.registerPlugin(ScrollTrigger);
-    const lenis = new Lenis({ lerp: 0.12, anchors: { offset: -90 } });
+    const lenis = new Lenis({ lerp: 0.1, anchors: { offset: -90 } });
     window.__lenis = lenis;
     lenis.on('scroll', ScrollTrigger.update);
     const tick = (t: number) => lenis.raf(t * 1000);

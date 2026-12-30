@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useMemo, useRef } from 'react';
-import { useFrame } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
 import { useGLTF, useTexture } from '@react-three/drei';
 import * as THREE from 'three';
 import type { Finish } from '@/data/catalog';
@@ -21,9 +21,10 @@ function surfaceTexture(size: number, fine: number) {
 }
 
 /** The 950 mm indoor unit, built to published dimensions with baked occlusion. Origin: bottom centre of the back plate. */
-export function Unit({ finish = 'white', digits, swing = true }: { finish?: Finish | 'white'; digits?: number; swing?: boolean }) {
+export function Unit({ finish = 'white', digits, still = false }: { finish?: Finish | 'white'; digits?: number; still?: boolean }) {
   const { scene } = useGLTF('/ac.glb', false);
   const flap = useRef<THREE.Object3D>(null);
+  const invalidate = useThree(s => s.invalidate);
   const root = useMemo(() => scene.clone(true), [scene]);
   const [ao, map] = useTexture(['/ao.webp', ...(finish === 'marble' || finish === 'silver' ? [`/${finish}.webp`] : [])]);
   const skin = useMemo(() => {
@@ -56,14 +57,15 @@ export function Unit({ finish = 'white', digits, swing = true }: { finish?: Fini
       const hinge = new THREE.Group(); hinge.name = 'hinge'; hinge.position.set(0, 0.01, 0.1173); root.add(hinge); root.updateMatrixWorld(true);
       const louvre = root.getObjectByName('flap'); if (louvre) hinge.attach(louvre);
     }
-    flap.current = root.getObjectByName('hinge') ?? null;
-  }, [root, skin]);
+    flap.current = root.getObjectByName('hinge') ?? null; invalidate();
+  }, [root, skin, invalidate]);
   useEffect(() => () => { for (const m of new Set(Object.values(skin))) m.dispose(); }, [skin]);
 
-  useFrame(({ clock }, dt) => {
-    if (!flap.current) return;
-    const target = swing ? FLAP_OPEN + Math.sin(clock.elapsedTime * 0.7) * 0.1 : FLAP_OPEN;
-    flap.current.rotation.x = THREE.MathUtils.damp(flap.current.rotation.x, target, 2.4, Math.min(dt, 0.05));
+  // The louvre opens once, then the view rests until someone turns it.
+  useFrame((_, dt) => {
+    const f = flap.current; if (!f || f.rotation.x === FLAP_OPEN) return;
+    f.rotation.x = still || Math.abs(FLAP_OPEN - f.rotation.x) < 0.002 ? FLAP_OPEN : THREE.MathUtils.damp(f.rotation.x, FLAP_OPEN, 2.4, Math.min(dt, 0.05));
+    invalidate();
   });
   return <group><primitive object={root} />{digits !== undefined && <Digits value={digits} dark={finish === 'white' || finish === 'marble'} />}</group>;
 }

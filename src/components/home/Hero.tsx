@@ -4,7 +4,7 @@ import { getImageProps } from 'next/image';
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import Counter from '@/components/reactbits/Counter';
 import { Btn, Ref } from '@/components/ui';
-import { useMedia, useMounted, useNear, useReducedMotion, useWebGL } from '@/lib/hooks';
+import { useMedia, useReducedMotion, useWebGL } from '@/lib/hooks';
 import { heatOf, plates, sunOf } from '@/data/plates';
 import './hero.css';
 
@@ -22,11 +22,9 @@ function Still({ light, eager }: { light: 'hot' | 'cool'; eager?: boolean }) {
 }
 
 export function Hero() {
-  const mounted = useMounted();
   const phone = useMedia('(max-width: 820px)');
   const reduced = useReducedMotion();
   const gl = useWebGL();
-  const [ref, near] = useNear<HTMLElement>('0px');
   const [temp, setTemp] = useState(30);
   const [ready, setReady] = useState(false);
   const touched = useRef(false);
@@ -42,11 +40,12 @@ export function Hero() {
   }, [reduced, ready, gl]);
 
   return (
-    <section ref={ref} className="hero" style={{ '--heat': heatOf(shown), '--sun': sunOf(shown), '--k': (shown - MIN) / (MAX - MIN) } as CSSProperties} aria-labelledby="hero-title">
+    <section className="hero" style={{ '--heat': heatOf(shown), '--sun': sunOf(shown), '--cold': Math.min(1, Math.max(0, (23 - shown) / 7)), '--k': (shown - MIN) / (MAX - MIN) } as CSSProperties} aria-labelledby="hero-title">
       <div className="hero__stage" data-ready={ready || undefined}>
         <Still light="hot" eager />
-        {mounted && !gl && <Still light="cool" />}
-        {gl && <Scene phone={phone} temp={shown} active={near} still={reduced} onReady={onReady} />}
+        <Still light="cool" />
+        <i className="hero__cold" />
+        {gl && <Scene phone={phone} temp={shown} still={reduced} onReady={onReady} />}
       </div>
       <div className="wrap hero__body">
         <h1 id="hero-title" className="hero__title">
