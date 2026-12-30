@@ -65,6 +65,7 @@ export function Header() {
                   </motion.li>
                 ))}
               </ul>
+              <Link href="/contact" className="btn btn--brand menu__cta" onClick={() => setOpen(false)}>Get a quote</Link>
               <div className="menu__foot">
                 <Link href="/size-finder" onClick={() => setOpen(false)}>Find your size</Link>
                 <Link href="/compare" onClick={() => setOpen(false)}>Compare models</Link>
