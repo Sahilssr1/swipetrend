@@ -5,7 +5,7 @@ See README.md for commands and layout. Rules that are easy to break:
 - **No invented claims.** Every specification or performance figure needs a published Hitachi source, a note in `src/data/notes.ts`, and a `<Ref>` where it appears. No testimonials, prices or awards.
 - The site belongs to **Swipetrend Pvt. Ltd.**, an authorised Hitachi dealer. Write as "we" for Swipetrend, never as Hitachi. Company facts come only from the company profile (`src/data/company.ts`).
 - Keep the footer line saying this is the dealer's website, not Hitachi's.
-- Colours come from the logo: navy `--night`, blue `--brand`, gold `--gold`. Use the `-light` logo files on dark backgrounds.
+- Colours come from the logo: navy `--night`, deep navy `--brand` for buttons, gold `--gold` / `--gold-fill` for highlights and `--gold-ink` for text. No bright blue: the client rejected it. Use the `-light` logo files on dark backgrounds.
 - The contact form never sends data anywhere; it opens the visitor's own WhatsApp or email.
 - Pictures are 3D illustrations from `studio/`. Store photos are Swipetrend's own. Don't add photos taken from Hitachi's site.
 - One typeface (Outfit). In the hero its weight follows the temperature: heavier in heat, lighter in cool.

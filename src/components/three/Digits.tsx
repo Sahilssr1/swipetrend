@@ -11,9 +11,9 @@ export function Digits({ value, dark }: { value: number; dark: boolean }) {
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return [c, t] as const;
   }, []);
   useEffect(() => {
-    const g = canvas.getContext('2d')!; const fam = getComputedStyle(document.body).fontFamily; const ink = dark ? '#6f93a8' : '#e6f5fd';
+    const g = canvas.getContext('2d')!; const fam = getComputedStyle(document.body).fontFamily; const ink = dark ? '#2f6484' : '#e6f5fd';
     g.clearRect(0, 0, 256, 128); g.font = `560 84px ${fam}`; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.shadowColor = dark ? 'rgba(150,200,225,.9)' : 'rgba(190,230,250,.8)'; g.shadowBlur = 16; g.fillStyle = ink; g.fillText(String(value), 128, 68);
+    g.shadowColor = dark ? 'rgba(235,248,255,.95)' : 'rgba(190,230,250,.8)'; g.shadowBlur = 16; g.fillStyle = ink; g.fillText(String(value), 128, 68);
     // The texture is an external GPU resource; flagging it is how three.js re-uploads it.
     // eslint-disable-next-line react-hooks/immutability
     tex.needsUpdate = true; invalidate();

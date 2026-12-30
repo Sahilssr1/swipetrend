@@ -4,10 +4,9 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { heatOf, plates, type Plate } from '@/data/plates';
 import { Air } from './Air';
-import { Digits } from './Digits';
 
 /**
- * Only the moving air and the read-out are drawn live; the photograph underneath is a plain <img>.
+ * Only the moving air is drawn live; the photograph underneath is a plain <img>.
  * The loop stops while the page scrolls or the hero is off screen, so it never competes with scrolling.
  */
 function Stage({ plate, temp, still, onReady }: { plate: Plate; temp: number; still: boolean; onReady: () => void }) {
@@ -44,7 +43,7 @@ function Stage({ plate, temp, still, onReady }: { plate: Plate; temp: number; st
     if (l.n === 40) { if (l.slow > 24) { l.step += 1; if (l.step > 2) { l.run = false; return; } setDpr(l.step === 1 ? 0.6 : 0.35); } l.n = l.slow = 0; }
     invalidate();
   });
-  return <><Digits value={temp} dark /><Air state={air} /></>;
+  return <Air state={air} />;
 }
 
 export default function HeroScene({ phone, temp, still, onReady }: { phone: boolean; temp: number; still: boolean; onReady: () => void }) {

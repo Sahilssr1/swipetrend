@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from 're
 import Counter from '@/components/reactbits/Counter';
 import { Btn, Ref } from '@/components/ui';
 import { useMedia, useReducedMotion, useWebGL } from '@/lib/hooks';
-import { heatOf, plates, sunOf } from '@/data/plates';
+import { heatOf, plates, sunOf, type Plate } from '@/data/plates';
 import './hero.css';
 
 const Scene = dynamic(() => import('@/components/three/HeroScene'), { ssr: false });
@@ -19,6 +19,22 @@ function Still({ light, eager }: { light: 'hot' | 'cool'; eager?: boolean }) {
   const d = getImageProps({ ...common, src: plates.desktop[light] }).props;
   const { srcSet, ...m } = getImageProps({ ...common, src: plates.phone[light] }).props;
   return <picture><source media="(min-width: 821px)" srcSet={d.srcSet} sizes="100vw" /><source srcSet={srcSet} sizes="100vw" /><img {...m} alt="" className={`hero__still hero__still--${light}`} /></picture>;
+}
+
+/** Where the unit's display sits on screen: the photograph's own camera, cropped like object-fit: cover. */
+function Readout({ plate, value }: { plate: Plate; value: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const el = ref.current, box = el?.parentElement; if (!el || !box) return;
+    const place = () => {
+      const w = box.clientWidth, h = box.clientHeight, s = Math.max(w / plate.w, h / plate.h), fw = plate.w * s, fh = plate.h * s;
+      const m = (fw / plate.vw) * (plate.dist / (plate.dist - 0.23)); // pixels per metre at the front panel
+      el.style.left = `${fw / 2 + (0.36 - plate.cx) * m - (fw - w) * plate.ax}px`; el.style.top = `${fh / 2 - (0.178 - plate.cy) * m - (fh - h) * plate.ay}px`;
+      el.style.fontSize = `${0.036 * m}px`; el.style.opacity = '1';
+    };
+    const ro = new ResizeObserver(place); ro.observe(box); return () => ro.disconnect();
+  }, [plate]);
+  return <span ref={ref} className="hero__temp" aria-hidden="true">{value}</span>;
 }
 
 export function Hero() {
@@ -45,6 +61,7 @@ export function Hero() {
         <Still light="hot" eager />
         <Still light="cool" />
         <i className="hero__cold" />
+        <Readout plate={phone ? plates.phone : plates.desktop} value={shown} />
         {gl && <Scene phone={phone} temp={shown} still={reduced} onReady={onReady} />}
       </div>
       <div className="wrap hero__body">

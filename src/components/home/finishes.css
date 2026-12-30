@@ -11,5 +11,5 @@
 .fin__sw input:checked + i { outline-color: currentColor; }
 .fin__sw input:focus-visible + i { outline: 3px dashed currentColor; }
 .fin .btn--line:hover { background: currentColor; }
-.fin .btn--line:hover { background: var(--brand); color: #fff; box-shadow: none; }
+.fin .btn--line:hover { background: var(--gold-fill); color: var(--brand); box-shadow: none; }
 @media (max-width: 900px) { .fin__in { min-height: 0; } .fin__unit { margin-block: 1.5rem; } .fin__unit > div { width: 100%; } .fin__foot { grid-template-columns: 1fr; justify-items: start; } .fin__sw { gap: 1rem; } .fin__sw i { width: 100%; min-width: 5.4rem; } }

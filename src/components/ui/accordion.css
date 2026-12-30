@@ -2,7 +2,7 @@
 .acc details { border-top: 1px solid var(--line); }
 .acc summary { display: flex; justify-content: space-between; gap: 1.5rem; align-items: center; padding-block: 1.3rem; cursor: pointer; list-style: none; transition: color 0.2s; }
 .acc summary::-webkit-details-marker { display: none; }
-.acc summary:hover { color: var(--brand); }
+.acc summary:hover { color: var(--gold-ink); }
 .acc__x { position: relative; flex: none; width: 1rem; height: 1rem; }
 .acc__x::before, .acc__x::after { content: ''; position: absolute; inset: calc(50% - 0.8px) 0 auto; height: 1.6px; background: currentColor; transition: transform 0.35s var(--ease); }
 .acc__x::after { transform: rotate(90deg); }
