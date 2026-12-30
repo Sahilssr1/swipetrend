@@ -1,0 +1,14 @@
+.acc { border-bottom: 1px solid var(--line); interpolate-size: allow-keywords; }
+.acc details { border-top: 1px solid var(--line); }
+.acc summary { display: flex; justify-content: space-between; gap: 1.5rem; align-items: center; padding-block: 1.3rem; cursor: pointer; list-style: none; transition: color 0.2s; }
+.acc summary::-webkit-details-marker { display: none; }
+.acc summary:hover { color: var(--red); }
+.acc__x { position: relative; flex: none; width: 1rem; height: 1rem; }
+.acc__x::before, .acc__x::after { content: ''; position: absolute; inset: calc(50% - 0.8px) 0 auto; height: 1.6px; background: currentColor; transition: transform 0.35s var(--ease); }
+.acc__x::after { transform: rotate(90deg); }
+.acc details[open] .acc__x::after { transform: rotate(0); }
+.acc details::details-content { block-size: 0; overflow: clip; transition: block-size 0.4s var(--ease), content-visibility 0.4s allow-discrete; }
+.acc details[open]::details-content { block-size: auto; }
+.acc__body { padding-bottom: 1.7rem; max-width: 44rem; color: var(--ink-2); display: grid; gap: 0.8rem; }
+.acc__body > .table-wrap { max-width: none; color: var(--ink); }
+.acc--wide .acc__body { max-width: none; }

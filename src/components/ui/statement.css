@@ -1,0 +1,2 @@
+.stmt { margin: 0; }
+.stmt .stmt__t, .stmt.d2 { font-size: clamp(1.9rem, 4.3vw, 4.4rem); line-height: 1.06; font-weight: 600; letter-spacing: -0.034em; text-wrap: pretty; max-width: 19em; }

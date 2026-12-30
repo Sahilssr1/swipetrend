@@ -1,0 +1,10 @@
+.tray { position: fixed; z-index: 60; inset: auto max(1rem, calc((100vw - 78rem) / 2)) 1rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem 1.5rem; padding: 0.8rem 0.9rem 0.8rem 1.1rem; background: var(--ink); color: #eef2f2; border-radius: var(--r-lg); box-shadow: 0 18px 50px rgb(18 23 26 / 0.35); }
+.tray ul { display: flex; gap: 0.5rem; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.tray li { display: flex; align-items: center; gap: 0.3rem; flex: none; padding-left: 0.8rem; border-radius: var(--r); background: var(--night-2); font-size: 0.86rem; line-height: 1.2; }
+.tray li b { display: block; font-weight: 580; }
+.tray li .num { color: var(--night-ink-2); }
+.tray li button { width: 2.75rem; height: 2.75rem; font-size: 1.3rem; line-height: 1; }
+.tray li button:hover { color: #ff8b8f; }
+.tray__end { display: flex; align-items: center; gap: 1rem; flex: none; }
+.tray .link:hover { color: #fff; }
+@media (max-width: 720px) { .tray { flex-direction: column; align-items: stretch; } .tray__end { justify-content: space-between; } }

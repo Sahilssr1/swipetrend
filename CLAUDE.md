@@ -1,0 +1,14 @@
+# CLAUDE.md
+
+See README.md for commands and layout. Rules that are easy to break:
+
+- **No invented claims.** Every specification or performance figure needs a published Hitachi source, a note in `src/data/notes.ts`, and a `<Ref>` where it appears. No testimonials, prices or awards.
+- Keep the concept notice and `noindex` until the brand owner authorises the site.
+- The contact form never sends data anywhere; it opens the visitor's own WhatsApp or email.
+- Pictures are 3D illustrations from `studio/`. Don't add photos taken from Hitachi's site.
+- One typeface (Archivo). Its width axis is part of the design: wide in heat, tight in cool.
+- Class names are global. Check for clashes before adding a short one.
+- Filters keep their state in the URL; read `window.location.search` when writing, not `useSearchParams`.
+- 3D is client-only, pauses off-screen, and must have an image fallback plus a reduced-motion path.
+- Pages that open on a dark picture set `data-hdr="dark"` on that section.
+- Verify with `npm run build`, then Playwright at 1440, 820, 390 and 320 px, with and without reduced motion.

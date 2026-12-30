@@ -1,0 +1,26 @@
+import { PhoneDemo } from '@/components/home/PhoneDemo';
+import { SetupSteps } from '@/components/product/SetupSteps';
+import { Btn, Notes, Out, Ref } from '@/components/ui';
+import { site } from '@/data/site';
+import { meta } from '@/lib/seo';
+import '../pages.css';
+export const metadata = meta('airCloud Go app', 'Control a Hitachi AC from your phone: location-based start and stop, voice control, energy estimates, family sharing and step-by-step pairing.', '/aircloud-go');
+const what: [string, string, number?][] = [
+  ['Starts when you’re nearly home', 'Smart-Fence uses your phone’s location. The AC turns on as you approach, and turns off or switches to an economy temperature when you leave.'],
+  ['Keeps an eye on the bill', 'Enter your tariff, peak and off-peak, and set a monthly budget. The app estimates use and warns you as you get close.', 1],
+  ['Listens', 'Works with Google Home and Amazon Echo, in English and several other languages.'],
+  ['Runs to a timetable', 'Weekly timers and on/off timers, plus one shortcut that switches every connected AC on or off.'],
+  ['Shares nicely', 'Invite up to 20 people. Set limits for children and guests.'],
+  ['Starts a self-clean', 'Trigger FrostWash from the app while the house is empty.'],
+  ['Explains itself', 'If the AC reports a fault, the app shows the error code so the technician arrives prepared.'],
+];
+export default function Page() {
+  return (
+    <>
+      <section className="sec--night" data-hdr="dark" style={{ paddingTop: 'calc(var(--top) + 3rem)', paddingBottom: 'var(--sec)' }}><div className="wrap duo"><div><h1 className="d1">Your AC, minus the remote hunt.</h1><p className="lead">airCloud Go is Hitachi’s free app for iOS and Android. It controls any number of ACs, in any number of homes.</p><div className="btns"><Btn href="#setup">How to set it up</Btn><Btn href="/air-conditioners?has=wifi" variant="line">Models with Wi-Fi</Btn></div></div><div style={{ justifySelf: 'center', width: 'min(21rem, 100%)', justifyItems: 'stretch' }}><PhoneDemo /></div></div></section>
+      <section className="sec" aria-labelledby="what"><div className="wrap split"><h2 id="what" className="d2">What it’s good at</h2><ul className="rows">{what.map(([t, b, n]) => <li key={t}><h3 className="d4">{t}</h3><p className="muted" style={{ marginTop: '.4rem' }}>{b}{n && <Ref n={n} />}</p></li>)}</ul></div></section>
+      <section id="setup" className="sec sec--white" aria-labelledby="set"><div className="wrap split"><div><h2 id="set" className="d2">Pair it in seven steps</h2><p className="lead" style={{ marginTop: '1.2rem' }}>For ACs with built-in Wi-Fi. If yours uses an adapter, follow the <Out href={site.links.aircloud}>adapter instructions</Out> instead.</p></div><SetupSteps /></div></section>
+      <Notes ids={['cost']} />
+    </>
+  );
+}

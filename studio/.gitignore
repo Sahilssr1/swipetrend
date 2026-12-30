@@ -1,0 +1,4 @@
+out/
+*.png
+font.ttf
+__pycache__/

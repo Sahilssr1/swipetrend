@@ -1,0 +1,25 @@
+.fit { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 3rem clamp(2rem, 6vw, 7rem); align-items: center; }
+.fit__txt { display: grid; gap: 1.5rem; }
+.fit__throw { font-size: 1.1rem; } .fit__throw b { font-weight: 640; }
+.scale { display: grid; grid-template-columns: repeat(2, 1fr); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.scale button { text-align: left; padding: 0.9rem 1.1rem; line-height: 1.25; transition: background-color 0.25s, color 0.25s; }
+.scale button:nth-child(2n) { border-left: 1px solid var(--line); } .scale button:nth-child(n + 3) { border-top: 1px solid var(--line); }
+.scale b { display: block; font-size: 1.3rem; font-weight: 620; }
+.scale span { color: var(--ink-2); font-size: 0.93rem; }
+.scale button:hover { background: var(--wall-2); }
+.scale button[aria-pressed='true'] { background: var(--ink); color: #fff; }
+.scale button[aria-pressed='true'] span { color: #bcc7ca; }
+.scale button:focus-visible { outline-offset: -4px; }
+.elev { position: relative; max-width: 42rem; }
+.elev__svg { width: 100%; height: auto; color: #6b777c; }
+.elev__t { font: 500 62px var(--f); fill: var(--ink-2); }
+.elev__t--b { fill: var(--ink); font-weight: 600; }
+.elev img { position: absolute; opacity: 0; transform: translateY(-4%); transition: opacity 0.35s, transform 0.6s var(--ease); filter: drop-shadow(0 14px 14px rgb(18 23 26 / 0.22)); }
+.elev img[data-on] { opacity: 1; transform: none; }
+.elev__facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem 2rem; }
+.elev__facts dt { color: var(--ink-2); font-size: 0.95rem; }
+.elev__facts dd { margin: 0; font-weight: 600; font-size: clamp(1.15rem, 1.7vw, 1.6rem); letter-spacing: -0.02em; }
+.throw { display: grid; gap: 5px; }
+.throw div { background: var(--wall-3); padding: 0.35rem 0.8rem; border-radius: 3px; text-align: right; font-weight: 560; font-size: 0.9rem; color: var(--ink-2); transition: background-color 0.4s, color 0.4s; }
+.throw div[data-on] { background: linear-gradient(90deg, #fff, #a9c4cf); color: var(--ink); }
+@media (max-width: 860px) { .fit { grid-template-columns: 1fr; } .fit__txt { order: -1; } .elev__t { font-size: 92px; } }
