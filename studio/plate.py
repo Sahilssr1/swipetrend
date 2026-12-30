@@ -23,7 +23,7 @@ def sun(az,el,e,c,ang):
     l=bpy.data.lights.new('s','SUN'); l.energy=e; l.color=c; l.angle=math.radians(ang); o=bpy.data.objects.new('s',l); bpy.context.collection.objects.link(o)
     d=Vector((math.sin(math.radians(az))*math.cos(math.radians(el)),math.cos(math.radians(az))*math.cos(math.radians(el)),-math.sin(math.radians(el)))); o.rotation_euler=d.to_track_quat('-Z','Y').to_euler(); return d
 if mode=='hot':
-    d=sun(52,27,7.6,(1,.69,.40),.7); C=Vector((-.35 if dev=='d' else 0,0,-.25 if dev=='d' else -.55))-d*3.0
+    d=sun(52,27,7.6,(1,.69,.40),.7); C=Vector((-.55 if dev=='d' else 0,0,-.25 if dev=='d' else -.55))-d*3.0
     x=d.cross(Vector((0,0,1))).normalized(); z=x.cross(d).normalized()
     root=bpy.data.objects.new('gr',None); bpy.context.collection.objects.link(root); root.matrix_world=__import__('mathutils').Matrix((( x.x,-d.x,z.x,C.x),(x.y,-d.y,z.y,C.y),(x.z,-d.z,z.z,C.z),(0,0,0,1)))
     # louvred blind, a few slats hanging slightly off
@@ -38,7 +38,7 @@ if mode=='hot':
     world((.52,.66,1),.62); area((3.6,-3.2,.6),(0,0,0),2.4,34,(1,.80,.62))
 else:
     world((.46,.66,.92),.17); area((-2.5,-1.55,1.75),(.25,0,.05),1.1,122,(.72,.88,1),sy=1.7); area((3.8,-3.6,-.2),(0,0,0),2.6,16,(.50,.74,1))
-if dev=='d': cx,cz,dist,vw=-.44,-.150,2.6,2.15
+if dev=="d": cx,cz,dist,vw=-.583,-.219,3.2,2.65
 else: cx,cz,dist,vw=0,-.478,3.0,1.12
 c=camera((cx,-dist,cz),(cx,0,cz),50); c.data.sensor_fit='HORIZONTAL'; c.data.sensor_width=36; c.data.lens=36*dist/vw
 s.view_settings.exposure=.02 if mode=='hot' else .42

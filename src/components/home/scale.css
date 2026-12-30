@@ -1,4 +1,4 @@
-.fit { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 3rem clamp(2rem, 6vw, 7rem); align-items: center; }
+.fit { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 3rem clamp(2rem, 4.8vw, 6.02rem); align-items: center; }
 .fit__txt { display: grid; gap: 1.5rem; }
 .fit__throw { font-size: 1.1rem; } .fit__throw b { font-weight: 540; }
 .scale { display: grid; grid-template-columns: repeat(2, 1fr); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
@@ -18,7 +18,7 @@
 .elev img[data-on] { opacity: 1; transform: none; }
 .elev__facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem 2rem; }
 .elev__facts dt { color: var(--ink-2); font-size: 0.95rem; }
-.elev__facts dd { margin: 0; font-weight: 600; font-size: clamp(1.15rem, 1.7vw, 1.6rem); letter-spacing: -0.02em; }
+.elev__facts dd { margin: 0; font-weight: 600; font-size: clamp(1.15rem, 1.36vw, 1.38rem); letter-spacing: -0.02em; }
 .throw { display: grid; gap: 5px; }
 .throw div { background: var(--wall-3); padding: 0.35rem 0.8rem; border-radius: 3px; text-align: right; font-weight: 560; font-size: 0.9rem; color: var(--ink-2); transition: background-color 0.4s, color 0.4s; }
 .throw div[data-on] { background: linear-gradient(90deg, #fff, #a9c4cf); color: var(--ink); }
