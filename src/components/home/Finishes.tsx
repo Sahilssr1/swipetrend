@@ -6,6 +6,7 @@ import type { Finish } from '@/data/catalog';
 import { finishCard } from '@/media';
 import { Btn } from '@/components/ui';
 import './finishes.css';
+import { Words } from '@/components/ui/Words';
 
 const list: { id: Finish; name: string; body: string; tone: string; ink: string; sw: string }[] = [
   { id: 'grey', name: 'Magnum Grey', body: 'For dark walls, home theatres and anyone who has ever painted around an AC.', tone: '#262c31', ink: '#eef2f2', sw: 'linear-gradient(160deg,#6b727a,#2b3035)' },
@@ -18,7 +19,7 @@ export function Finishes() {
   return (
     <section className="fin" style={{ background: f.tone, color: f.ink }} aria-labelledby="fin-title">
       <div className="wrap fin__in">
-        <h2 id="fin-title" className="d1">An AC you<br />won’t hide.</h2>
+        <h2 id="fin-title" className="d1"><Words>An AC you<br />won’t hide.</Words></h2>
         <div className="fin__unit">
           <AnimatePresence initial={false}>
             <motion.div key={f.id} initial={{ opacity: 0, x: 70 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -70 }} transition={{ duration: 0.65, ease: [0.2, 0.7, 0.1, 1] }}>

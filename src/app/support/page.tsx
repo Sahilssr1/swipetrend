@@ -4,6 +4,7 @@ import { Accordion } from '@/components/ui/Accordion';
 import { Btn, Out } from '@/components/ui';
 import { meta } from '@/lib/seo';
 import '../pages.css';
+import { Words } from '@/components/ui/Words';
 export const metadata = meta('Support', 'Help with your Hitachi AC from Swipetrend in Patna: what to check first, who to call, warranty periods and manuals.', '/support');
 const h = site.hitachi;
 const checks = [
@@ -24,12 +25,12 @@ export default function Page() {
           <li><h2 className="d4">Hitachi customer care</h2><a className="big num" href={h.phoneHref}>{h.phone}</a><p className="small muted">For product warranty and complaints. WhatsApp: <a href={`https://wa.me/${h.whatsappId}`} target="_blank" rel="noreferrer">{h.whatsapp}</a></p></li>
         </ul>
       </div>
-      <section className="sec" id="check" aria-labelledby="chk"><div className="wrap split"><div><h2 id="chk" className="d2">Before you call</h2><p className="muted" style={{ marginTop: '1rem' }}>General checks that are safe to do yourself. Your user manual has the last word.</p></div><Accordion items={checks} name="checks" open={0} /></div></section>
-      <section className="sec sec--white" id="warranty" aria-labelledby="war"><div className="wrap"><div className="head-row"><h2 id="war" className="d2">Warranty at a glance</h2><p className="lead">“1 + 9 years” is how Hitachi writes it. Read the card that came with your AC for the conditions.</p></div>
+      <section className="sec" id="check" aria-labelledby="chk"><div className="wrap split"><div><h2 id="chk" className="d2"><Words>Before you call</Words></h2><p className="muted" style={{ marginTop: '1rem' }}>General checks that are safe to do yourself. Your user manual has the last word.</p></div><Accordion items={checks} name="checks" open={0} /></div></section>
+      <section className="sec sec--white" id="warranty" aria-labelledby="war"><div className="wrap"><div className="head-row"><h2 id="war" className="d2"><Words>Warranty at a glance</Words></h2><p className="lead">“1 + 9 years” is how Hitachi writes it. Read the card that came with your AC for the conditions.</p></div>
         <div className="table-wrap" tabIndex={0} role="region" aria-label="Warranty periods"><table style={{ minWidth: '38rem' }}><thead><tr>{['Family', 'Whole machine', 'Controller (PCB)', 'Compressor'].map(h => <th scope="col" key={h}>{h}</th>)}</tr></thead><tbody>{families.map(f => { const w = modelsOf(f.id)[0].warranty; return <tr key={f.id}><th scope="row"><b>{f.name}</b></th><td>{y(w.machine)}</td><td>{y(w.pcb)}</td><td>{y(w.compressor)}</td></tr>; })}</tbody></table></div></div></section>
-      <section className="sec" aria-labelledby="oth"><div className="wrap split"><h2 id="oth" className="d2">Other requests</h2><ul className="rows">
+      <section className="sec" aria-labelledby="oth"><div className="wrap split"><h2 id="oth" className="d2"><Words>Other requests</Words></h2><ul className="rows">
         <li><Out href={h.care}>Register a service request with Hitachi</Out><p className="muted small">On Hitachi’s own website.</p></li><li><Out href={h.resources}>Manuals and catalogues</Out><p className="muted small">Downloads by model.</p></li><li><Out href={h.escalation}>Escalate a complaint</Out><p className="muted small">If Hitachi customer care hasn’t resolved it, contact its management.</p></li><li><Out href={h.ewaste}>Dispose of an old AC</Out><p className="muted small">E-waste and plastic waste guidance (PDF).</p></li></ul></div></section>
-      <section className="sec sec--white"><div className="wrap end"><h2 className="d2">A question, not a problem?</h2><div className="btns"><Btn href="/faqs">Read the FAQs</Btn><Btn href="/contact" variant="line">Write to us</Btn></div></div></section>
+      <section className="sec sec--white"><div className="wrap end"><h2 className="d2"><Words>A question, not a problem?</Words></h2><div className="btns"><Btn href="/faqs">Read the FAQs</Btn><Btn href="/contact" variant="line">Write to us</Btn></div></div></section>
     </>
   );
 }

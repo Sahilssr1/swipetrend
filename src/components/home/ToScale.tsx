@@ -6,6 +6,7 @@ import { airThrow, models } from '@/data/catalog';
 import { front } from '@/media';
 import { Ref } from '@/components/ui';
 import './scale.css';
+import { Words } from '@/components/ui/Words';
 
 const units = [
   { id: '780', label: '780 mm', name: 'Compact split', w: 780, h: 280, img: front[780], size: '1 ton', top: 2150 },
@@ -45,7 +46,7 @@ export function ToScale({ note }: { note: number }) {
           ))}
         </div>
         <div className="fit__txt">
-          <h2 id="scale-title" className="d2">Will it fit over the door?</h2>
+          <h2 id="scale-title" className="d2"><Words>Will it fit over the door?</Words></h2>
           <p className="lead">Drawn to scale from published sizes, beside a standard 2.1 m door. Pick a width.</p>
           <div className="scale" role="group" aria-label="Unit width">
             {units.map((x, k) => <button key={x.id} aria-pressed={k === i} onClick={() => setI(k)}><b className="num">{x.label}</b><span>{x.name}</span></button>)}

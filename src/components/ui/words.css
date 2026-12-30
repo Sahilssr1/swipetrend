@@ -1,0 +1,2 @@
+.w { display: inline-block; }
+[data-words='on'] .w { will-change: transform, opacity; }

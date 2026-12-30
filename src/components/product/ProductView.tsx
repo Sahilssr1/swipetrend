@@ -12,6 +12,7 @@ import { Btn, Ref, Stars } from '@/components/ui';
 import { CompareButton } from './CompareButton';
 import { CostCompare } from './CostCompare';
 import { SpecTable } from './SpecTable';
+import { Words } from '@/components/ui/Words';
 
 const Viewer = dynamic(() => import('@/components/three/Viewer'), { ssr: false });
 const FINISH = { grey: 'Magnum Grey', silver: 'Brushed Silver', marble: 'Marble' } as const;
@@ -69,13 +70,13 @@ export function View({ family, list, m, energyNote, throwNote }: { family: Famil
         </div>
       </section>
 
-      <section className="sec sec--white" aria-labelledby="in-title"><div className="wrap split"><h2 id="in-title" className="d2">What’s in this model</h2><ul className="feat">{m.features.map(f => <li key={f}><b>{featureInfo[f].label}</b><span className="muted">{featureInfo[f].short}</span></li>)}</ul></div></section>
+      <section className="sec sec--white" aria-labelledby="in-title"><div className="wrap split"><h2 id="in-title" className="d2"><Words>What’s in this model</Words></h2><ul className="feat">{m.features.map(f => <li key={f}><b>{featureInfo[f].label}</b><span className="muted">{featureInfo[f].short}</span></li>)}</ul></div></section>
 
       <section className="sec"><div className="wrap"><CostCompare ids={cost.map(x => x.id)} labels={cost.map(x => `${x.name}${cost.filter(y => y.name === x.name).length > 1 ? ` (${x.code})` : ''}`)} note={energyNote} title="What it costs to run." lead={cost.length > 1 ? `This model beside other ${tons(m.tons)} units in the family.` : 'One year of cooling at your own electricity rate.'} /></div></section>
 
-      <section className="sec sec--white" id="specifications" aria-labelledby="spec-title"><div className="wrap split"><div><h2 id="spec-title" className="d2">Specifications</h2><p className="muted" style={{ marginTop: '1rem' }}>{m.name}, <span className="num">{m.code}</span></p></div><SpecTable m={m} /></div></section>
+      <section className="sec sec--white" id="specifications" aria-labelledby="spec-title"><div className="wrap split"><div><h2 id="spec-title" className="d2"><Words>Specifications</Words></h2><p className="muted" style={{ marginTop: '1rem' }}>{m.name}, <span className="num">{m.code}</span></p></div><SpecTable m={m} /></div></section>
 
-      {m.warranty.compressor && <section className="sec sec--tight" aria-labelledby="war-title"><div className="wrap split"><h2 id="war-title" className="d2">Warranty</h2><dl className="warr">{[['Compressor', m.warranty.compressor], ['Controller (PCB)', m.warranty.pcb], ['Whole machine', m.warranty.machine]].map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v?.replace('Years', 'years').replace('Year', 'year')}</dd></div>)}</dl></div></section>}
+      {m.warranty.compressor && <section className="sec sec--tight" aria-labelledby="war-title"><div className="wrap split"><h2 id="war-title" className="d2"><Words>Warranty</Words></h2><dl className="warr">{[['Compressor', m.warranty.compressor], ['Controller (PCB)', m.warranty.pcb], ['Whole machine', m.warranty.machine]].map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v?.replace('Years', 'years').replace('Year', 'year')}</dd></div>)}</dl></div></section>}
     </>
   );
 }

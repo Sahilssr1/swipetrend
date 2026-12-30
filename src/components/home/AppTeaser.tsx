@@ -1,10 +1,11 @@
 import { Btn } from '@/components/ui';
 import { PhoneDemo } from './PhoneDemo';
+import { Words } from '@/components/ui/Words';
 export function AppTeaser() {
   return (
     <section className="sec sec--white app" aria-labelledby="app-title">
       <div className="wrap app__in">
-        <div className="app__a"><h2 id="app-title" className="d2">Leave work. The room gets the message.</h2><p className="lead">airCloud Go links the AC to your phone. It can start cooling as you head home and switch off when you leave.</p><Btn href="/aircloud-go">About airCloud Go</Btn></div>
+        <div className="app__a"><h2 id="app-title" className="d2"><Words>Leave work. The room gets the message.</Words></h2><p className="lead">airCloud Go links the AC to your phone. It can start cooling as you head home and switch off when you leave.</p><Btn href="/aircloud-go">About airCloud Go</Btn></div>
         <PhoneDemo />
         <ul className="app__b">
           <li><b>Smart-Fence</b><span className="muted">Uses your phone’s location to start and stop the AC.</span></li>

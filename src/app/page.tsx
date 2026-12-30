@@ -13,6 +13,7 @@ import { Statement } from '@/components/ui/Statement';
 import { Btn, Notes, Ref } from '@/components/ui';
 import { scenes } from '@/media';
 import '@/components/home/home.css';
+import { Words } from '@/components/ui/Words';
 
 export const metadata: Metadata = { alternates: { canonical: '/' } };
 
@@ -25,7 +26,7 @@ export default function Home() {
       <ToScale note={5} />
       <section className="heat" aria-labelledby="heat-title">
         <Image src={scenes.heat} alt="Outdoor unit on a sunlit terracotta wall, casting a hard shadow" fill sizes="100vw" placeholder="blur" className="drift" />
-        <div className="wrap heat__txt"><h2 id="heat-title" className="d1">The half that<br />stays outside.</h2><p className="lead">While you sit in the cool, the outdoor unit works in full sun. Signature Series and Toushi+ are designed for up to 54 °C.<Ref n={1} /></p><Btn href="/technology#tropical">How it copes</Btn></div>
+        <div className="wrap heat__txt"><h2 id="heat-title" className="d1"><Words>The half that<br />stays outside.</Words></h2><p className="lead">While you sit in the cool, the outdoor unit works in full sun. Signature Series and Toushi+ are designed for up to 54 °C.<Ref n={1} /></p><Btn href="/technology#tropical">How it copes</Btn></div>
       </section>
       <Range />
       <Store />

@@ -3,13 +3,14 @@ import { footerNav, site } from '@/data/site';
 import { Logo } from '@/components/ui/Logo';
 import { Btn } from '@/components/ui';
 import './footer.css';
+import { Words } from '@/components/ui/Words';
 
 export function Footer() {
   return (
     <footer className="ftr sec--night">
       <div className="wrap">
         <div className="ftr__top">
-          <h2 className="d1">Come in from<br />the heat.</h2>
+          <h2 className="d1"><Words>Come in from<br />the heat.</Words></h2>
           <div className="btns"><Btn href="/contact" variant="brand">Get a quote</Btn><Btn href={site.store.map} variant="line">Visit the store</Btn></div>
         </div>
         <div className="ftr__grid">

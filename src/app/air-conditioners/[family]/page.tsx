@@ -11,6 +11,7 @@ import type { NoteId } from '@/data/notes';
 import { crumbs, meta } from '@/lib/seo';
 import { site } from '@/data/site';
 import '@/components/home/range.css';
+import { Words } from '@/components/ui/Words';
 
 type Props = { params: Promise<{ family: string }> };
 export const dynamicParams = false;
@@ -36,13 +37,13 @@ export default async function Page({ params }: Props) {
       </div>
       <section className="sec sec--night" aria-labelledby="why-title">
         <div className="wrap">
-          <div className="head-row"><h2 id="why-title" className="d1">{f.line}</h2><p className="lead">Best for: {f.best.charAt(0).toLowerCase() + f.best.slice(1)}.</p></div>
+          <div className="head-row"><h2 id="why-title" className="d1"><Words>{f.line}</Words></h2><p className="lead">Best for: {f.best.charAt(0).toLowerCase() + f.best.slice(1)}.</p></div>
           <ul className="hl">{f.highlights.map(h => <li key={h.title}><h3 className="d4">{h.title}</h3><p className="muted">{h.body}{h.note && <Ref n={n(h.note)} />}</p></li>)}</ul>
         </div>
       </section>
       <div className="scene"><Image src={scene.img} alt={scene.alt} fill sizes="100vw" placeholder="blur" /></div>
       <section className="sec" aria-labelledby="more-title"><div className="wrap">
-        <div className="head-row"><h2 id="more-title" className="d2">Look around</h2><p className="lead">Specifications come from the <Out href={f.source}>official {f.name} page</Out>.</p></div>
+        <div className="head-row"><h2 id="more-title" className="d2"><Words>Look around</Words></h2><p className="lead">Specifications come from the <Out href={f.source}>official {f.name} page</Out>.</p></div>
         <div className="range">{others.map(o => <Link key={o.id} href={`/air-conditioners/${o.id}`} className="tile tile--cut"><div className="tile__img"><Image src={familyCard[o.id]} alt="" sizes="24vw" /></div><div className="tile__txt"><h3 className="d3">{o.name}</h3><p>{o.line}</p><p className="tile__facts small"><span>{o.kind}</span><Arrow /></p></div></Link>)}</div>
       </div></section>
       <Notes ids={ids} />

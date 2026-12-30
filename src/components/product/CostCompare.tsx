@@ -5,6 +5,7 @@ import { modelById, type Model } from '@/data/catalog';
 import { inr, num } from '@/lib/format';
 import { Ref } from '@/components/ui';
 import './cost.css';
+import { Words } from '@/components/ui/Words';
 
 /** Yearly running cost from the published BEE energy figure and the visitor's own tariff. */
 export function CostCompare({ ids, labels, note, title, lead }: { ids: string[]; labels?: string[]; note: number; title: string; lead: string }) {
@@ -17,7 +18,7 @@ export function CostCompare({ ids, labels, note, title, lead }: { ids: string[];
   return (
     <div className="cost">
       <div className="cost__side">
-        <h2 className="d2">{title}</h2>
+        <h2 className="d2"><Words>{title}</Words></h2>
         <p className="lead">{lead}<Ref n={note} /></p>
         <div className="field cost__rate">
           <label htmlFor={id}>Your electricity rate: <span className="num">₹{rate.toFixed(1)}</span> a unit</label>

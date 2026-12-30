@@ -5,6 +5,7 @@ import { models, throwOf, type Model } from '@/data/catalog';
 import { num, tons } from '@/lib/format';
 import { Btn, Ref } from '@/components/ui';
 import { ProductCard } from './ProductCard';
+import { Words } from '@/components/ui/Words';
 
 const FACTORS = ['Top floor or a roof in full sun', 'Large west or south-facing windows', 'Ceiling higher than 10 ft', 'Usually more than four people', 'Open to a kitchen'];
 
@@ -52,7 +53,7 @@ export function SizeFinder() {
         </div>
       </div>
       <div className="wrap" style={{ paddingTop: 'clamp(3.5rem,7vw,6.5rem)' }}>
-        {picks.length ? (<><div className="head-row"><h2 className="d2">Models that cover it</h2><p className="lead">The smallest rated capacity that meets {num(btu)} BTU/h, most efficient first.</p></div><div className="grid">{picks.map(m => <ProductCard key={m.id} m={m} />)}</div><p className="small muted" style={{ marginTop: '1rem' }}>{tons(top.tons)} is the nominal class from the model number; rated output is {num(top.btu)} BTU/h.</p></>)
+        {picks.length ? (<><div className="head-row"><h2 className="d2"><Words>Models that cover it</Words></h2><p className="lead">The smallest rated capacity that meets {num(btu)} BTU/h, most efficient first.</p></div><div className="grid">{picks.map(m => <ProductCard key={m.id} m={m} />)}</div><p className="small muted" style={{ marginTop: '1rem' }}>{tons(top.tons)} is the nominal class from the model number; rated output is {num(top.btu)} BTU/h.</p></>)
           : (<div className="empty"><h2 className="d3">That’s bigger than one of these units can cover.</h2><p className="muted">{num(btu)} BTU/h needs several cassettes or a VRF system. We can plan it with you.</p><div className="btns"><Btn href="/business">Systems for large spaces</Btn><Btn href="/contact?topic=business" variant="line">Ask about a project</Btn></div></div>)}
       </div>
     </>
