@@ -1,4 +1,5 @@
 out/
 *.png
+!silver.png
 font.ttf
 __pycache__/

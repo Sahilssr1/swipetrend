@@ -1,6 +1,10 @@
-import sys; from lib import *
+from split2 import *
+split=lambda W,H,D,fin='white',open_=34,digits='24': split2(W,H,D,fin,open_,digits)
+finishes=fin2
 def light(k=1):
-    world((.9,.95,1),.42); area((-1.6*k,-1.9*k,1.7*k),(0,0,.15),1.5*k,62*k*k); area((1.8*k,-1.2*k,.3*k),(0,0,.15),.9*k,12*k*k); area((0,-.6*k,1.6*k),(0,-.1,.2),1.2*k,18*k*k,sy=.3)
+    # one big window from upper left, a dim cool room, a thin strip for the edge highlight
+    s=bpy.context.scene; s.view_settings.exposure=.42
+    world((.62,.74,.92),.26); area((-1.5*k,-1.5*k,1.9*k),(0,-.05,.12),1.0*k,74*k*k,(1,.96,.90)); area((2.0*k,-1.5*k,.1*k),(0,0,.1),.7*k,9*k*k,(.78,.88,1)); area((.2*k,-.5*k,1.7*k),(0,-.1,.2),1.5*k,13*k*k,sy=.16)
 P={ # name:(builder, k, loc, target, lens, w,h)
  'signature-grey':lambda:split(1050,294,255,'grey'),'signature-silver':lambda:split(1050,294,250,'silver'),'signature-marble':lambda:split(1050,294,250,'marble'),
  'toushi':lambda:split(950,294,230,'white'),'senpai':lambda:split(1050,294,250,'white',40,None)}
@@ -20,12 +24,4 @@ elif n in P:
 elif n=='kaze': window_unit(); light(1.4); camera((-1.25,-3.0,.62),(0,-.36,.205),92); render('card-kaze',1600,1100,sm,True)
 elif n=='cassette': c=cassette(); c.rotation_euler=(math.radians(62),0,0); light(1.5); area((0,-1.6,-1.6),(0,0,0),1.4,50); camera((-1.2,-3.6,-.35),(0,-.20,-.16),82); render('card-cassette',1600,1100,sm,True)
 elif n=='sidesmart': outdoor(1050,1650,420,2); light(2.8); camera((-2.2,-5.6,1.35),(0,-.2,.82),92); render('card-sidesmart',1100,1400,sm,True)
-elif n=='glb':
-    r=split(950,294,230,'white',0,None)
-    # merge everything but the front, flap and accent
-    keep=('front','flap','accent'); rest=[o for o in r.children if o.name.split('.')[0] not in keep]
-    bpy.ops.object.select_all(action='DESELECT')
-    for o in rest: o.select_set(True)
-    bpy.context.view_layer.objects.active=rest[0]; bpy.ops.object.join(); rest[0].name='body'
-    bpy.ops.export_scene.gltf(filepath=HERE+'/out/ac.glb',export_format='GLB',export_yup=True,export_apply=True,export_lights=False,export_cameras=False)
 print('DONE',n)

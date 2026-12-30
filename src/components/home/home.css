@@ -20,7 +20,7 @@
 .ph__s { border-radius: 2.05rem; background: color-mix(in oklab, #e9b596 calc(var(--h) * 100%), #cfe0e7); transition: background-color 0.8s; padding: 1.5rem 1.25rem 1.25rem; aspect-ratio: 9 / 18.2; display: flex; flex-direction: column; justify-content: space-between; }
 .ph__top { display: flex; justify-content: space-between; font-weight: 600; font-size: 0.95rem; }
 .ph__off .ph__s { background: #b9c1c4; }
-.ph__t { font-size: 6.6rem; font-weight: 580; letter-spacing: -0.06em; line-height: 1; text-align: center; font-stretch: 90%; }
+.ph__t { font-size: 6.6rem; font-weight: 580; letter-spacing: -0.045em; line-height: 1; text-align: center; }
 .ph__off .ph__t { opacity: 0.35; }
 .ph__pm { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
 .ph button { background: rgb(255 255 255 / 0.55); border-radius: 10px; min-height: 3.1rem; font-weight: 560; font-size: 0.95rem; transition: background-color 0.2s; }

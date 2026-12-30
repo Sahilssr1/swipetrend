@@ -3,17 +3,17 @@ import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 
-const N = 96;
+const N = 130;
 const vert = /* glsl */ `
   attribute vec4 seed;
   uniform float uTime, uSwing, uFlow;
-  varying float vT, vPhase, vFade;
+  varying float vT, vPhase, vFade, vX;
   vec3 path(float t){
     float lane = seed.x;
     float spread = 1.0 + t * (1.1 + seed.w * .5);
     float x = lane * spread + uSwing * t * t * 1.15 + sin(t * 5.0 + seed.y * 6.28 + uTime * .5) * .018 * t;
     float y = .035 - t * (.42 + seed.z * .34) - t * t * .34 + sin(t * 4.0 + uTime * .7 + lane * 7.0) * .012 * t;
-    float z = .175 + t * (1.15 + seed.w * .55);
+    float z = .185 + t * (.95 + seed.w * .5);
     return vec3(x, y, z);
   }
   void main(){
@@ -22,19 +22,20 @@ const vert = /* glsl */ `
     vec3 q = path(min(t + .02, 1.02));
     vec3 dir = normalize(q - p + 1e-5);
     vec3 side = normalize(cross(dir, normalize(cameraPosition - (modelMatrix * vec4(p,1.)).xyz)));
-    p += side * position.x * (.0035 + t * .011) * (.6 + seed.w);
-    vT = t; vPhase = seed.y; vFade = .45 + .55 * seed.z;
+    p += side * position.x * (.004 + t * .030) * (.5 + seed.w * 1.3);
+    vX = position.x; vT = t; vPhase = seed.y; vFade = .45 + .55 * seed.z;
     gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.);
   }`;
 const frag = /* glsl */ `
   uniform float uTime, uFlow; uniform vec3 uColor;
-  varying float vT, vPhase, vFade;
+  varying float vT, vPhase, vFade, vX;
   void main(){
     float head = fract(uTime * (.12 + .16 * uFlow) + vPhase);
     float d = head * 1.5 - vT;
-    float streak = smoothstep(0., .02, d) * smoothstep(.55, .02, d);
-    float ends = smoothstep(0., .06, vT) * smoothstep(1., .55, vT);
-    gl_FragColor = vec4(uColor, (streak * .75 + .10) * ends * vFade * (.45 + .55 * uFlow));
+    float streak = smoothstep(0., .16, d) * smoothstep(.75, .10, d);
+    float soft = 1. - vX * vX; soft *= soft; // feathered edges: vapour, not ribbon
+    float ends = smoothstep(0., .06, vT) * smoothstep(.92, .30, vT);
+    gl_FragColor = vec4(uColor, (streak * .30 + .022) * soft * ends * vFade * (.25 + .75 * uFlow));
     #include <colorspace_fragment>
   }`;
 

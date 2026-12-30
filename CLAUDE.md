@@ -6,7 +6,7 @@ See README.md for commands and layout. Rules that are easy to break:
 - Keep the concept notice in the footer and `noindex` until the brand owner authorises the site.
 - The contact form never sends data anywhere; it opens the visitor's own WhatsApp or email.
 - Pictures are 3D illustrations from `studio/`. Don't add photos taken from Hitachi's site.
-- One typeface (Archivo). Its width axis is part of the design: wide in heat, tight in cool.
+- One typeface (Outfit). In the hero its weight follows the temperature: heavier in heat, lighter in cool.
 - Class names are global. Check for clashes before adding a short one.
 - Filters keep their state in the URL; read `window.location.search` when writing, not `useSearchParams`.
 - 3D is client-only, pauses off-screen, and must have an image fallback plus a reduced-motion path.

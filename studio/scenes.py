@@ -1,6 +1,8 @@
-import sys; from lib import *
+from split2 import *
 import random
 random.seed(4)
+split=lambda W,H,D,fin='white',open_=34,digits='24': split2(W,H,D,fin,open_,digits)
+finishes=fin2
 def M(n,c,r=.6,**k): return mat(n,c,r,**k)
 def bump(m,scale,strength,detail=6):
     nt=m.node_tree; n=nt.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=scale; n.inputs['Detail'].default_value=detail
@@ -202,7 +204,7 @@ def coil(state):
     c=camera((.030,-.150,.078),(.004,-.02,.050),62); c.data.dof.use_dof=True; c.data.dof.focus_distance=.128; c.data.dof.aperture_fstop=5.6
 def explode():
     W,H,D=.95,.294,.23; r=split(950,294,230,'white',0,None)
-    move={'front':(-.0,-.62,.0),'accent':(0,-.62,0),'flap':(0,-.30,-.13),'vane':(0,0,0)}
+    move={'front':(-.0,-.62,.0),'accent':(0,-.62,0),'sensor':(0,-.62,0),'flap':(0,-.30,-.13),'vane':(0,0,0)}
     for o in list(r.children):
         k=o.name.split('.')[0]
         if k in move: o.location=Vector(o.location)+Vector(move[k])
@@ -229,7 +231,7 @@ def explode():
     for i in range(9): cyl('fd',.053,-.40+.1*i,.095,.125,.003,k,r,'x',48)
     r.children[0]
     for o in r.children:
-        if o.name.split('.')[0] in('body','cap','liner'): o.location=(0,.34,0)
+        if o.name.split('.')[0] in('body','cap','liner','plate'): o.location=(0,.34,0)
     world((.9,.95,1),.4); area((-1.8,-2.0,2.0),(0,-.1,.15),1.6,95); area((2,-1.4,.4),(0,-.1,.1),1,22); area((0,.6,1.6),(0,0,.2),1.2,20)
     camera((-2.35,-2.75,1.45),(.03,-.13,.10),62)
 SC=dict(day=day,night=night,marble=marble,office=office,roof=roof,heat=heat,windowac=windowac,explode=explode)

@@ -1,66 +1,70 @@
 'use client';
 import { useEffect, useMemo, useRef } from 'react';
-import { useFrame, useThree } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
 import { useGLTF, useTexture } from '@react-three/drei';
 import * as THREE from 'three';
 import type { Finish } from '@/data/catalog';
+import { Digits } from './Digits';
 
-export const UNIT = { w: 0.95, h: 0.294, d: 0.23 };
-const FLAP_OPEN = 0.62;
+const FLAP_OPEN = 0.6;
 
-/** The 950 mm indoor unit, built to published dimensions. Origin: bottom centre of the back plate. */
+/** Moulding grain (fine) and handling variation (slow), used as bump and roughness so highlights break up. */
+function surfaceTexture(size: number, fine: number) {
+  const d = new Uint8Array(size * size * 4); let s = 11; const rnd = () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
+  const g = 9, grid = Array.from({ length: g * g }, rnd); const f = (x: number) => x * x * (3 - 2 * x);
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    const u = (x / size) * g, v = (y / size) * g, i = u | 0, j = v | 0, a = f(u - i), b = f(v - j), q = (k: number, l: number) => grid[(l % g) * g + (k % g)];
+    const slow = (q(i, j) * (1 - a) + q(i + 1, j) * a) * (1 - b) + (q(i, j + 1) * (1 - a) + q(i + 1, j + 1) * a) * b;
+    const n = Math.round(255 * (slow * (1 - fine) + rnd() * fine)); d.set([n, n, n, 255], (y * size + x) * 4);
+  }
+  const t = new THREE.DataTexture(d, size, size); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 8; t.needsUpdate = true; return t;
+}
+
+/** The 950 mm indoor unit, built to published dimensions with baked occlusion. Origin: bottom centre of the back plate. */
 export function Unit({ finish = 'white', digits, swing = true }: { finish?: Finish | 'white'; digits?: number; swing?: boolean }) {
   const { scene } = useGLTF('/ac.glb', false);
   const flap = useRef<THREE.Object3D>(null);
   const root = useMemo(() => scene.clone(true), [scene]);
-  const [map] = useTexture(finish === 'marble' || finish === 'silver' ? [`/${finish}.webp`] : []);
-  const [skin, base] = useMemo(() => {
-    const P = THREE.MeshPhysicalMaterial;
+  const [ao, map] = useTexture(['/ao.webp', ...(finish === 'marble' || finish === 'silver' ? [`/${finish}.webp`] : [])]);
+  const skin = useMemo(() => {
+    const occ = ao.clone(); occ.flipY = false; occ.channel = 1; occ.needsUpdate = true;
+    const grain = surfaceTexture(256, 0.85); grain.repeat.set(9, 9); const wear = surfaceTexture(256, 0.12); wear.repeat.set(2, 2);
+    const shared = { aoMap: occ, aoMapIntensity: 1 };
+    const P = THREE.MeshPhysicalMaterial, S = THREE.MeshStandardMaterial;
     let tex: THREE.Texture | null = null;
     if (map) { tex = map.clone(); tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.flipY = false; tex.anisotropy = 8; tex.needsUpdate = true; }
-    if (finish === 'grey') return [new P({ color: '#3b4046', roughness: 0.36, metalness: 0.55, clearcoat: 0.4, clearcoatRoughness: 0.1 }), '#33383d'] as const;
-    if (finish === 'silver') return [new P({ map: tex, roughness: 0.36, metalness: 0.8 }), '#a5a9ac'] as const;
-    if (finish === 'marble') return [new P({ map: tex, roughness: 0.16, clearcoat: 0.8, clearcoatRoughness: 0.06 }), '#e6e6e3'] as const;
-    return [new P({ color: '#f2f4f4', roughness: 0.32, clearcoat: 0.5, clearcoatRoughness: 0.12 }), '#eceeee'] as const;
-  }, [map, finish]);
+    const [front, base] =
+      finish === 'grey' ? [new P({ ...shared, color: '#4a4f55', roughness: 0.52, roughnessMap: wear, bumpMap: grain, bumpScale: 0.25, metalness: 0.5, clearcoat: 0.3, clearcoatRoughness: 0.22 }), '#3a3e43']
+      : finish === 'silver' ? [new P({ ...shared, map: tex, roughness: 0.34, metalness: 0.9, anisotropy: 0.6 }), '#9ea2a5']
+      : finish === 'marble' ? [new P({ ...shared, map: tex, roughness: 0.3, roughnessMap: wear, clearcoat: 0.7, clearcoatRoughness: 0.08, sheen: 0.25, sheenColor: new THREE.Color('#fff3e6'), sheenRoughness: 0.8 }), '#dcdbd7']
+      : [new P({ ...shared, color: '#eceeec', roughness: 0.62, roughnessMap: wear, bumpMap: grain, bumpScale: 0.3, clearcoat: 0.42, clearcoatRoughness: 0.2 }), '#e6e8e6'];
+    const body = new P({ ...shared, color: base, roughness: 0.5, metalness: finish === 'grey' || finish === 'silver' ? 0.4 : 0 });
+    return {
+      front, flap: front, body, inner: finish === 'grey' || finish === 'silver' ? body : new S({ ...shared, color: '#c9cccc', roughness: 0.6 }),
+      dark: new S({ ...shared, color: '#24282b', roughness: 0.55 }), accent: new S({ ...shared, color: '#c3c8cb', roughness: 0.28, metalness: 1 }),
+    } as Record<string, THREE.Material>;
+  }, [ao, map, finish]);
 
   useEffect(() => {
-    const shell = new THREE.MeshPhysicalMaterial({ color: base, roughness: 0.42, metalness: finish === 'grey' ? 0.4 : 0 });
-    const dark = new THREE.MeshStandardMaterial({ color: '#0d1012', roughness: 0.7 });
     root.traverse(o => {
       const m = o as THREE.Mesh; if (!m.isMesh) return;
-      const names = `${m.name} ${m.parent?.name} ${(m.material as THREE.Material).name}`;
-      if (/front|flap/.test(names)) m.material = skin;
-      else if (/cavity|vane/.test((m.material as THREE.Material).name) || m.userData.dark) { m.userData.dark = true; m.material = dark; }
-      else if (/accent/.test(names)) m.material = new THREE.MeshStandardMaterial({ color: '#cfd4d7', roughness: 0.2, metalness: 1 });
-      else m.material = shell;
+      m.userData.part ??= (m.material as THREE.Material).name.replace(/^m_/, '');
+      m.material = skin[m.userData.part] ?? skin.body; m.castShadow = m.receiveShadow = true;
     });
-    flap.current = root.getObjectByName('flap') ?? null;
-    return () => { shell.dispose(); skin.dispose(); skin.map?.dispose(); };
-  }, [root, skin, base, finish]);
+    // Mesh compression re-centres nodes, so the louvre gets its hinge back here (metres).
+    if (!root.getObjectByName('hinge')) {
+      const hinge = new THREE.Group(); hinge.name = 'hinge'; hinge.position.set(0, 0.01, 0.1173); root.add(hinge); root.updateMatrixWorld(true);
+      const louvre = root.getObjectByName('flap'); if (louvre) hinge.attach(louvre);
+    }
+    flap.current = root.getObjectByName('hinge') ?? null;
+  }, [root, skin]);
+  useEffect(() => () => { for (const m of new Set(Object.values(skin))) m.dispose(); }, [skin]);
 
   useFrame(({ clock }, dt) => {
     if (!flap.current) return;
-    const target = swing ? FLAP_OPEN + Math.sin(clock.elapsedTime * 0.7) * 0.13 : FLAP_OPEN;
+    const target = swing ? FLAP_OPEN + Math.sin(clock.elapsedTime * 0.7) * 0.1 : FLAP_OPEN;
     flap.current.rotation.x = THREE.MathUtils.damp(flap.current.rotation.x, target, 2.4, Math.min(dt, 0.05));
   });
-
   return <group><primitive object={root} />{digits !== undefined && <Digits value={digits} dark={finish === 'white' || finish === 'marble'} />}</group>;
-}
-
-function Digits({ value, dark }: { value: number; dark: boolean }) {
-  const invalidate = useThree(s => s.invalidate);
-  const [canvas, tex] = useMemo(() => {
-    const c = document.createElement('canvas'); c.width = 192; c.height = 96;
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return [c, t] as const;
-  }, []);
-  useEffect(() => {
-    const g = canvas.getContext('2d')!; const fam = getComputedStyle(document.body).fontFamily;
-    g.clearRect(0, 0, 192, 96); g.fillStyle = dark ? '#5d7c8c' : '#dff1fa'; g.font = `600 74px ${fam}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(value), 96, 52);
-    // The texture is an external GPU resource; flagging it is how three.js re-uploads it.
-    // eslint-disable-next-line react-hooks/immutability
-    tex.needsUpdate = true; invalidate();
-  }, [value, dark, canvas, tex, invalidate]);
-  return <mesh position={[0.365, 0.178, 0.2295]}><planeGeometry args={[0.084, 0.042]} /><meshBasicMaterial map={tex} transparent toneMapped={false} depthWrite={false} /></mesh>;
 }
 useGLTF.preload('/ac.glb', false);

@@ -83,7 +83,7 @@
 .feat { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 0 2.5rem; }
 .feat li { border-top: 1px solid var(--line); padding: 1rem 0; } .feat b { font-weight: 600; display: block; }
 .warr { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-.warr dd { margin: 0; font-size: clamp(1.7rem, 3.2vw, 3rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.1; }
+.warr dd { margin: 0; font-size: clamp(1.7rem, 3.2vw, 3rem); font-weight: 460; letter-spacing: -0.035em; line-height: 1.1; }
 .warr dt { color: var(--ink-2); }
 @media (max-width: 1000px) { .hl { grid-template-columns: 1fr 1fr; } .pdp__top { grid-template-columns: 1fr; } .pdp__view { position: relative; top: 0; height: min(56vh, 30rem); } }
 @media (max-width: 560px) { .hl, .warr { grid-template-columns: 1fr; } .warr { gap: 1rem; } .pdp__view { height: 20rem; } }
@@ -93,7 +93,7 @@
 .cmp th:first-child { width: 12.5rem; position: sticky; left: 0; background: var(--wall); z-index: 1; font-weight: 500; color: var(--ink-2); }
 .cmp thead th { vertical-align: bottom; padding-bottom: 1.2rem; }
 .cmp thead img { height: 7rem; width: auto; max-width: 100%; object-fit: contain; object-position: left bottom; margin-bottom: 1rem; }
-.cmp thead b { display: block; font-size: 1.15rem; font-weight: 620; letter-spacing: -0.015em; line-height: 1.2; }
+.cmp thead b { display: block; font-size: 1.15rem; font-weight: 500; letter-spacing: -0.015em; line-height: 1.2; }
 .cmp td { font-weight: 560; }
 .cmp tr[data-same] td { color: var(--ink-2); font-weight: 400; }
 .cmp td[data-best]::after { content: 'Best'; margin-left: 0.6rem; font-size: 0.8rem; font-weight: 600; color: #fff; background: var(--red); border-radius: 3px; padding: 0.1rem 0.4rem; }

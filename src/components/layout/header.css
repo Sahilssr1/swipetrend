@@ -1,8 +1,8 @@
 .hdr { position: fixed; inset: 0 0 auto; z-index: 100; transition: background-color 0.3s; }
 .hdr[data-solid] { background: color-mix(in srgb, var(--wall) 94%, transparent); backdrop-filter: blur(14px); }
 .hdr__bar { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: var(--head); }
-.hdr__logo { font-weight: 760; font-size: 1.38rem; letter-spacing: -0.03em; font-stretch: 118%; text-decoration: none; white-space: nowrap; }
-.hdr__logo span { font-weight: 420; font-stretch: 100%; letter-spacing: -0.015em; font-size: 0.98rem; margin-left: 0.3em; }
+.hdr__logo { font-weight: 640; font-size: 1.38rem; letter-spacing: -0.03em; text-decoration: none; white-space: nowrap; }
+.hdr__logo span { font-weight: 420; letter-spacing: -0.015em; font-size: 0.98rem; margin-left: 0.3em; }
 .hdr__nav { display: flex; gap: clamp(0.9rem, 1.7vw, 1.9rem); }
 .hdr__nav a, .hdr__cmp { position: relative; text-decoration: none; font-weight: 500; font-size: 0.98rem; padding: 0.6rem 0; }
 .hdr__nav a::after { content: ''; position: absolute; inset: auto 0 0.4rem; height: 1.5px; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform 0.35s var(--ease); }
@@ -17,7 +17,7 @@
 .hdr__burger[aria-expanded='true'] i + i { transform: rotate(-45deg); }
 .menu { position: absolute; inset: 100% 0 auto; height: calc(100dvh - 100%); overflow: auto; background: var(--wall); }
 .menu nav { min-height: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; padding-block: 1.5rem 2.5rem; }
-.menu li a { display: block; font-size: clamp(2.1rem, 10.5vw, 3.6rem); line-height: 1.16; font-weight: 620; letter-spacing: -0.035em; font-stretch: 112%; text-decoration: none; padding: 0.12em 0; }
+.menu li a { display: block; font-size: clamp(2.1rem, 10.5vw, 3.6rem); line-height: 1.16; font-weight: 460; letter-spacing: -0.035em; text-decoration: none; padding: 0.12em 0; }
 .menu li a[aria-current] { color: var(--red); }
 .menu__foot { display: grid; grid-template-columns: 1fr 1fr; gap: 0.2rem 1.5rem; border-top: 1px solid var(--line); padding-top: 1.1rem; }
 .menu__foot a { padding: 0.55rem 0; font-weight: 500; text-decoration: none; }

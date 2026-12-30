@@ -5,10 +5,16 @@ Blender scripts behind every product picture, room scene and the web 3D model. U
 ```bash
 python3.13 -m venv .venv && . .venv/bin/activate && pip install bpy pillow numpy
 # optional: save an Archivo TTF as studio/font.ttf for the display digits
-python tex.py                          # marble and brushed-metal textures
-python products.py toushi 72           # signature-grey|silver|marble, toushi, senpai, kaze, cassette, sidesmart, front-780|950|1050|window|cassette|odu|vrf, glb
+mkdir -p out
+python tex.py                          # marble texture
+python plate.py hot d 2400 1350 72     # hero photographs: hot|cool, d (2400x1350) or m (1080x2400)
+python products.py toushi 80           # signature-grey|silver|marble, toushi, senpai, kaze, cassette, sidesmart, front-*
 python scenes.py day 2000 1250 64      # day night marble office roof heat windowac explode coil-dust|frost|wash
-python export.py                       # writes src/media/*.webp and public/*.webp
+python live.py                         # out/ac.glb and out/ao.png (baked occlusion) for the 3D viewer
+python env.py                          # out/room.hdr, the room it reflects
+python export.py                       # writes src/media/*.webp
 ```
 
-`products.py glb` writes `out/ac.glb`; copy it to `public/ac.glb`.
+The hero camera in `plate.py` and `src/data/plates.ts` must match: the live air and digits are drawn over the photograph from the same position.
+Compress the model with `npx @gltf-transform/cli meshopt out/ac.glb ../public/ac.glb --level medium`.
+`silver.png` (brushed metal) is the source of `public/silver.webp`.

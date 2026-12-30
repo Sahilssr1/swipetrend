@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
-import { Archivo } from 'next/font/google';
+import { Outfit } from 'next/font/google';
 import { site } from '@/data/site';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
@@ -9,7 +9,7 @@ import { SmoothScroll } from '@/components/layout/SmoothScroll';
 import './globals.css';
 import '@/components/product/product.css';
 
-const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-archivo', display: 'swap' });
+const outfit = Outfit({ subsets: ['latin'], variable: '--font-outfit', display: 'swap' });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -25,7 +25,7 @@ export const viewport: Viewport = { themeColor: '#12171a', width: 'device-width'
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en-IN" className={archivo.variable}>
+    <html lang="en-IN" className={outfit.variable}>
       <body>
         <a href="#main" className="skip">Skip to content</a>
         <SmoothScroll />

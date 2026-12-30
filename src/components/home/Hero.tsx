@@ -1,11 +1,11 @@
 'use client';
 import dynamic from 'next/dynamic';
-import Image from 'next/image';
+import { getImageProps } from 'next/image';
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import Counter from '@/components/reactbits/Counter';
 import { Btn, Ref } from '@/components/ui';
-import { useNear, useReducedMotion, useWebGL } from '@/lib/hooks';
-import card from '@/media/card-toushi.webp';
+import { useMedia, useMounted, useNear, useReducedMotion, useWebGL } from '@/lib/hooks';
+import { heatOf, plates, sunOf } from '@/data/plates';
 import './hero.css';
 
 const Scene = dynamic(() => import('@/components/three/HeroScene'), { ssr: false });
@@ -13,7 +13,17 @@ const MIN = 16, MAX = 30;
 
 const word = (t: number) => (t <= 18 ? 'Fetch a blanket' : t <= 21 ? 'Properly cold' : t <= 23 ? 'Cool' : t === 24 ? 'The default on every star-rated AC in India' : t <= 26 ? 'Easy on the bill' : t <= 28 ? 'Just taking the edge off' : 'Is it even on?');
 
+/** The same photograph the WebGL layer uses, so the page looks finished before any script runs. */
+function Still({ light, eager }: { light: 'hot' | 'cool'; eager?: boolean }) {
+  const common = { alt: '', fill: true, quality: 85, sizes: '100vw', ...(eager ? { loading: 'eager' as const, fetchPriority: 'high' as const } : {}) };
+  const d = getImageProps({ ...common, src: plates.desktop[light] }).props;
+  const { srcSet, ...m } = getImageProps({ ...common, src: plates.phone[light] }).props;
+  return <picture><source media="(min-width: 821px)" srcSet={d.srcSet} sizes="100vw" /><source srcSet={srcSet} sizes="100vw" /><img {...m} alt="" className={`hero__still hero__still--${light}`} /></picture>;
+}
+
 export function Hero() {
+  const mounted = useMounted();
+  const phone = useMedia('(max-width: 820px)');
   const reduced = useReducedMotion();
   const gl = useWebGL();
   const [ref, near] = useNear<HTMLElement>('0px');
@@ -31,12 +41,12 @@ export function Hero() {
     return () => clearInterval(id);
   }, [reduced, ready, gl]);
 
-  const heat = Math.min(1, Math.max(0, (shown - 21) / 9));
   return (
-    <section ref={ref} className="hero" style={{ '--heat': heat, '--k': (shown - MIN) / (MAX - MIN) } as CSSProperties} aria-labelledby="hero-title">
+    <section ref={ref} className="hero" style={{ '--heat': heatOf(shown), '--sun': sunOf(shown), '--k': (shown - MIN) / (MAX - MIN) } as CSSProperties} aria-labelledby="hero-title">
       <div className="hero__stage" data-ready={ready || undefined}>
-        <Image src={card} alt="" priority sizes="(max-width: 820px) 90vw, 48vw" className="hero__still" />
-        {gl && <Scene temp={shown} active={near} still={reduced} onReady={onReady} />}
+        <Still light="hot" eager />
+        {mounted && !gl && <Still light="cool" />}
+        {gl && <Scene phone={phone} temp={shown} active={near} still={reduced} onReady={onReady} />}
       </div>
       <div className="wrap hero__body">
         <h1 id="hero-title" className="hero__title">
