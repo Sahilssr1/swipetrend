@@ -65,3 +65,4 @@
 .load { min-height: 100svh; padding-top: calc(var(--top) + 6rem); } .load i { display: block; background: var(--wall-3); border-radius: var(--r); animation: pulse 1.4s ease-in-out infinite; }
 .uses .spotlight-card { background-color: var(--night-2) !important; }
 .hero-img[data-hdr='dark']::before { content: ''; position: absolute; z-index: 1; inset: 0 0 auto; height: 11rem; background: linear-gradient(180deg, rgb(11 31 56 / 0.86), rgb(11 31 56 / 0)); }
+.hero-img .btns { margin-top: 1.5rem; } .hero-img .btn { background: var(--gold-fill); color: var(--brand); }

@@ -5,7 +5,7 @@
 .ftr__grid li a { display: inline-block; padding: 0.32rem 0; text-decoration: none; color: var(--night-ink-2); transition: color 0.2s; }
 .ftr__grid li a:hover { color: #fff; }
 .ftr__phone { font-size: 1.5rem; font-weight: 460; text-decoration: none; line-height: 1.15; }
-.ftr__logo { width: 9.5rem; height: auto; margin-bottom: 1.2rem; }
+.ftr__logo { display: block; margin-bottom: 1.4rem; } .ftr__logo .logo { color: #fff; }
 .ftr__mail { overflow-wrap: anywhere; }
 .ftr__places { display: flex; flex-wrap: wrap; gap: 1rem 4rem; padding-bottom: 2rem; }
 .ftr__places address { font-style: normal; color: var(--night-ink-2); font-size: 0.98rem; } .ftr__places b { display: block; color: var(--night-ink); font-weight: 520; }

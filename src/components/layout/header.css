@@ -2,11 +2,9 @@
 .hdr[data-solid] { background: color-mix(in srgb, var(--wall) 97%, transparent); }
 .hdr__bar { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: var(--head); }
 .hdr__logo { flex: none; display: block; padding: 0.3rem 0; }
-.logo > span { display: flex; align-items: center; gap: 0.6rem; }
-.logo img { width: auto; height: 2.35rem; } .logo img + img { height: 1.05rem; }
-.logo .logo__b { display: none; }
-body:has([data-hdr='dark']) .hdr:not([data-solid]) .logo__a { display: none; }
-body:has([data-hdr='dark']) .hdr:not([data-solid]) .logo__b { display: flex; }
+/* the logo's own navy on light grounds; white over dark pictures */
+.logo { display: block; height: 2.3rem; width: auto; color: var(--logo); }
+body:has([data-hdr='dark']) .hdr:not([data-solid]) .logo { color: #fff; }
 .hdr__nav { display: flex; gap: clamp(0.9rem, 1.36vw, 1.63rem); }
 .hdr__nav a, .hdr__cmp { position: relative; text-decoration: none; font-weight: 500; font-size: 0.98rem; padding: 0.6rem 0; }
 .hdr__nav a::after { content: ''; position: absolute; inset: auto 0 0.4rem; height: 2px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 0.35s var(--ease); }
@@ -25,7 +23,7 @@ body:has([data-hdr='dark']) .hdr:not([data-solid]) .logo__b { display: flex; }
 .menu li a[aria-current] { color: var(--gold-ink); }
 .menu__foot { display: grid; grid-template-columns: 1fr 1fr; gap: 0.2rem 1.5rem; border-top: 1px solid var(--line); padding-top: 1.1rem; }
 .menu__foot a { padding: 0.55rem 0; font-weight: 500; text-decoration: none; }
-@media (max-width: 1024px) { .hdr__nav { display: none; } .hdr__burger { display: block; } .hdr__end { gap: 0.9rem; } }
+@media (max-width: 1120px) { .hdr__nav { display: none; } .hdr__burger { display: block; } .hdr__end { gap: 0.9rem; } }
 @media (max-width: 560px) { .hdr__cmp { display: none; } .logo img { height: 2.1rem; } .logo img + img { height: 0.85rem; } }
 /* pages that open on a dark picture mark it with data-hdr="dark" */
 body:has([data-hdr='dark']) .hdr:not([data-solid]) { color: #fff; }
@@ -33,3 +31,6 @@ body:has([data-hdr='dark']) .hdr:not([data-solid]) .hdr__cmp:hover { color: var(
 .hdr { transition: background-color 0.3s, color 0.3s; }
 @media (max-width: 370px) { .hdr__bar { gap: 0.6rem; } .hdr__end { gap: 0.4rem; } .logo img { height: 1.8rem; } .logo img + img { height: 0.72rem; } .logo > span { gap: 0.4rem; } .hdr__cta { padding-inline: 0.7rem; } }
 body:has([data-hdr='dark']) .hdr:not([data-solid]) .hdr__cta { background: var(--gold-fill); color: var(--brand); }
+@media (max-width: 480px) { .logo { height: 1.45rem; } .hdr__bar { gap: 0.8rem; } .hdr__end { gap: 0.8rem; } }
+/* the smallest phones: the name matters more than a second quote button, which the menu also has */
+@media (max-width: 350px) { .hdr__end .hdr__cta { display: none; } }

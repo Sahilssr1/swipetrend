@@ -35,7 +35,7 @@ export function Header() {
       const i = f.indexOf(document.activeElement as HTMLElement);
       if (e.shiftKey ? i <= 0 : i === f.length - 1) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
     };
-    const mq = window.matchMedia('(min-width: 1025px)'); const close = () => mq.matches && setOpen(false);
+    const mq = window.matchMedia('(min-width: 1121px)'); const close = () => mq.matches && setOpen(false);
     document.addEventListener('keydown', key); mq.addEventListener('change', close);
     return () => { document.removeEventListener('keydown', key); mq.removeEventListener('change', close); window.__lenis?.start(); document.documentElement.style.overflow = ''; };
   }, [open]);

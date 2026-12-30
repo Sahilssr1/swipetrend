@@ -1,7 +1,6 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { footerNav, site } from '@/data/site';
-import full from '@/media/logo-full-light.png';
+import { Logo } from '@/components/ui/Logo';
 import { Btn } from '@/components/ui';
 import './footer.css';
 
@@ -15,7 +14,7 @@ export function Footer() {
         </div>
         <div className="ftr__grid">
           <div className="ftr__care">
-            <Image src={full} alt="Swipetrend Pvt. Ltd." sizes="180px" className="ftr__logo" />
+            <span className="ftr__logo" role="img" aria-label="Swipetrend Pvt. Ltd."><Logo /></span>
             {site.phones.map(p => <p key={p.href}><a className="ftr__phone num" href={p.href}>{p.label}</a></p>)}
             <p><a className="link ftr__mail" href={`mailto:${site.email}`}>{site.email}</a></p>
           </div>
