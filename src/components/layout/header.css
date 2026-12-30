@@ -13,10 +13,10 @@ body:has([data-hdr='dark']) .hdr:not([data-solid]) .logo { color: #fff; }
 .hdr__cmp:hover { color: var(--gold-ink); }
 .hdr__cmp b { display: inline-grid; place-items: center; min-width: 1.35rem; height: 1.35rem; margin-left: 0.4rem; border-radius: 4px; background: var(--ink); color: #fff; font-size: 0.82rem; font-weight: 600; }
 .hdr__burger { display: none; position: relative; width: 2.75rem; height: 2.75rem; margin-right: -0.6rem; }
-.hdr__burger i { position: absolute; left: 0.65rem; right: 0.65rem; top: calc(50% - 1px); height: 2px; background: currentColor; transition: transform 0.35s var(--ease); transform: translateY(-4px); }
-.hdr__burger i + i { transform: translateY(4px); }
+.hdr__burger i { position: absolute; left: 0.65rem; right: 0.65rem; top: calc(50% - 1px); height: 2px; background: currentColor; transition: transform 0.35s var(--ease), opacity 0.2s; transform: translateY(-7px); }
+.hdr__burger i:nth-of-type(2) { transform: none; } .hdr__burger i:nth-of-type(3) { transform: translateY(7px); }
 .hdr__burger[aria-expanded='true'] i { transform: rotate(45deg); }
-.hdr__burger[aria-expanded='true'] i + i { transform: rotate(-45deg); }
+.hdr__burger[aria-expanded='true'] i:nth-of-type(2) { opacity: 0; } .hdr__burger[aria-expanded='true'] i:nth-of-type(3) { transform: rotate(-45deg); }
 .menu { position: absolute; inset: 100% 0 auto; height: calc(100dvh - 100%); overflow: auto; background: var(--wall); }
 .menu nav { min-height: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; padding-block: 1.5rem 2.5rem; }
 .menu li a { display: block; font-size: clamp(2.1rem, 8.4vw, 3.1rem); line-height: 1.16; font-weight: 460; letter-spacing: -0.035em; text-decoration: none; padding: 0.12em 0; }

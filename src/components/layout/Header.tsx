@@ -51,7 +51,7 @@ export function Header() {
         <div className="hdr__end">
           <Link href="/compare" className="hdr__cmp" aria-label={`Compare models, ${ids.length} selected`}>Compare{ids.length > 0 && <b className="num">{ids.length}</b>}</Link>
           <Link href="/contact" className="btn btn--brand btn--sm hdr__cta">Get a quote</Link>
-          <button ref={btn} className="hdr__burger" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(o => !o)}><span className="sr">{open ? 'Close menu' : 'Open menu'}</span><i /><i /></button>
+          <button ref={btn} className="hdr__burger" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(o => !o)}><span className="sr">{open ? 'Close menu' : 'Open menu'}</span><i /><i /><i /></button>
         </div>
       </div>
       <AnimatePresence>
