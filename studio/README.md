@@ -16,6 +16,8 @@ python env.py                          # out/room.hdr, the room it reflects
 python export.py                       # writes src/media/*.webp
 ```
 
+The store walk-through lives in `showroom/`: put four TTFs there first (`hit` Archivo expanded bold, `air` Open Sans bold, `body` Open Sans, `script` Dancing Script), then `python shop.py a 800 32` (test views a, b, c, d), `python shop.py p-wall 6144 26` (one 360° picture, about 20 minutes on 4 cores) and `python publish.py`.
+
 The hero camera in `plate.py` and `src/data/plates.ts` must match: the live air and digits are drawn over the photograph from the same position.
 Compress the model with `npx @gltf-transform/cli meshopt out/ac.glb ../public/ac.glb --level medium`.
 `silver.png` (brushed metal) is the source of `public/silver.webp`.

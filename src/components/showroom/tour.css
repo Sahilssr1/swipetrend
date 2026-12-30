@@ -1,0 +1,40 @@
+.tour { position: relative; height: max(34rem, calc(100svh - 5.5rem)); background: #1c222a; overflow: hidden; color: var(--ink); }
+.tour[data-full] { height: 100%; }
+.tour__view { position: absolute; inset: 0; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; outline-offset: -4px; }
+.tour[data-full] .tour__view { touch-action: none; }
+.tour__view[data-drag] { cursor: grabbing; }
+.tour__view:focus-visible { outline: 3px solid var(--gold-fill); }
+/* the menu needs a plain ground here: the picture behind it changes with every turn */
+body:has(.tour) .hdr { background: color-mix(in srgb, var(--wall) 97%, transparent); }
+.spot, .walk { position: absolute; left: 0; top: 0; visibility: hidden; }
+.spot { width: 2.8rem; height: 2.8rem; margin: -1.4rem 0 0 -1.4rem; } .walk { width: 4.6rem; height: 2.2rem; margin: -1.1rem 0 0 -2.3rem; }
+.spot i { position: absolute; inset: 0; display: grid; place-items: center; }
+.spot i::before { content: ''; width: 1rem; height: 1rem; border-radius: 50%; background: #fff; border: 4px solid var(--brand); box-shadow: 0 0 0 2px rgb(255 255 255 / 0.9), 0 3px 12px rgb(0 0 0 / 0.45); transition: transform 0.25s var(--ease), border-color 0.2s; }
+.spot span, .walk span { position: absolute; bottom: calc(100% - 0.3rem); left: 50%; transform: translateX(-50%); white-space: nowrap; background: var(--brand); color: #fff; font-size: 0.86rem; font-weight: 500; line-height: 1; padding: 0.45rem 0.65rem; border-radius: 5px; opacity: 0; transition: opacity 0.2s; pointer-events: none; }
+.spot:hover span, .spot:focus-visible span, .spot[aria-expanded='true'] span, .walk:hover span, .walk:focus-visible span { opacity: 1; }
+.spot:hover, .spot:focus-visible, .walk:hover, .walk:focus-visible { z-index: 3; }
+.spot:hover i::before, .spot[aria-expanded='true'] i::before { transform: scale(1.3); border-color: var(--gold); }
+.walk i { position: absolute; inset: 0; border-radius: 50%; border: 3px solid #fff; background: rgb(11 37 69 / 0.38); box-shadow: 0 0 0 1px rgb(11 37 69 / 0.5), 0 4px 18px rgb(0 0 0 / 0.35); transition: background-color 0.2s, transform 0.25s var(--ease); }
+.walk i::after { content: ''; position: absolute; left: calc(50% - 0.45rem); top: calc(50% - 0.18rem); width: 0.7rem; height: 0.7rem; border: solid #fff; border-width: 3px 0 0 3px; transform: scaleY(0.6) rotate(45deg); }
+.walk span { bottom: calc(100% + 0.4rem); opacity: 1; background: rgb(255 255 255 / 0.94); color: var(--brand); }
+.walk:hover i { background: var(--gold-fill); transform: scale(1.08); }
+.spot:focus-visible, .walk:focus-visible { outline: none; } .spot:focus-visible i::before { outline: 3px solid var(--gold-fill); outline-offset: 3px; } .walk:focus-visible i { outline: 3px solid var(--gold-fill); outline-offset: 3px; }
+.tour__hint, .tour__load { position: absolute; left: 50%; top: 5.6rem; transform: translateX(-50%); background: rgb(11 37 69 / 0.9); color: #fff; padding: 0.65rem 1rem; border-radius: 8px; font-size: 0.98rem; line-height: 1.35; pointer-events: none; text-align: center; width: max-content; max-width: calc(100% - 2rem); }
+.tour__load { top: auto; bottom: 5.4rem; font-size: 0.9rem; padding: 0.45rem 0.8rem; }
+.tour__nav { position: absolute; left: 50%; bottom: 1.1rem; transform: translateX(-50%); display: flex; gap: 0.3rem; padding: 0.35rem; border-radius: 12px; background: rgb(255 255 255 / 0.94); max-width: calc(100% - 1.5rem); overflow-x: auto; scrollbar-width: none; box-shadow: 0 10px 34px rgb(0 0 0 / 0.28); }
+.tour__nav button { flex: none; min-height: 2.75rem; padding: 0.4rem 0.95rem; border-radius: 8px; font-weight: 500; font-size: 0.96rem; white-space: nowrap; transition: background-color 0.2s; }
+.tour__nav button:hover { background: var(--wall); } .tour__nav button[aria-pressed='true'] { background: var(--brand); color: #fff; }
+.tour__tools { position: absolute; right: 1rem; bottom: 1.1rem; display: grid; gap: 0.3rem; }
+.tour__tools button { width: 2.75rem; height: 2.75rem; border-radius: 8px; background: rgb(255 255 255 / 0.94); font-size: 1.35rem; line-height: 1; display: grid; place-items: center; box-shadow: 0 4px 16px rgb(0 0 0 / 0.2); } .tour__tools button:hover { background: var(--gold-fill); }
+.tour__panel { position: absolute; z-index: 5; top: 5.2rem; left: 1rem; width: min(25rem, calc(100% - 2rem)); max-height: calc(100% - 11rem); overflow: auto; overscroll-behavior: contain; background: var(--white); border-radius: var(--r-lg); padding: 1.2rem; display: grid; gap: 0.8rem; box-shadow: 0 24px 60px rgb(0 0 0 / 0.35); outline: none; animation: panel 0.35s var(--ease); }
+@keyframes panel { from { opacity: 0; transform: translateX(-1.2rem); } }
+.tour__ac { position: relative; height: 13.5rem; border-radius: 10px; overflow: hidden; background: #c6c7c2; cursor: grab; } .tour__ac canvas { touch-action: pan-y; } .tour__ac span { position: absolute; left: 0.7rem; bottom: 0.5rem; font-size: 0.85rem; pointer-events: none; }
+.tour__x { position: absolute; z-index: 2; right: 0.5rem; top: 0.5rem; width: 2.75rem; height: 2.75rem; border-radius: 8px; background: rgb(255 255 255 / 0.9); font-size: 1.6rem; line-height: 1; } .tour__x:hover { background: var(--gold-fill); }
+@media (max-width: 760px) {
+  .tour { height: calc(100svh - 3rem); min-height: 31rem; }
+  .tour__nav { left: 0.75rem; right: 0.75rem; transform: none; max-width: none; }
+  .tour__tools { bottom: 5rem; right: 0.75rem; }
+  .tour__panel { top: auto; bottom: 0; left: 0; width: 100%; max-height: 74%; border-radius: 16px 16px 0 0; animation-name: sheet; } .tour__ac { height: 11.5rem; }
+  .walk i { transform: scale(0.85); }
+}
+@keyframes sheet { from { transform: translateY(100%); } }

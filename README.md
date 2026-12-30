@@ -26,4 +26,4 @@ Company details, services, sectors and project references are in `src/data/site.
 - `src/data/notes.ts`: test conditions for every performance claim. Pages show them through `<Ref n>` and `<Notes>`.
 - `src/components/three/`: hero scene, product viewer and the iceClean dissolve.
 - `src/components/reactbits/`: vendored React Bits components.
-- `src/media/`: rendered images. `studio/` holds the Blender scripts that make them.
+- `src/media/`: rendered images. `studio/` holds the Blender scripts that make them; `studio/showroom/` is the 3D store (`shop.py save`, `shop.py p-wall 6144 26`, then `publish.py`).

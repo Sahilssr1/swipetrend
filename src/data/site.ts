@@ -20,6 +20,7 @@ export const site = {
 
 export const nav = [
   { href: '/air-conditioners', label: 'Range' },
+  { href: '/showroom', label: 'Showroom' },
   { href: '/services', label: 'Services' },
   { href: '/projects', label: 'Projects' },
   { href: '/business', label: 'Business' },
@@ -34,5 +35,5 @@ export const footerNav = [
   { title: 'Choose', links: [
     { href: '/size-finder', label: 'Find your size' }, { href: '/compare', label: 'Compare models' }, { href: '/technology', label: 'Technology' }, { href: '/features', label: 'Features' }, { href: '/aircloud-go', label: 'airCloud Go app' }] },
   { title: 'Swipetrend', links: [
-    { href: '/services', label: 'Services' }, { href: '/projects', label: 'Projects' }, { href: '/about', label: 'About' }, { href: '/contact', label: 'Contact' }, { href: '/support', label: 'Support' }, { href: '/faqs', label: 'FAQs' }, { href: '/about-this-site', label: 'Sources and pictures' }, { href: '/privacy', label: 'Privacy' }] },
+    { href: '/showroom', label: '3D showroom' }, { href: '/services', label: 'Services' }, { href: '/projects', label: 'Projects' }, { href: '/about', label: 'About' }, { href: '/contact', label: 'Contact' }, { href: '/support', label: 'Support' }, { href: '/faqs', label: 'FAQs' }, { href: '/about-this-site', label: 'Sources and pictures' }, { href: '/privacy', label: 'Privacy' }] },
 ] as const;

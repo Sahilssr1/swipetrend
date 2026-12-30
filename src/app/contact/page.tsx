@@ -6,6 +6,7 @@ import { Btn, Out } from '@/components/ui';
 import { site } from '@/data/site';
 import { meta } from '@/lib/seo';
 import '../pages.css';
+import { Words } from '@/components/ui/Words';
 export const metadata = meta('Contact', 'Call Swipetrend on +91 98357 43417, visit the Hitachi Exclusive Brand Store on Danapur–Khagaul Road, Patna, or ask for a quote.', '/contact');
 export default function Page() {
   return (
@@ -16,10 +17,11 @@ export default function Page() {
       </div>
       <section className="sec" id="visit" aria-labelledby="vis"><div className="wrap duo">
         <Image src={sign} alt="Signboard outside the store: Hitachi exclusive brand shop, Swipetrend Pvt. Ltd., authorised dealer" sizes="(max-width: 860px) 100vw, 45vw" placeholder="blur" />
-        <div><h2 id="vis" className="d2">Visit us</h2>
+        <div><h2 id="vis" className="d2"><Words>Visit us</Words></h2>
           {[site.store, site.office].map(p => <address key={p.title} style={{ fontStyle: 'normal' }}><h3 className="d4">{p.title}</h3><p className="muted">{p.lines.map(l => <span key={l}>{l}<br /></span>)}</p><Out href={p.map}>Open in Maps</Out></address>)}
+          <p><Btn href="/showroom" variant="line">Walk through the store in 3D</Btn></p>
         </div></div></section>
-      <section className="sec sec--white"><div className="wrap end"><h2 className="d2">Need help with an AC you own?</h2><div className="btns"><Btn href="/support">Support</Btn><Btn href="/faqs" variant="line">FAQs</Btn></div></div></section>
+      <section className="sec sec--white"><div className="wrap end"><h2 className="d2"><Words>Need help with an AC you own?</Words></h2><div className="btns"><Btn href="/support">Support</Btn><Btn href="/faqs" variant="line">FAQs</Btn></div></div></section>
     </>
   );
 }
