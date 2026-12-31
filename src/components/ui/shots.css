@@ -4,3 +4,6 @@
 .clip { position: relative; margin: 0; max-width: 44rem; border-radius: var(--r-lg); overflow: hidden; background: #fff; } .clip video { display: block; width: 100%; height: auto; } .clip .btn { position: absolute; left: 0.8rem; bottom: 0.8rem; }
 .work { display: flex; flex-wrap: wrap; gap: clamp(1rem, 1.6vw, 1.8rem); } .work li { min-width: 0; } .work .clip { max-width: none; background: #000; margin-bottom: 1rem; } .work p { margin-top: 0.3rem; font-size: 0.97rem; }
 @media (max-width: 1100px) { .work { display: grid; grid-template-columns: 1fr 1fr; } .work li:first-child, .work li:last-child { grid-column: 1 / -1; } }
+.work--pics { margin-top: clamp(2rem, 3.4vw, 3.4rem); } .work--pics img { display: block; width: 100%; height: auto; border-radius: var(--r-lg); margin-bottom: 1rem; }
+@media (max-width: 1100px) { .work--pics li { grid-column: auto; } } @media (max-width: 760px) { .work--pics { grid-template-columns: 1fr; } }
+@media (max-width: 1100px) and (min-width: 761px) { .work--pics li:first-child, .work--pics li:last-child { grid-column: auto; } .work--pics img { aspect-ratio: 4 / 3; object-fit: cover; } }
