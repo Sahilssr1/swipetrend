@@ -38,11 +38,11 @@ export function SizeFinder() {
             <defs><linearGradient id="air" x1="0" x2="1"><stop stopColor="#9dbfce" stopOpacity=".95" /><stop offset="1" stopColor="#9dbfce" stopOpacity="0" /></linearGradient><clipPath id="rm"><rect x={x} y={y} width={W} height={H} /></clipPath></defs>
             <rect x={x} y={y} width={W} height={H} fill="#fbfcfc" stroke="#12171a" strokeWidth="4" />
             <g clipPath="url(#rm)">{cassette ? <circle cx={170} cy={165} r={Math.max(W, H) * 0.62} fill="#9dbfce" opacity=".45" /> : top && <path d={`M${x} ${165 - uw / 2} L${x + Math.max(W, reach * S)} ${165 - H * 0.75} V${165 + H * 0.75} L${x} ${165 + uw / 2}Z`} fill="url(#air)" />}</g>
-            {top && (cassette ? <rect x={170 - uw / 2} y={165 - uw / 2} width={uw} height={uw} rx="2" fill="#12171a" /> : <rect x={x} y={165 - uw / 2} width={((top.dims ?? WINDOW)[2] / 304.8) * S + 2} height={uw} rx="1.5" fill="#c99a3f" />)}
+            {top && (cassette ? <rect x={170 - uw / 2} y={165 - uw / 2} width={uw} height={uw} rx="2" fill="#12171a" /> : <rect x={x} y={165 - uw / 2} width={((top.dims ?? WINDOW)[2] / 304.8) * S + 2} height={uw} rx="1.5" fill="#0b2545" />)}
             <g fill="none" stroke="#12171a" strokeOpacity=".4" strokeWidth="1.5"><rect x={x + W - 6.5 * S - 3} y={165 - 2.5 * S} width={6.5 * S} height={5 * S} rx="4" /><rect x={x + W - 1.7 * S - 3} y={165 - 2.1 * S} width={1.2 * S} height={2 * S} rx="3" /><rect x={x + W - 1.7 * S - 3} y={165 + 0.1 * S} width={1.2 * S} height={2 * S} rx="3" /></g>
             <text x="170" y={y + H + 20} textAnchor="middle">{l} ft</text><text x={x + W + 10} y="165" textAnchor="start" dy="5">{w} ft</text>
           </svg>
-          <p className="small muted">Plan view, to scale, with a 5 × 6.5 ft bed. {top && !cassette ? 'The gold mark is the AC on the wall.' : top ? 'The dark square is the ceiling cassette.' : ''}</p>
+          <p className="small muted">Plan view, to scale, with a 5 × 6.5 ft bed. {top && !cassette ? 'The solid mark is the AC on the wall.' : top ? 'The dark square is the ceiling cassette.' : ''}</p>
         </div>
         <div className="finder__ctl">
           {slider('len', 'Length', l, setL, 8, 26)}{slider('wid', 'Width', w, setW, 7, 24)}

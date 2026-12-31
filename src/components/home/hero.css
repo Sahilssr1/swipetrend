@@ -20,7 +20,7 @@
 .dial__ticks { display: flex; justify-content: space-between; padding-inline: 0.575rem; height: 2.1rem; margin-top: 0.5rem; align-items: flex-end; }
 .dial__ticks i { position: relative; width: 0; border-left: 1px solid rgb(18 23 26 / 0.5); height: 0.45rem; font-style: normal; }
 .dial__ticks i[data-major] { height: 0.8rem; }
-.dial__ticks i[data-on] { border-color: var(--gold-ink); border-left-width: 3px; }
+.dial__ticks i[data-on] { border-color: var(--accent-ink); border-left-width: 3px; }
 .dial__ticks span { position: absolute; bottom: 100%; left: 0; transform: translateX(-50%); font-size: 0.82rem; line-height: 1.2; }
 .dial .slider { margin-top: -0.55rem; display: block; }
 .dial .ref a { padding: 0.8em 0.4em; }

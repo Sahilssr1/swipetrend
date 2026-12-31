@@ -46,7 +46,7 @@
 .pdp { position: relative; padding-top: calc(var(--top) + 1.4rem); }
 .crumbs { display: flex; flex-wrap: wrap; gap: 0.3rem 0.6rem; font-size: 0.92rem; color: var(--ink-2); }
 .crumbs li + li::before { content: '/'; margin-right: 0.6rem; }
-.crumbs a { text-decoration: none; padding: 0.3rem 0; } .crumbs a:hover { color: var(--gold-ink); }
+.crumbs a { text-decoration: none; padding: 0.3rem 0; } .crumbs a:hover { color: var(--accent-ink); }
 .pdp__top { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(20rem, 1fr); gap: 2rem clamp(2rem, 4vw, 4.73rem); padding-block: 1.6rem var(--sec); align-items: start; }
 .pdp__view { position: sticky; top: calc(var(--top) + 1rem); height: min(72vh, 44rem); border-radius: var(--r-lg); overflow: hidden; background: linear-gradient(180deg, #c5ced0, #dfe4e4 62%, #cdd4d5); display: grid; place-items: center; }
 .pdp__view[data-dark] { background: linear-gradient(180deg, #5b656b, #87929a 62%, #6e7980); }
@@ -96,7 +96,7 @@
 .cmp thead b { display: block; font-size: 1.15rem; font-weight: 500; letter-spacing: -0.015em; line-height: 1.2; }
 .cmp td { font-weight: 560; }
 .cmp tr[data-same] td { color: var(--ink-2); font-weight: 400; }
-.cmp td[data-best]::after { content: 'Best'; margin-left: 0.6rem; font-size: 0.8rem; font-weight: 600; color: var(--brand); background: var(--gold-fill); border-radius: 3px; padding: 0.1rem 0.4rem; }
+.cmp td[data-best]::after { content: 'Best'; margin-left: 0.6rem; font-size: 0.8rem; font-weight: 600; color: var(--brand); background: var(--ice); border-radius: 3px; padding: 0.1rem 0.4rem; }
 .cmp__add { display: grid; grid-template-columns: minmax(0, 26rem) auto; gap: 0.75rem; align-items: end; justify-content: start; margin-bottom: 2.5rem; }
 @media (max-width: 600px) { .cmp__add { grid-template-columns: minmax(0, 1fr); } .cmp th:first-child { width: 8.2rem; } .cmp { min-width: 38rem; } }
 .pdp__side { position: absolute; left: 1rem; top: 1rem; z-index: 2; display: flex; gap: 0.25rem; padding: 0.25rem; border-radius: 10px; background: rgb(255 255 255 / 0.85); }

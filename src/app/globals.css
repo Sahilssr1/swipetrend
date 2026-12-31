@@ -8,9 +8,11 @@
   --line: rgb(18 23 26 / 0.16);
   --line-2: rgb(18 23 26 / 0.08);
   --logo: #000; --brand: #0b2545;
-  --gold-fill: #dcae52;
-  --gold-ink: #80560c;
-  --gold: #c99a3f;
+  --ice: #cfe1ea;          /* hover fills and small badges, always with navy text */
+  --accent-ink: #34556f;   /* hover text */
+  --accent: #0b2545;       /* rules, markers and chosen states */
+  --glass: rgb(255 255 255 / 0.5);      /* frosted, on bright pictures, navy text */
+  --glass-dark: rgb(255 255 255 / 0.16); /* frosted, on dark pictures, white text */
   --night: #0b1f38;
   --night-2: #143050;
   --night-ink: #e9eeee;
@@ -79,7 +81,7 @@ p { text-wrap: pretty; }
   border-radius: var(--r); font-weight: 560; font-size: 1rem; line-height: 1.1; text-decoration: none; text-align: center; white-space: nowrap;
   transition: background-color 0.25s, color 0.25s, box-shadow 0.25s, transform 0.2s var(--ease); --bg: var(--ink); --fg: #fff; background: var(--bg); color: var(--fg);
 }
-.btn:hover { background: var(--gold-fill); color: var(--brand); }
+.btn:hover { background: var(--ice); color: var(--brand); }
 .btn:active { transform: translateY(1px); }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 .btn--brand { --bg: var(--brand); }
@@ -87,16 +89,16 @@ p { text-wrap: pretty; }
 .btn--line:hover { background: var(--ink); color: #fff; box-shadow: inset 0 0 0 1px var(--ink); }
 .sec--night .btn--line:hover { background: var(--night-ink); color: var(--ink); }
 .sec--night .btn:not(.btn--line, .btn--brand) { --bg: var(--night-ink); --fg: var(--ink); }
-.sec--night .btn--brand { --bg: #dcae52; --fg: #0b1f38; } .sec--night .btn--brand:hover { background: #eec571; color: #0b1f38; }
-.sec--night .btn:not(.btn--line, .btn--brand):hover { background: #dcae52; color: #0b1f38; }
+.sec--night .btn--brand { --bg: #fff; --fg: #0b1f38; } .sec--night .btn--brand:hover { background: var(--ice); color: #0b1f38; }
+.sec--night .btn:not(.btn--line, .btn--brand):hover { background: var(--ice); color: #0b1f38; }
 .btn--sm { min-height: 2.6rem; padding: 0.5rem 1rem; font-size: 0.93rem; }
 .btns { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .link { font-weight: 560; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); transition: text-decoration-color 0.2s, color 0.2s; }
-.link:hover { text-decoration-color: currentColor; color: var(--gold-ink); }
+.link:hover { text-decoration-color: currentColor; color: var(--accent-ink); }
 .sec--night .link:hover { color: #fff; }
 .ref { font-size: 0.62em; font-weight: 500; vertical-align: super; line-height: 0; letter-spacing: 0; margin-left: 0.1em; }
 .ref a { text-decoration: none; padding: 0.5em 0.3em; margin: -0.5em -0.25em -0.5em -0.3em; }
-.ref a:hover { color: var(--gold-ink); }
+.ref a:hover { color: var(--accent-ink); }
 
 /* forms */
 .field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.45rem; min-width: 0; }
@@ -158,3 +160,5 @@ thead th { font-weight: 600; border-bottom-color: var(--line); }
 .notes li { display: grid; grid-template-columns: 1.6rem 1fr; }
 .notes li:target { color: var(--ink); }
 .notes h2 { font-size: 1rem; letter-spacing: 0; color: var(--ink); margin-bottom: 1rem; }
+/* the navy accents turn light wherever the ground is dark */
+.sec--night, .ftr, body:has([data-hdr='dark']) .hdr:not([data-solid]) { --accent: #fff; --accent-ink: var(--ice); }

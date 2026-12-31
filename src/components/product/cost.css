@@ -9,7 +9,7 @@
 .cost__v { font-size: clamp(1.5rem, 1.92vw, 1.89rem); font-weight: 460; line-height: 1; }
 .cost__bar { grid-column: 1 / -1; height: 0.8rem; }
 .cost__bar i { display: block; height: 100%; background: #96a2a7; border-radius: 2px; transform-origin: left; }
-.cost li[data-best] .cost__bar i { background: var(--gold); }
+.cost li[data-best] .cost__bar i { background: var(--accent); }
 .cost__save { border-top: 1px solid var(--line); padding-top: 1.4rem; font-size: clamp(1.2rem, 1.52vw, 1.5rem); letter-spacing: -0.02em; line-height: 1.25; }
 .cost__save b { font-weight: 540; }
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .cost__bar i { animation: growx linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; } } }

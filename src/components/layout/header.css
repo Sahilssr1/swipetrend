@@ -7,10 +7,10 @@
 body:has([data-hdr='dark']) .hdr:not([data-solid]) .logo { color: #fff; }
 .hdr__nav { display: flex; gap: clamp(0.9rem, 1.36vw, 1.63rem); }
 .hdr__nav a, .hdr__cmp { position: relative; text-decoration: none; font-weight: 500; font-size: 0.98rem; padding: 0.6rem 0; }
-.hdr__nav a::after { content: ''; position: absolute; inset: auto 0 0.4rem; height: 2px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 0.35s var(--ease); }
+.hdr__nav a::after { content: ''; position: absolute; inset: auto 0 0.4rem; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0.35s var(--ease); }
 .hdr__nav a:hover::after, .hdr__nav a[aria-current]::after { transform: none; }
 .hdr__end { display: flex; align-items: center; gap: 1.4rem; }
-.hdr__cmp:hover { color: var(--gold-ink); }
+.hdr__cmp:hover { color: var(--accent-ink); }
 .hdr__cmp b { display: inline-grid; place-items: center; min-width: 1.35rem; height: 1.35rem; margin-left: 0.4rem; border-radius: 4px; background: var(--ink); color: #fff; font-size: 0.82rem; font-weight: 600; }
 .hdr__burger { display: none; position: relative; width: 2.9rem; height: 2.9rem; border-radius: 50%; border: 1px solid color-mix(in srgb, currentColor 34%, transparent); transition: border-color 0.3s, background-color 0.3s; } .hdr__burger:hover { border-color: currentColor; }
 .hdr__burger i { position: absolute; left: 0.78rem; right: 0.78rem; top: calc(50% - 1px); height: 2px; background: currentColor; transition: transform 0.35s var(--ease), opacity 0.2s; transform: translateY(-6px); }
@@ -22,19 +22,20 @@ body:has([data-hdr='dark']) .hdr:not([data-solid]) .logo { color: #fff; }
 .menu__row { display: grid; grid-template-columns: 2.7rem 1fr auto; align-items: center; gap: 1rem; padding: 0.62rem 0.1rem; border-bottom: 1px solid var(--line); text-decoration: none; }
 .menu__icon { width: 2.7rem; height: 2.7rem; display: grid; place-items: center; border-radius: 12px; border: 1px solid var(--line); background: var(--wall-2); color: var(--brand); transition: background-color 0.3s, color 0.3s, border-color 0.3s; }
 .menu__text { display: grid; gap: 0.12rem; line-height: 1.25; } .menu__text b { font-weight: 600; font-size: 1.08rem; letter-spacing: 0.005em; } .menu__text span { font-size: 0.86rem; color: var(--ink-2); }
-.menu__arrow { color: var(--gold-ink); display: grid; transition: transform 0.3s var(--ease); }
+.menu__arrow { color: var(--accent-ink); display: grid; transition: transform 0.3s var(--ease); }
 .menu__row:hover .menu__arrow, .menu__row:focus-visible .menu__arrow { transform: translateX(5px); }
 .menu__row:hover .menu__icon, .menu__row:focus-visible .menu__icon, .menu__row[aria-current] .menu__icon { background: var(--brand); border-color: var(--brand); color: #fff; }
 .menu__end { display: grid; gap: 0.9rem; }
 .menu__foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; }
-.menu__foot a { display: flex; align-items: center; min-height: 2.6rem; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.11em; text-transform: uppercase; text-decoration: none; } .menu__foot a:hover { color: var(--gold-ink); }
+.menu__foot a { display: flex; align-items: center; min-height: 2.6rem; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.11em; text-transform: uppercase; text-decoration: none; } .menu__foot a:hover { color: var(--accent-ink); }
 @media (max-width: 1120px) { .hdr__nav { display: none; } .hdr__burger { display: block; } .hdr__end { gap: 0.9rem; } }
 @media (max-width: 560px) { .hdr__cmp { display: none; } }
 /* pages that open on a dark picture mark it with data-hdr="dark" */
 body:has([data-hdr='dark']) .hdr:not([data-solid]) { color: #fff; }
-body:has([data-hdr='dark']) .hdr:not([data-solid]) .hdr__cmp:hover { color: var(--gold-fill); }
+body:has([data-hdr='dark']) .hdr:not([data-solid]) .hdr__cmp:hover { color: var(--ice); }
 .hdr { transition: background-color 0.3s, color 0.3s; }
-body:has([data-hdr='dark']) .hdr:not([data-solid]) .hdr__cta { background: var(--gold-fill); color: var(--brand); }
+body:has([data-hdr='dark']) .hdr:not([data-solid]) .hdr__cta { background: var(--glass-dark); color: #fff; -webkit-backdrop-filter: blur(12px) saturate(1.4); backdrop-filter: blur(12px) saturate(1.4); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.5); }
+body:has([data-hdr='dark']) .hdr:not([data-solid]) .hdr__cta:hover { background: #fff; color: var(--brand); }
 /* phones: the header is just the logo and the menu; the quote button lives in the menu */
 .menu .menu__cta { display: none; }
 @media (max-width: 760px) { .hdr__end .hdr__cta { display: none; } .menu .menu__cta { display: flex; justify-content: center; width: 100%; } .logo { height: 1.75rem; } }
