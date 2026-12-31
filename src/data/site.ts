@@ -19,13 +19,13 @@ export const site = {
 } as const;
 
 export const nav = [
-  { href: '/air-conditioners', label: 'Range' },
-  { href: '/showroom', label: 'Showroom' },
-  { href: '/services', label: 'Services' },
-  { href: '/projects', label: 'Projects' },
-  { href: '/business', label: 'Business' },
-  { href: '/technology', label: 'Technology' },
-  { href: '/about', label: 'About' },
+  { href: '/air-conditioners', label: 'Range', hint: 'Splits, windows and cassettes' },
+  { href: '/showroom', label: 'Showroom', hint: 'Walk through our store in 3D' },
+  { href: '/services', label: 'Services', hint: 'Choosing, fitting and upkeep' },
+  { href: '/projects', label: 'Projects', hint: 'Banks, hotels and homes' },
+  { href: '/business', label: 'Business', hint: 'Ducted, multi-room and VRF' },
+  { href: '/technology', label: 'Technology', hint: 'How the cooling works' },
+  { href: '/about', label: 'About', hint: 'A Patna company since 2022' },
 ] as const;
 
 export const footerNav = [

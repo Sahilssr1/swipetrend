@@ -5,6 +5,8 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { nav } from '@/data/site';
 import { Logo } from '@/components/ui/Logo';
+import { Arrow } from '@/components/ui';
+import { MenuIcon } from './MenuIcon';
 import { useCompare } from '@/lib/compare';
 import './header.css';
 
@@ -56,24 +58,28 @@ export function Header() {
       </div>
       <AnimatePresence>
         {open && (
-          <motion.div id="menu" ref={menu} className="menu" data-lenis-prevent initial={{ clipPath: 'inset(0 0 100% 0)' }} animate={{ clipPath: 'inset(0 0 0% 0)' }} exit={{ clipPath: 'inset(0 0 100% 0)' }} transition={{ duration: 0.55, ease: [0.2, 0.7, 0.1, 1] }}>
+          <motion.div id="menu" ref={menu} className="menu" data-lenis-prevent initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
             <nav aria-label="Menu" className="wrap">
-              <ul>
-                {[{ href: '/', label: 'Home' }, ...nav].map((n, i) => (
-                  <motion.li key={n.href} initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.12 + i * 0.04, duration: 0.5, ease: [0.2, 0.7, 0.1, 1] }}>
-                    <Link href={n.href} aria-current={path === n.href ? 'page' : undefined} onClick={() => setOpen(false)}>{n.label}</Link>
+              <ul className="menu__list">
+                {nav.map((n, i) => (
+                  <motion.li key={n.href} initial={{ opacity: 0, y: 26 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 + i * 0.05, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}>
+                    <Link href={n.href} className="menu__row" aria-current={active(n.href) ? 'page' : undefined} onClick={() => setOpen(false)}>
+                      <span className="menu__icon"><MenuIcon href={n.href} /></span>
+                      <span className="menu__text"><b>{n.label}</b><span>{n.hint}</span></span>
+                      <span className="menu__arrow" aria-hidden="true"><Arrow /></span>
+                    </Link>
                   </motion.li>
                 ))}
               </ul>
-              <Link href="/contact" className="btn btn--brand menu__cta" onClick={() => setOpen(false)}>Get a quote</Link>
-              <div className="menu__foot">
-                <Link href="/size-finder" onClick={() => setOpen(false)}>Find your size</Link>
-                <Link href="/compare" onClick={() => setOpen(false)}>Compare models</Link>
-                <Link href="/aircloud-go" onClick={() => setOpen(false)}>airCloud Go</Link>
-                <Link href="/support" onClick={() => setOpen(false)}>Support</Link>
-                <Link href="/faqs" onClick={() => setOpen(false)}>FAQs</Link>
-                <Link href="/contact" onClick={() => setOpen(false)}>Contact</Link>
-              </div>
+              <motion.div className="menu__end" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 + nav.length * 0.05, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}>
+                <div className="menu__foot">
+                  <Link href="/size-finder" onClick={() => setOpen(false)}>Find your size</Link>
+                  <Link href="/compare" onClick={() => setOpen(false)}>Compare</Link>
+                  <Link href="/support" onClick={() => setOpen(false)}>Support</Link>
+                  <Link href="/faqs" onClick={() => setOpen(false)}>FAQs</Link>
+                </div>
+                <Link href="/contact" className="btn btn--brand menu__cta" onClick={() => setOpen(false)}>Get a quote</Link>
+              </motion.div>
             </nav>
           </motion.div>
         )}
