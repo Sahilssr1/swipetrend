@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useCallback, useMemo, useState } from 'react';
 import { featureInfo, isCassette, isWindow, modelsOf, throwOf, type Family, type Model } from '@/data/catalog';
-import { modelImage } from '@/lib/look';
+import { modelImage, modelPhoto } from '@/lib/look';
 import { num, tons } from '@/lib/format';
 import { useReducedMotion, useWebGL } from '@/lib/hooks';
 import { Btn, Ref, Stars } from '@/components/ui';
@@ -41,8 +41,8 @@ export function View({ family, list, m, energyNote, throwNote }: { family: Famil
   return (
     <>
       <section className="wrap pdp__top" aria-label={`${family.name} overview`}>
-        <div className="pdp__view" data-dark={m.finish === 'grey' || undefined}>
-          {!(three && ready) && <Image src={modelImage(m)} alt={`${m.name} ${family.kind.toLowerCase()} air conditioner, 3D illustration`} priority sizes="(max-width: 1000px) 90vw, 55vw" />}
+        <div className="pdp__view" data-photo={(!(three && ready) && !!modelPhoto(m)) || undefined} data-cover={(!(three && ready) && /cassette-(inverter|fixed)/.test(family.id)) || undefined} data-dark={m.finish === 'grey' || undefined}>
+          {!(three && ready) && <Image src={modelImage(m)} alt={`${m.name} ${family.kind.toLowerCase()} air conditioner${modelPhoto(m) ? '' : ', 3D illustration'}`} priority sizes="(max-width: 1000px) 90vw, 55vw" />}
           {three && <div className="pdp__3d" key={seen}><Safe3D onFail={onFail}>{side === 'out' && out ? <Studio body={out.body} scale={out.scale} onReady={onReady} /> : m.finish || split ? <Viewer finish={m.finish ?? 'white'} width={m.dims?.[0] ?? 950} body={m.finish ? undefined : m.body!} still={reduced} onReady={onReady} /> : <Studio body={m.body!} onReady={onReady} />}</Safe3D></div>}
           {three && out && <div className="pdp__side" role="group" aria-label="Which unit"><button type="button" aria-pressed={side === 'in'} onClick={() => setSide('in')}>Indoor</button><button type="button" aria-pressed={side === 'out'} onClick={() => setSide('out')}>Outdoor</button></div>}
           {gl && (three ? <span className="pdp__hint">Drag to turn it</span> : null)}

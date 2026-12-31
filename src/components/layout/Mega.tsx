@@ -7,9 +7,9 @@ export function Mega({ id, close }: { id: MenuId; close: () => void }) {
   const m = menus[id];
   return (
     <div className="mega__in wrap">
-      <ul className="mega__cols" data-n={m.list.length}>{m.list.map(c => (
+      <ul className="mega__cols" data-n={m.list.length} data-menu={id}>{m.list.map(c => (
         <li key={c.id} data-id={c.id} data-long={c.items.length > 8 || undefined}>
-          <Link href={c.href} className="mega__cat" onClick={close}>{c.img && <span className="mega__img"><Image src={c.img} alt="" sizes="11rem" /></span>}<b>{c.title}</b><span>{c.line}</span></Link>
+          <Link href={c.href} className="mega__cat" onClick={close}><span className="mega__img"><Image src={c.img} alt="" sizes="11rem" /></span><b>{c.title}</b><span>{c.line}</span></Link>
           <ul>{c.items.map(([n, h]) => h ? <li key={n}><Link href={h} onClick={close}>{n}</Link></li> : <li key={n} className="mega__sub">{n}</li>)}</ul>
         </li>
       ))}</ul>

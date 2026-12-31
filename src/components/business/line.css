@@ -1,7 +1,6 @@
 .spec-list > div { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; border-top: 1px solid var(--line); padding: 0.6rem 0; font-size: 0.98rem; }
 .spec-list dt { color: var(--ink-2); } .spec-list dd { margin: 0; font-weight: 560; overflow-wrap: anywhere; }
 .kit { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: clamp(0.75rem, 1.12vw, 1.2rem); }
-.kit .tile { background: var(--wall-2); } .kit .tile:hover { background: var(--white); } .sec--white .kit .tile { background: var(--wall); } .sec--white .kit .tile:hover { background: var(--cold); }
 .kit .tile__img { height: 11rem; }
 .kitgroup { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 1.2rem 2rem; align-items: start; border-top: 1px solid var(--line); padding-top: 1.6rem; } .kitgroup + .kitgroup { margin-top: clamp(2.5rem, 4vw, 4rem); } .kitgroup > h3 { position: sticky; top: calc(var(--top) + 1.2rem); max-width: 9em; }
 @media (max-width: 900px) { .kitgroup { grid-template-columns: 1fr; } .kitgroup > h3 { position: static; max-width: none; } }

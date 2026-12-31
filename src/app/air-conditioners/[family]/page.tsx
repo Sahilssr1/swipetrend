@@ -3,7 +3,10 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { families, familyById, modelsOf } from '@/data/catalog';
-import { familyCard, familyScene } from '@/media';
+import { familyScene } from '@/media';
+import { photos } from '@/media/photos';
+import { modelImage } from '@/lib/look';
+import { Shots } from '@/components/ui/Shots';
 import { ProductView, View } from '@/components/product/ProductView';
 import { Arrow, Notes, Out, Ref } from '@/components/ui';
 import { JsonLd } from '@/components/ui/JsonLd';
@@ -25,7 +28,9 @@ export default async function Page({ params }: Props) {
   const list = modelsOf(f.id);
   const ids: NoteId[] = ['energy', 'throw', ...f.highlights.flatMap(h => (h.note && h.note !== 'throw' ? [h.note] : []))];
   const n = (id: NoteId) => ids.indexOf(id) + 1;
-  const scene = familyScene[f.id];
+  // Only photos wide enough to fill the screen replace our own room pictures.
+  const all = [...(photos[f.id] ?? []), ...(f.id === 'izen' ? photos['izen-hotcold'] : [])]; const wide = all.find(p => p.kind === 'room' && p.img.width > 1200 && /room|sofa/.test(p.alt)); const scene = wide ?? familyScene[f.id];
+  const rest = all.filter(p => p !== wide && p !== all[0] || (p === all[0] && f.id === 'signature'));
   const others = [...families.filter(x => x.id !== f.id && x.kind === f.kind), ...families.filter(x => x.kind !== f.kind)].slice(0, 4);
   return (
     <>
@@ -42,9 +47,10 @@ export default async function Page({ params }: Props) {
         </div>
       </section>
       <div className="scene"><Image src={scene.img} alt={scene.alt} fill sizes="100vw" placeholder="blur" /></div>
+      <Shots list={rest} />
       <section className="sec" aria-labelledby="more-title"><div className="wrap">
         <div className="head-row"><h2 id="more-title" className="d2"><Words>Look around</Words></h2><p className="lead">Specifications come from {f.url ? <Out href={f.url}>{f.source}</Out> : f.source}.</p></div>
-        <div className="range">{others.map(o => <Link key={o.id} href={`/air-conditioners/${o.id}`} className="tile tile--cut"><div className="tile__img"><Image src={familyCard[o.id]} alt="" sizes="24vw" /></div><div className="tile__txt"><h3 className="d3">{o.name}</h3><p>{o.line}</p><p className="tile__facts small"><span>{o.kind}</span><Arrow /></p></div></Link>)}</div>
+        <div className="range">{others.map(o => <Link key={o.id} href={`/air-conditioners/${o.id}`} className="tile tile--cut"><div className="tile__img"><Image src={modelImage(modelsOf(o.id)[0])} alt="" sizes="24vw" /></div><div className="tile__txt"><h3 className="d3">{o.name}</h3><p>{o.line}</p><p className="tile__facts small"><span>{o.kind}</span><Arrow /></p></div></Link>)}</div>
       </div></section>
       <Notes ids={ids} />
     </>

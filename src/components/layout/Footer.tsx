@@ -29,7 +29,7 @@ export function Footer() {
         <div className="ftr__places">{[site.store, site.office].map(p => <address key={p.title}><b>{p.title}</b>{p.lines.join(', ')}</address>)}</div>
         <div className="ftr__legal muted small">
           <p>{site.legal} is an authorised dealer of Hitachi air conditioners. This is the dealer’s own website, not Hitachi’s. Hitachi is a trademark of Hitachi, Ltd.; Hitachi Cooling &amp; Heating products are made by Bosch Home Comfort Group.</p>
-          <p>Product pictures are 3D illustrations. Specifications can change without notice, so please confirm them with us before you buy.</p>
+          <p>Product photos are Hitachi’s; 3D views and some room pictures are our own illustrations. Specifications can change without notice, so please confirm them with us before you buy.</p>
         </div>
       </div>
     </footer>

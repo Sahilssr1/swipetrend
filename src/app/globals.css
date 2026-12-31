@@ -162,3 +162,8 @@ thead th { font-weight: 600; border-bottom-color: var(--line); }
 .notes h2 { font-size: 1rem; letter-spacing: 0; color: var(--ink); margin-bottom: 1rem; }
 /* the navy accents turn light wherever the ground is dark */
 .sec--night, .ftr, body:has([data-hdr='dark']) .hdr:not([data-solid]) { --accent: #fff; --accent-ink: var(--ice); }
+/* Hitachi's photos are opaque, on white: white cards, no shadow round the rectangle */
+img[src*='hiphoto-'] { filter: none !important; }
+.white-card { display: block; background: #fff; border-radius: var(--r-lg); padding: 1.6rem; } .white-card img { width: 100%; height: min(60svh, 28rem); object-fit: contain; }
+/* these two series are shot on grey, so the photo fills its frame */
+img[src*='hiphoto-cassette-inverter'], img[src*='hiphoto-cassette-fixed'] { object-fit: cover !important; border-radius: 8px; }

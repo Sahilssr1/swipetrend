@@ -7,3 +7,4 @@
 .ctl__h { margin-bottom: 2rem; } .ctl__note { margin-top: 1.2rem; max-width: 60rem; } .ctl__table td { white-space: normal; } .ctl__src { padding-block: 2rem; }
 @media (max-width: 1200px) { .ctl[data-small] { grid-template-columns: repeat(3, minmax(0, 1fr)); } } @media (max-width: 960px) { .ctl { grid-template-columns: 1fr; } }
 @media (max-width: 700px) { .ctl[data-small] { grid-template-columns: 1fr; } .ctl > li { grid-template-columns: 1fr; } .ctl__img, .ctl[data-small] .ctl__img { height: 11rem; } }
+.ctl__shots { margin-top: clamp(1.5rem, 3vw, 3rem); } #tap, #room { scroll-margin-top: var(--top); }
