@@ -27,7 +27,7 @@ export default async function Page({ params }: Props) {
             <h1 className="d1">{l.name}</h1><p className="lead">{l.intro}</p>
             <dl className="spec-list">{l.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
             <div className="btns"><Btn href={`/contact?topic=${l.area === 'residential' ? 'quote' : 'business'}&product=${encodeURIComponent(l.name)}`} variant="brand">Ask for sizes and price</Btn>{l.official && <Btn href={l.official} variant="line">Official product page</Btn>}</div>
-            <p className="small muted">This one is on Hitachi’s website but not in our printed catalogues, so we show only the main facts. Ask us and we will check the model, the datasheet and whether it can be supplied in Patna.</p>
+            <p className="small muted">We supply this in Patna. These are the main facts; ask us for the full datasheet, the right size and a price.</p>
           </div>
         </section>
       </div>
