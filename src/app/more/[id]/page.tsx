@@ -30,7 +30,7 @@ export default async function Page({ params }: Props) {
             <h1 className="d1">{l.name}</h1><p className="lead">{l.intro}</p>
             <dl className="spec-list">{l.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
             <div className="btns"><Btn href={`/contact?topic=${l.area === 'residential' ? 'quote' : 'business'}${l.software ? '' : `&product=${encodeURIComponent(l.name)}`}`} variant="brand">{l.software ? 'Ask us to design your system' : 'Ask for sizes and price'}</Btn>{l.official && <Btn href={l.official} variant="line">Official product page</Btn>}</div>
-            <p className="small muted">{l.software ? 'This is a tool for engineers, not a product we sell.' : 'These are the main facts. Ask us for the full datasheet, the right size and a price in Patna.'}</p>
+            <p className="small muted">{l.software ? 'This is a tool for engineers, not a product we sell.' : 'We supply this in Patna. These are the main facts; ask us for the full datasheet, the right size and a price.'}</p>
           </div>
         </section>
       </div>
