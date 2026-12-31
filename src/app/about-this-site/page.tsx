@@ -15,7 +15,7 @@ export default function Page() {
           <ul>{[...new Set([...families.map(f => f.source), ...lines.map(l => l.source)])].map(s => <li key={s}>{s}</li>)}<li><Out href={families[0].url!}>Signature Series on Hitachi’s website</Out></li></ul>
           <h2 className="d3">Pictures</h2><p>The store photographs show our own showroom. Product photos, and the room photos in each product’s gallery, are Hitachi’s own. The 3D views, and the other room pictures, are illustrations made for this site. The 3D units are modelled from published width, height and depth. Details such as grilles, seams and finishes are our interpretation and will differ from the real product.</p>
           <h2 className="d3">Running costs</h2><p>Published yearly energy use multiplied by the rate you choose. No taxes, slabs or fixed charges are included.</p>
-          <h2 className="d3">Trademarks</h2><p>Hitachi and the product names belong to their owners and are used here to identify the products.</p>
+          <h2 className="d3">Trademarks</h2><p>Swipetrend Pvt. Ltd. is an authorised dealer of Hitachi air conditioners, and this is the dealer’s own website. Hitachi is a trademark of Hitachi, Ltd.; Hitachi Cooling &amp; Heating products are made by Bosch Home Comfort Group. The product names belong to their owners and are used here to identify the products.</p>
         </div></div>
       <Notes ids={Object.keys(notes) as NoteId[]} />
     </>
