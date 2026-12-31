@@ -21,6 +21,7 @@ const config: NextConfig = {
     return [
       { source: '/products', destination: '/air-conditioners', permanent: true },
       { source: '/more/ducted-high-pressure', destination: '/business#indoor', permanent: false },
+      { source: '/privacy-policy', destination: '/privacy', permanent: true }, { source: '/terms-and-conditions', destination: '/terms', permanent: true }, { source: '/cookie-policy', destination: '/cookies', permanent: true },
       { source: '/faq', destination: '/faqs', permanent: true },
     ];
   },

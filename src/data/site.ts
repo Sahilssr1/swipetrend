@@ -2,6 +2,8 @@ export const site = {
   name: 'Swipetrend',
   legal: 'Swipetrend Pvt. Ltd.',
   tagline: 'Engineering comfort. Delivering confidence.',
+  /** Last real change to the pages (sitemap), and to the four policies. */
+  updated: '2026-12-31', policies: '2026-12-31',
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://swipetrend.vercel.app',
   indexable: process.env.NEXT_PUBLIC_ALLOW_INDEXING !== 'false',
   description: 'Swipetrend is a Hitachi Exclusive Brand Store and HVAC company in Patna. Compare Hitachi ACs, find the right size, and plan cooling for homes, offices, hotels and institutions.',
@@ -37,5 +39,9 @@ export const footerNav = [
   { title: 'Choose', links: [
     { href: '/size-finder', label: 'Find your size' }, { href: '/compare', label: 'Compare models' }, { href: '/technology', label: 'Technology' }, { href: '/features', label: 'Features' }] },
   { title: 'Swipetrend', links: [
-    { href: '/showroom', label: '3D showroom' }, { href: '/services', label: 'Services' }, { href: '/about', label: 'About' }, { href: '/contact', label: 'Contact' }, { href: '/support', label: 'Support' }, { href: '/faqs', label: 'FAQs' }, { href: '/about-this-site', label: 'Sources and pictures' }, { href: '/privacy', label: 'Privacy' }] },
+    { href: '/showroom', label: '3D showroom' }, { href: '/services', label: 'Services' }, { href: '/about', label: 'About' }, { href: '/contact', label: 'Contact' }, { href: '/support', label: 'Support' }, { href: '/faqs', label: 'FAQs' }] },
+] as const;
+
+export const legalNav = [
+  { href: '/privacy', label: 'Privacy Policy' }, { href: '/terms', label: 'Terms & Conditions' }, { href: '/cookies', label: 'Cookie Policy' }, { href: '/disclaimer', label: 'Disclaimer' }, { href: '/about-this-site', label: 'Sources and pictures' },
 ] as const;

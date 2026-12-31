@@ -7,7 +7,7 @@ import { JsonLd } from '@/components/ui/JsonLd';
 import { Clip } from '@/components/ui/Clip';
 import { Shots } from '@/components/ui/Shots';
 import { linePhotos } from '@/media/pick';
-import { crumbs, meta } from '@/lib/seo';
+import { clip, crumbs, meta } from '@/lib/seo';
 import '../../pages.css';
 import '@/components/product/product.css';
 import '@/components/business/line.css';
@@ -15,7 +15,7 @@ import './more.css';
 type Props = { params: Promise<{ id: string }> };
 export const dynamicParams = false;
 export const generateStaticParams = () => listings.map(l => ({ id: l.id }));
-export async function generateMetadata({ params }: Props) { const l = listingById((await params).id); return l ? meta(`Hitachi ${l.name}`, `${l.intro} Ask Swipetrend in Patna for sizes and a quotation.`, `/more/${l.id}`) : {}; }
+export async function generateMetadata({ params }: Props) { const l = listingById((await params).id); return l ? meta(`Hitachi ${l.name}`, clip(`${l.intro} Ask Swipetrend in Patna for sizes and a quotation.`), `/more/${l.id}`) : {}; }
 export default async function Page({ params }: Props) {
   const l = listingById((await params).id); if (!l) notFound();
   const pics = linePhotos(l.id);

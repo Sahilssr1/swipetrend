@@ -1,11 +1,12 @@
+import { PageLd } from '@/components/ui/PageLd';
 import { families, modelsOf } from '@/data/catalog';
 import { site } from '@/data/site';
 import { Accordion } from '@/components/ui/Accordion';
 import { Btn, Out } from '@/components/ui';
-import { meta } from '@/lib/seo';
+import { pageMeta } from '@/lib/seo';
 import '../pages.css';
 import { Words } from '@/components/ui/Words';
-export const metadata = meta('Support', 'Help with your Hitachi AC from Swipetrend in Patna: what to check first, who to call, warranty periods and manuals.', '/support');
+export const metadata = pageMeta('/support');
 const h = site.hitachi;
 const checks = [
   { id: 'not-cooling', title: 'It runs but doesn’t cool well', body: <><p>Check that it is in Cool mode and set below the room temperature. Wash the filter if the filter indicator is on. Close doors and windows, and make sure nothing blocks the outdoor unit.</p><p>If that doesn’t help, call us.</p></> },
@@ -17,7 +18,7 @@ const checks = [
 const y = (s?: string) => s?.replace('Years', 'years').replace('Year', 'year') ?? 'See warranty card';
 export default function Page() {
   return (
-    <>
+    <><PageLd path="/support" />
       <div className="wrap"><header className="intro"><h1 className="d1">Something not right?</h1><p className="lead">Call or message us first. Keep your model number and purchase date handy.</p></header>
         <ul className="lines">
           <li><h2 className="d4">Call Swipetrend</h2>{site.phones.map(p => <a key={p.href} className="big num" href={p.href}>{p.label}</a>)}<p className="small muted">For anything you bought from us, and for our projects.</p></li>

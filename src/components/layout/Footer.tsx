@@ -1,7 +1,8 @@
 import Link from 'next/link';
-import { footerNav, site } from '@/data/site';
+import { footerNav, legalNav, site } from '@/data/site';
 import { Logo } from '@/components/ui/Logo';
 import { Btn } from '@/components/ui';
+import { ChoicesButton } from '@/components/legal/PrivacyChoices';
 import './footer.css';
 import { Words } from '@/components/ui/Words';
 
@@ -27,6 +28,7 @@ export function Footer() {
             </nav>
           ))}</div>
         </div>
+        <nav className="ftr__legal" aria-label="Legal"><p>© {site.updated.slice(0, 4)} {site.legal}</p><ul>{legalNav.map(l => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}<li><ChoicesButton /></li></ul></nav>
       </div>
     </footer>
   );

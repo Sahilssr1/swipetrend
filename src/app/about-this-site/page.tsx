@@ -1,13 +1,14 @@
+import { PageLd } from '@/components/ui/PageLd';
 import { families } from '@/data/catalog';
 import { lines } from '@/data/commercial';
 import { Notes, Out } from '@/components/ui';
 import { notes, type NoteId } from '@/data/notes';
-import { meta } from '@/lib/seo';
+import { pageMeta } from '@/lib/seo';
 import '../pages.css';
-export const metadata = meta('Sources and pictures', 'Where the specifications and claims on this site come from, and what the pictures show.', '/about-this-site');
+export const metadata = pageMeta('/about-this-site');
 export default function Page() {
   return (
-    <>
+    <><PageLd path="/about-this-site" />
       <div className="wrap" style={{ paddingBottom: 'var(--sec)' }}><header className="intro"><h1 className="d1">Sources and pictures</h1></header>
         <div className="prose">
           <p className="lead">This is the website of Swipetrend Pvt. Ltd., an authorised Hitachi AC dealer in Patna. It is not run by Hitachi, Ltd. or Bosch Home Comfort Group.</p>

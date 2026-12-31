@@ -1,3 +1,4 @@
+import { PageLd } from '@/components/ui/PageLd';
 import Image from 'next/image';
 import Link from 'next/link';
 import ducts from '@/media/site-ducts.webp';
@@ -8,10 +9,10 @@ import { Kit, More } from '@/components/business/Kit';
 import { scenes } from '@/media';
 import { photos } from '@/media/photos';
 import { Arrow, Btn, Notes, Ref } from '@/components/ui';
-import { meta } from '@/lib/seo';
+import { pageMeta } from '@/lib/seo';
 import '../pages.css';
 import { Words } from '@/components/ui/Words';
-export const metadata = meta('For business', 'Hitachi ducted, concealed, multi-room and VRF systems for shops, offices, hotels, hospitals and buildings. See every model, with specifications and 3D views.', '/business');
+export const metadata = pageMeta('/business');
 const why = [
   ['Fits where people walk', 'The slim module goes on a rooftop, a balcony or in a utility room, and up in an ordinary lift.'],
   ['Three combinations', 'Premium reaches 48 HP and favours running cost. Standard and Economic run from the 20 HP class to 72 HP.'],
@@ -31,7 +32,7 @@ const piping = [
 const total = lines.reduce((n, l) => n + tables[l.id].rows.length + (tables[l.id].second?.rows.length ?? 0), 0);
 export default function Page() {
   return (
-    <>
+    <><PageLd path="/business" />
       <section className="hero-img" data-top><Image src={scenes.office} alt="Meeting room with ceiling cassettes above a long table" fill priority sizes="100vw" placeholder="blur" /><div className="wrap"><h1 className="d1">Cooling for shops,<br />offices and buildings.</h1><p className="lead">Commercial split systems for a floor, VRF for a whole building.</p></div></section>
       <section className="sec" id="systems" aria-labelledby="sys"><div className="wrap">
         <div className="head-row"><h2 id="sys" className="d2"><Words>Pick the system that fits the building</Words></h2><p className="lead">{lines.length} product lines and {total} models from Hitachi India’s commercial catalogues. Open any of them to turn it in 3D.</p></div>

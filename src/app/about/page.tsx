@@ -1,3 +1,5 @@
+import { JsonLd } from '@/components/ui/JsonLd';
+import { PageLd } from '@/components/ui/PageLd';
 import Image from 'next/image';
 import { values } from '@/data/company';
 import tA from '@/media/team-a.webp';
@@ -16,17 +18,18 @@ import hall from '@/media/site-hall.webp';
 import { Store } from '@/components/home/Store';
 import { Btn, Notes, Ref } from '@/components/ui';
 import { site } from '@/data/site';
-import { meta } from '@/lib/seo';
+import { org, pageMeta } from '@/lib/seo';
 import '../pages.css';
 import './about.css';
 import { Words } from '@/components/ui/Words';
-export const metadata = meta('About us', 'Swipetrend Pvt. Ltd. is a Patna-based HVAC company, established in 2022, with a Hitachi Exclusive Brand Store and more than 50 projects.', '/about');
+export const metadata = pageMeta('/about');
 const team = [[tA, 'A member of the Swipetrend team at the store'], [tB, 'Two of the site team in Swipetrend shirts'], [tC, 'A member of the site team'], [tD, 'A member of the site team in a safety helmet']] as const;
 const office = [[door, 'Wooden front door of the corporate office, with plants on both sides', 'Entrance'], [cabin, 'The director’s cabin, with a white desk and a marble wall', 'Director’s cabin'], [lounge, 'A black sofa and coffee table by the window', 'Waiting area'], [hallway, 'A bright corridor with a wooden ceiling and plants', 'Corridor']] as const;
 const stats = [['2022', 'Started in Patna'], ['50+', 'Projects'], ['20+', 'People in the team'], ['₹4 crore+', 'Reported turnover']] as const;
 export default function Page() {
   return (
-    <>
+    <><PageLd path="/about" />
+      <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Person', name: 'Pankaj Singh', honorificPrefix: 'Mr.', jobTitle: 'Director', worksFor: org, image: site.url + director.src }} />
       <section className="ab__hero"><div className="wrap ab__top">
         <div className="ab__txt"><h1 className="d1">Engineering comfort. Delivering confidence.</h1><p className="lead">Swipetrend is a growing HVAC company rooted in Patna. We have been cooling homes, businesses and institutions since 2022.</p><div className="btns"><Btn href="/contact" variant="brand">Talk to us</Btn><Btn href="/showroom" variant="line">Walk through our store in 3D</Btn></div></div>
         <div className="ab__pics"><Image src={desk} alt="The front desk of the Swipetrend store, with its red wall and shelves" priority sizes="(max-width: 900px) 92vw, 44vw" placeholder="blur" /><Image src={front} alt="The red Hitachi store front at Sobha Palace, Patna" sizes="(max-width: 900px) 46vw, 20vw" placeholder="blur" /></div>

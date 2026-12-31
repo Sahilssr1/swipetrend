@@ -11,12 +11,12 @@ import { Shots } from '@/components/ui/Shots';
 import { Btn } from '@/components/ui';
 import { JsonLd } from '@/components/ui/JsonLd';
 import { Words } from '@/components/ui/Words';
-import { crumbs, meta } from '@/lib/seo';
+import { clip, crumbs, meta, ogImage } from '@/lib/seo';
 import { site } from '@/data/site';
 type Props = { params: Promise<{ line: string }> };
 export const dynamicParams = false;
 export const generateStaticParams = () => lines.map(l => ({ line: l.id }));
-export async function generateMetadata({ params }: Props) { const l = lineById((await params).line); return l ? meta(`Hitachi ${l.name}`, `${l.intro} Specifications for ${tables[l.id].rows.length} models, and a 3D view.`, `/business/${l.id}`) : {}; }
+export async function generateMetadata({ params }: Props) { const l = lineById((await params).line); return l ? meta(`Hitachi ${l.name}`, clip(`${l.intro} Specifications for ${tables[l.id].rows.length} models, and a 3D view.`), `/business/${l.id}`) : {}; }
 const Table = ({ label, cols, rows }: { label: string; cols: string[]; rows: Row[] }) => (
   <div className="table-wrap" tabIndex={0} role="region" aria-label={label} data-lenis-prevent-horizontal><table className="all" style={{ minWidth: `${12 + cols.length * 7.5}rem` }}><thead><tr><th scope="col">Model</th>{cols.map(c => <th key={c} scope="col">{c}</th>)}</tr></thead><tbody>{rows.map(r => <tr key={r.code}><th scope="row" className="num">{r.code}</th>{r.v.map((v, i) => <td key={cols[i]} className={v && v.length > 26 ? 'wide' : undefined}>{v ?? 'Not given'}</td>)}</tr>)}</tbody></table></div>
 );
@@ -26,7 +26,7 @@ export default async function Page({ params }: Props) {
   return (
     <>
       <JsonLd data={crumbs([['Home', '/'], ['Commercial', '/business'], [l.name, `/business/${l.id}`]])} />
-      <JsonLd data={{ '@context': 'https://schema.org', '@type': 'ProductGroup', name: `Hitachi ${l.name}`, description: l.intro, brand: { '@type': 'Brand', name: 'Hitachi' }, productGroupID: l.id, url: `${site.url}/business/${l.id}`, hasVariant: t.rows.map(r => ({ '@type': 'Product', name: `Hitachi ${l.name} ${r.code}`, mpn: r.code, sku: r.code })) }} />
+      <JsonLd data={{ '@context': 'https://schema.org', '@type': 'ProductGroup', name: `Hitachi ${l.name}`, description: l.intro, image: site.url + ogImage(`/business/${l.id}`), category: l.group, brand: { '@type': 'Brand', name: 'Hitachi' }, productGroupID: l.id, url: `${site.url}/business/${l.id}`, hasVariant: t.rows.map(r => ({ '@type': 'Product', name: `Hitachi ${l.name} ${r.code}`, mpn: r.code, sku: r.code })) }} />
       <div className="pdp">
         <nav className="wrap" aria-label="Breadcrumb"><ol className="crumbs"><li><Link href="/">Home</Link></li><li><Link href="/business">Commercial</Link></li><li aria-current="page">{l.name}</li></ol></nav>
         <Suspense fallback={<LineBody line={l} row={t.rows[0]} still={still} />}><LineView line={l} still={still} /></Suspense>

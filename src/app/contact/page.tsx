@@ -1,16 +1,18 @@
+import { PageLd } from '@/components/ui/PageLd';
 import { Suspense } from 'react';
 import Image from 'next/image';
 import desk from '@/media/store-desk.webp';
 import cabin from '@/media/office-cabin.webp';
 import front from '@/media/store-front.webp';
 import { EnquiryForm } from '@/components/product/EnquiryForm';
+import { StoreMap } from '@/components/legal/StoreMap';
 import { Btn } from '@/components/ui';
 import { Words } from '@/components/ui/Words';
 import { site } from '@/data/site';
-import { meta } from '@/lib/seo';
+import { pageMeta } from '@/lib/seo';
 import '../pages.css';
 import './contact.css';
-export const metadata = meta('Contact', 'Call Swipetrend on +91 98357 43417, visit the Hitachi Exclusive Brand Store on Danapur–Khagaul Road, Patna, or ask for a quote.', '/contact');
+export const metadata = pageMeta('/contact');
 const icon = {
   call: <path d="M6.6 3.5 9 8 7.2 9.8a13 13 0 0 0 5 5L14 13l4.5 2.4v3a1.6 1.6 0 0 1-1.8 1.6A15.5 15.5 0 0 1 3 6.3 1.6 1.6 0 0 1 4.6 3.5Z" />,
   chat: <path d="M4 19.5 5.2 16a8 8 0 1 1 3 2.6ZM8.5 10.5h7M8.5 13.5h4.5" />,
@@ -26,7 +28,7 @@ const ways: { k: keyof typeof icon; title: string; text: string; href: string }[
 ];
 export default function Page() {
   return (
-    <>
+    <><PageLd path="/contact" />
       <section className="wrap ct__hero"><div className="ct__say"><h1 className="d1">Talk to us,<br />or walk in.</h1><p className="lead">A real store in Patna, with people who can help you choose, fit and look after your AC.</p><div className="btns"><Btn href="#ask" variant="brand">Get a quote</Btn><Btn href="#visit" variant="line">Find the store</Btn></div></div>
         <Image src={desk} alt="The front desk of the Swipetrend store in Patna, with its red wall and shelves" priority sizes="(max-width: 900px) 92vw, 48vw" placeholder="blur" /></section>
       <div className="wrap"><ul className="ct__ways">{ways.map(w => <li key={w.k}><a href={w.href} {...(w.href.startsWith('http') && { target: '_blank', rel: 'noreferrer' })}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{icon[w.k]}</svg><span><b>{w.title}</b><span>{w.text}</span></span></a></li>)}</ul></div>
@@ -40,7 +42,7 @@ export default function Page() {
       <section className="sec sec--white" id="visit" aria-labelledby="vis"><div className="wrap">
         <div className="head-row"><h2 id="vis" className="d2"><Words>Find us</Words></h2><p className="lead">For the store, look for the red Hitachi front on Sobha Palace.</p></div>
         <div className="ct__map">
-          <div className="ct__frame"><p>If the map doesn’t load, <a className="link" href={site.store.map} target="_blank" rel="noreferrer">open it in Google Maps</a>.</p><iframe src={site.store.embed} title="Google map showing the Swipetrend store in Patna" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen /></div>
+          <StoreMap />
           <address className="ct__place"><Image src={front} alt="The front of the store at Sobha Palace, with a red Hitachi sign across the windows" sizes="(max-width: 900px) 92vw, 30vw" placeholder="blur" /><h3 className="d4">{site.store.title}</h3><p>{site.store.lines.join(', ')} 801105</p><p><a className="link" href={site.store.map} target="_blank" rel="noreferrer">Rated {site.store.google.rating} on Google, {site.store.google.reviews} reviews</a></p><div className="btns"><Btn href={site.store.directions} variant="brand" small>Get directions</Btn><Btn href="/showroom" variant="line" small>See it in 3D</Btn></div></address>
           <address className="ct__place"><Image src={cabin} alt="Inside the corporate office: a white desk in front of a marble wall" sizes="(max-width: 900px) 92vw, 30vw" placeholder="blur" /><h3 className="d4">{site.office.title}</h3><p>{site.office.lines.join(', ')}</p><div className="btns"><Btn href={site.office.map} variant="line" small>Open in Maps</Btn></div></address>
         </div></div></section>

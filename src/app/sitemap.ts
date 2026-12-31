@@ -2,7 +2,10 @@ import type { MetadataRoute } from 'next';
 import { families } from '@/data/catalog';
 import { lines } from '@/data/commercial';
 import { listings } from '@/data/listings';
+import { pages } from '@/data/pages';
 import { site } from '@/data/site';
+import { ogImage } from '@/lib/seo';
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ['', '/air-conditioners', ...families.map(f => `/air-conditioners/${f.id}`), '/showroom', '/services', '/projects', '/technology', '/features', '/aircloud-go', '/size-finder', '/compare', '/business', ...lines.map(l => `/business/${l.id}`), '/business/controllers', ...listings.map(l => `/more/${l.id}`), '/about', '/support', '/faqs', '/contact', '/about-this-site', '/privacy'].map(p => ({ url: site.url + p }));
+  const all = [...Object.keys(pages), ...families.map(f => `/air-conditioners/${f.id}`), ...lines.map(l => `/business/${l.id}`), ...listings.map(l => `/more/${l.id}`)];
+  return all.map(p => ({ url: p === '/' ? site.url : site.url + p, lastModified: site.updated, images: [site.url + ogImage(p)] }));
 }

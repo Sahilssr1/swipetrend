@@ -53,7 +53,6 @@
 .steps-wrap h3 { margin-bottom: 0.5rem; }
 .faqbar { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; justify-content: space-between; margin-bottom: 2rem; } .faqbar .field { flex: 1 1 20rem; max-width: 30rem; }
 .state { min-height: 100svh; display: grid; align-content: center; background: linear-gradient(180deg, var(--cold), var(--wall)); padding-block: calc(var(--top) + 2rem) 4rem; } .state .wrap { display: grid; gap: 1.5rem; justify-items: start; }
-.load { min-height: 100svh; padding-top: calc(var(--top) + 6rem); } .load i { display: block; background: var(--wall-3); border-radius: var(--r); animation: pulse 1.4s ease-in-out infinite; }
 .uses .spotlight-card { background-color: var(--night-2) !important; }
 .hero-img[data-hdr='dark']::before { content: ''; position: absolute; z-index: 1; inset: 0 0 auto; height: 11rem; background: linear-gradient(180deg, rgb(20 20 20 / 0.86), rgb(20 20 20 / 0)); }
 .hero-img .btns { margin-top: 1.5rem; } .hero-img .btn { background: var(--glass-dark); color: #fff; -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.5), 0 10px 30px rgb(0 0 0 / 0.25); } .hero-img .btn:hover { background: rgb(255 255 255 / 0.9); color: var(--brand); }
@@ -71,3 +70,5 @@
 @media (max-width: 700px) { .toc { margin-bottom: 1.4rem; } }
 /* far-off technologies aren't laid out until they are near */
 .tech { content-visibility: auto; contain-intrinsic-size: auto 34rem; }
+/* consent under a form */
+.cns { display: grid; gap: 0.9rem; padding: 1rem 1.1rem; border-radius: 10px; background: var(--wall); } .cns__box { display: grid; grid-template-columns: 1.5rem 1fr; gap: 0.8rem; cursor: pointer; line-height: 1.45; } .cns__box input { width: 1.5rem; height: 1.5rem; margin: 0; accent-color: var(--red); }

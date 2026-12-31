@@ -1,3 +1,4 @@
+import { PageLd } from '@/components/ui/PageLd';
 import type { StaticImageData } from 'next/image';
 import Image from 'next/image';
 import front from '@/media/site-bp-front.webp';
@@ -12,10 +13,10 @@ import { References } from '@/components/home/Projects';
 import { Clip } from '@/components/ui/Clip';
 import { Btn } from '@/components/ui';
 import { scenes } from '@/media';
-import { meta } from '@/lib/seo';
+import { pageMeta } from '@/lib/seo';
 import '../pages.css';
 import { Words } from '@/components/ui/Words';
-export const metadata = meta('Projects', 'Swipetrend project references across Bihar: banks, government and institutional sites, hotels, hospitals, schools, retail and apartments.', '/projects');
+export const metadata = pageMeta('/projects');
 type Shot = { title: string; text: string; alt: string; ratio: number } & ({ clip: 'work-roof' | 'work-pipes' | 'work-delivery'; size: [number, number] } | { img: StaticImageData });
 const clip = (name: 'work-roof' | 'work-pipes' | 'work-delivery', size: [number, number], title: string, text: string, alt: string): Shot => ({ clip: name, size, ratio: size[0] / size[1], title, text, alt });
 const photo = (img: StaticImageData, title: string, text: string, alt: string): Shot => ({ img, ratio: img.width / img.height, title, text, alt });
@@ -34,7 +35,7 @@ const rows: Shot[][] = [
 ];
 export default function Page() {
   return (
-    <>
+    <><PageLd path="/projects" />
       <section className="hero-img" data-hdr="dark"><Image src={scenes.roof} alt="Illustration of a VRF system on a rooftop at dusk" fill priority sizes="100vw" placeholder="blur" /><div className="wrap"><h1 className="d1">Fifty projects,<br />and counting.</h1><p className="lead">Since 2022 we have worked with banks, hotels, hospitals, schools, offices and families across Bihar.</p></div></section>
       <section className="sec sec--white" id="bp-palace" aria-labelledby="bp"><div className="wrap">
         <div className="head-row"><div><p className="small muted">Hotel and banquet hall</p><h2 id="bp" className="d1"><Words>BP Palace</Words></h2></div><p className="lead">A hall for weddings and events, with the AC hidden above the ceiling. Long slim grilles run the length of the room, so the lights and the stage get all the attention.</p></div>

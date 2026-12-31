@@ -1,10 +1,11 @@
+import { PageLd } from '@/components/ui/PageLd';
 import SpotlightCard from '@/components/reactbits/SpotlightCard';
 import { families, featureInfo, modelsOf, type Feature } from '@/data/catalog';
 import { Btn } from '@/components/ui';
-import { meta } from '@/lib/seo';
+import { pageMeta } from '@/lib/seo';
 import '../pages.css';
 import { Words } from '@/components/ui/Words';
-export const metadata = meta('Features', 'Every feature on Hitachi split, window and cassette ACs, explained plainly and matched to the models that have it.', '/features');
+export const metadata = pageMeta('/features');
 const moments: [string, Feature[], string][] = [
   ['You walk in at 45 °C', ['powerful', 'xpandable'], 'Powerful mode runs at full output, and Xpandable adds capacity while the room catches up.'],
   ['Lights out', ['sleep', 'backlight'], 'Good Sleep mode adjusts overnight. The backlit remote means no fumbling for the switch.'],
@@ -16,7 +17,7 @@ const moments: [string, Feature[], string][] = [
 const all = Object.keys(featureInfo) as Feature[];
 export default function Page() {
   return (
-    <>
+    <><PageLd path="/features" />
       <div className="wrap"><header className="intro"><h1 className="d1">What it does on a Tuesday.</h1><p className="lead">Technology explains how an AC works. This page is about living with one.</p></header></div>
       <section className="sec sec--night" aria-label="Everyday moments"><div className="wrap uses">{moments.map(([t, fs, b]) => <SpotlightCard key={t} spotlightColor="#ececea" intensity={0.16} spotlightSize={320}><div><h2 className="d3">{t}</h2><p style={{ marginTop: '.8rem', color: 'var(--night-ink-2)' }}>{b}</p></div><p className="small">{fs.map(f => featureInfo[f].label).join(' and ')}</p></SpotlightCard>)}</div></section>
       <section className="sec" aria-labelledby="mx"><div className="wrap">

@@ -1,3 +1,5 @@
+import { JsonLd } from '@/components/ui/JsonLd';
+import { PageLd } from '@/components/ui/PageLd';
 import { services, steps } from '@/data/company';
 import { site } from '@/data/site';
 import Image, { type StaticImageData } from 'next/image';
@@ -9,11 +11,11 @@ import hall from '@/media/site-hall.webp';
 import boxes from '@/media/site-boxes.webp';
 import ducts from '@/media/site-ducts.webp';
 import { Btn } from '@/components/ui';
-import { meta } from '@/lib/seo';
+import { org, pageMeta } from '@/lib/seo';
 import '../pages.css';
 import './services.css';
 import { Words } from '@/components/ui/Words';
-export const metadata = meta('Services', 'Residential AC, commercial HVAC, VRF, ductable and cassette systems, equipment supply, installation coordination and service support in Patna and Bihar.', '/services');
+export const metadata = pageMeta('/services');
 const shots: Record<string, [StaticImageData, string]> = {
   residential: [home, 'Split AC on a dark living room wall'],
   commercial: [meeting, 'Glass-walled meeting room with a ceiling cassette'],
@@ -32,7 +34,8 @@ const Arrow = () => <svg width="18" height="14" viewBox="0 0 18 14" fill="none" 
 const Tick = () => <svg width="14" height="12" viewBox="0 0 13 11" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m1.5 5.8 3.2 3.2 6.8-7.5" /></svg>;
 export default function Page() {
   return (
-    <>
+    <><PageLd path="/services" />
+      <JsonLd data={{ '@context': 'https://schema.org', '@graph': services.map(x => ({ '@type': 'Service', '@id': `${site.url}/services#${x.id}`, name: x.title, serviceType: x.title, description: x.body, audience: { '@type': 'Audience', audienceType: x.where }, provider: org, areaServed: { '@type': 'State', name: 'Bihar' }, url: `${site.url}/services#${x.id}` })) }} />
       <section className="wrap sv__top"><div><h1 className="d1">From one bedroom to every floor.</h1><p className="lead">We help from the first conversation to after-sales support. How much we take on depends on your project.</p></div>
         <nav className="sv__ways" aria-label="What do you need?"><h2 className="d4">What do you need?</h2><ul>{ways.map(([t, b, h]) => <li key={t}><Link href={h}><span><b>{t}</b><small>{b}</small></span><Arrow /></Link></li>)}</ul></nav></section>
       <section className="sec sv__sec" aria-labelledby="all"><div className="wrap"><h2 id="all" className="d2"><Words>What we do</Words></h2>

@@ -1,3 +1,4 @@
+import { PageLd } from '@/components/ui/PageLd';
 import Image, { type StaticImageData } from 'next/image';
 import { tech } from '@/data/tech';
 import { Explode } from '@/components/product/Explode';
@@ -12,10 +13,10 @@ import dry from '@/media/tech-coil.webp';
 import fan from '@/media/tech-fan.webp';
 import sensor from '@/media/tech-sensor.webp';
 import valve from '@/media/tech-valve.webp';
-import { meta } from '@/lib/seo';
+import { pageMeta } from '@/lib/seo';
 import '../pages.css';
 import { Words } from '@/components/ui/Words';
-export const metadata = meta('Technology', 'How Hitachi ACs clean their own coil, adjust capacity, throw air 24 metres and keep working at 54 °C, with the test conditions behind each figure.', '/technology');
+export const metadata = pageMeta('/technology');
 const ids = [...tech.flatMap(t => (t.note ? [t.note] : [])), 'hygiene'] as NoteId[];
 const pics: Record<string, [StaticImageData, string, string?]> = {
   iceclean: [coil.frost, 'Illustration: an AC coil covered in frost'],
@@ -32,7 +33,7 @@ const pics: Record<string, [StaticImageData, string, string?]> = {
 const models: Record<string, string> = { iceclean: 'part-coil', octa: 'clean-950', eev: 'part-valve', wave: 'part-fan', inverter: 'odu-950', tropical: 'odu-800' };
 export default function Page() {
   return (
-    <>
+    <><PageLd path="/technology" />
       <section className="tech-top"><div className="wrap"><header className="intro" style={{ paddingBottom: 0 }}><h1 className="d1">Six parts between you and summer.</h1><p className="lead">A split AC looks like one white box. Open it up and each layer has a job.</p></header><Explode /></div></section>
       <section className="sec sec--white" aria-label="Technologies"><div className="wrap">
         <ul className="toc">{tech.map(t => <li key={t.id}><a href={`#${t.id}`}>{t.name}</a></li>)}</ul>

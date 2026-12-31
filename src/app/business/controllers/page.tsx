@@ -1,17 +1,17 @@
+import { PageLd } from '@/components/ui/PageLd';
 import Image from 'next/image';
 import Link from 'next/link';
 import { central, centralCols, room, roomCols, type Controller } from '@/data/controllers';
 import { Btn } from '@/components/ui';
-import { JsonLd } from '@/components/ui/JsonLd';
 import { Words } from '@/components/ui/Words';
 import { Clip } from '@/components/ui/Clip';
 import { Shots } from '@/components/ui/Shots';
 import { photos } from '@/media/photos';
-import { crumbs, meta } from '@/lib/seo';
+import { pageMeta } from '@/lib/seo';
 import '../../pages.css';
 import '@/components/business/line.css';
 import './controllers.css';
-export const metadata = meta('Hitachi controllers', 'Central controllers and room controllers for Hitachi VRF systems: airCloud Pro, Central Station EX, EZ and mini, wired controllers and remotes, with sizes and capacities.', '/business/controllers');
+export const metadata = pageMeta('/business/controllers');
 const Cards = ({ list, small }: { list: Controller[]; small?: boolean }) => (
   <ul className="ctl" data-small={small || undefined}>{list.map(c => (
     <li key={c.id} id={c.id}><div className="ctl__img"><Image src={c.img} alt={`${c.name}, ${c.code}`} sizes="(max-width: 700px) 70vw, 22rem" /></div><div className="ctl__txt"><h3 className="d4">{c.name}</h3><p className="small muted num">{c.code}</p><p>{c.line}</p><ul>{c.points.map(p => <li key={p}>{p}</li>)}</ul><Link className="link" href={`/contact?topic=business&product=${encodeURIComponent(c.code)}`}>Ask for a quotation<span className="sr"> for the {c.name}</span></Link></div></li>
@@ -22,8 +22,7 @@ const Compare = ({ list, cols, label }: { list: Controller[]; cols: string[]; la
 );
 export default function Page() {
   return (
-    <>
-      <JsonLd data={crumbs([['Home', '/'], ['Commercial', '/business'], ['Controllers', '/business/controllers']])} />
+    <><PageLd path="/business/controllers" />
       <div className="wrap" data-top><nav aria-label="Breadcrumb"><ol className="crumbs"><li><Link href="/">Home</Link></li><li><Link href="/business">Commercial</Link></li><li aria-current="page">Controllers</li></ol></nav></div>
       <section className="sec ctl__first" id="central" aria-labelledby="ct"><div className="wrap">
         <div className="head-row"><h1 id="ct" className="d1">One place to run every AC.</h1><p className="lead">A central controller switches, schedules and checks every indoor unit in a Hitachi VRF building.</p></div>

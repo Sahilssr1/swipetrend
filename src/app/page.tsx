@@ -1,3 +1,4 @@
+import { PageLd } from '@/components/ui/PageLd';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { Hero } from '@/components/home/Hero';
@@ -19,7 +20,7 @@ export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 export default function Home() {
   return (
-    <>
+    <><PageLd path="/" />
       <Hero />
       <section className="sec"><div className="wrap"><Statement>Cooling the room is the easy part. Doing it quietly, evenly and with a clean coil, summer after summer, is where the engineering goes.</Statement></div></section>
       <IceClean firstNote={3} />
