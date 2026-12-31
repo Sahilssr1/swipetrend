@@ -47,7 +47,7 @@ export default function Page() {
           <h3 className="d4">{x.title}</h3><p className="muted">{x.text}</p></li>)}</ul>)}
       </div></section>
       <section className="sec sec--white" aria-labelledby="sec"><div className="wrap split"><div className="beside"><h2 id="sec" className="d2"><Words>Every sector cools differently</Words></h2>
-        <ul className="trio">{sectorPics.map(([img, name, alt]) => <li key={name}><Image src={img} alt={alt} sizes="(max-width: 860px) 92vw, 44vw" placeholder="blur" /><span>{name}</span></li>)}</ul></div><ul className="rows">{sectors.map(([t, b]) => <li key={t}><h3 className="d4">{t}</h3><p className="muted" style={{ marginTop: '.3rem' }}>{b}</p></li>)}</ul></div></section>
+        <ul className="sectors">{sectorPics.map(([img, name, alt]) => <li key={name}><Image src={img} alt={alt} sizes="(max-width: 860px) 92vw, 44vw" placeholder="blur" /><span>{name}</span></li>)}</ul></div><ul className="rows">{sectors.map(([t, b]) => <li key={t}><h3 className="d4">{t}</h3><p className="muted" style={{ marginTop: '.3rem' }}>{b}</p></li>)}</ul></div></section>
       <section className="sec"><div className="wrap end"><h2 className="d2"><Words>Planning a building?</Words></h2><div className="btns"><Btn href="/contact?topic=business" variant="brand">Discuss a project</Btn><Btn href="/business" variant="line">See the systems</Btn></div></div></section>
     </>
   );
