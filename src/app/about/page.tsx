@@ -1,11 +1,13 @@
 import { JsonLd } from '@/components/ui/JsonLd';
 import { PageLd } from '@/components/ui/PageLd';
-import Image from 'next/image';
+import Image, { type StaticImageData } from 'next/image';
 import { values } from '@/data/company';
 import tA from '@/media/team-a.webp';
 import tB from '@/media/team-b.webp';
 import tC from '@/media/team-c.webp';
 import tD from '@/media/team-d.webp';
+import tE from '@/media/team-e.webp';
+import tF from '@/media/team-f.webp';
 import sections from '@/media/site-sections.webp';
 import desk from '@/media/store-desk.webp';
 import front from '@/media/store-front.webp';
@@ -23,7 +25,12 @@ import '../pages.css';
 import './about.css';
 import { Words } from '@/components/ui/Words';
 export const metadata = pageMeta('/about');
-const team = [[tA, 'A member of the Swipetrend team at the store'], [tB, 'Two of the site team in Swipetrend shirts'], [tC, 'A member of the site team'], [tD, 'A member of the site team in a safety helmet']] as const;
+/** Names and roles only for people the client has named. */
+const team: { img: StaticImageData; alt: string; name?: string; role?: string }[] = [
+  { img: tD, alt: 'Md. Talim in a white safety helmet on site', name: 'Md. Talim', role: 'HVAC Technician' },
+  { img: tE, alt: 'A member of the team outside the corporate office' }, { img: tF, alt: 'A member of the team, wearing a collared sweater' },
+  { img: tA, alt: 'A member of the team at the store' }, { img: tB, alt: 'Two of the site team in Swipetrend shirts' }, { img: tC, alt: 'A member of the site team' },
+];
 const office = [[door, 'Wooden front door of the corporate office, with plants on both sides', 'Entrance'], [cabin, 'The director’s cabin, with a white desk and a marble wall', 'Director’s cabin'], [lounge, 'A black sofa and coffee table by the window', 'Waiting area'], [hallway, 'A bright corridor with a wooden ceiling and plants', 'Corridor']] as const;
 const stats = [['2022', 'Started in Patna'], ['50+', 'Projects'], ['20+', 'People in the team'], ['₹4 crore+', 'Reported turnover']] as const;
 export default function Page() {
@@ -44,7 +51,7 @@ export default function Page() {
       </div>
         <div className="wrap ab__vals"><h2 id="val" className="d2"><Words>What we hold ourselves to</Words></h2><ul><li className="ab__valpic"><Image src={sections} alt="Numbered duct sections laid out on one of our sites" sizes="(max-width: 700px) 92vw, 31vw" placeholder="blur" /></li>{values.map(([t, b]) => <li key={t}><h3 className="d4">{t}</h3><p className="muted">{b}</p></li>)}</ul></div></section>
       <section className="sec sec--white" id="team" aria-labelledby="tm"><div className="wrap"><div className="head-row"><h2 id="tm" className="d2"><Words>The people behind the work</Words></h2><p className="lead">Some of the team you’ll meet at our store and on site.</p></div>
-        <ul className="team">{team.map(([img, alt]) => <li key={alt}><Image src={img} alt={alt} sizes="(max-width: 800px) 46vw, 23vw" placeholder="blur" /></li>)}</ul></div></section>
+        <ul className="team">{team.map(x => <li key={x.alt}><Image src={x.img} alt={x.alt} sizes="(max-width: 800px) 46vw, 31vw" placeholder="blur" />{x.name && <p><b>{x.name}</b><span>{x.role}</span></p>}</li>)}</ul></div></section>
       <section className="sec sec--night" aria-labelledby="wk"><div className="wrap ab__work"><Image src={hall} alt="The BP Palace banquet hall, with a hidden AC and long ceiling grilles" sizes="(max-width: 900px) 92vw, 52vw" placeholder="blur" /><div><h2 id="wk" className="d2"><Words>Work you can go and see</Words></h2><p className="lead">At BP Palace, the AC is hidden above the ceiling of the wedding hall. We have also worked with banks, hotels, hospitals and schools across Bihar.</p><div className="btns"><Btn href="/projects" variant="brand">See our projects</Btn></div></div></div></section>
       <Store facts={false} />
       <section className="sec sec--white" id="office" aria-labelledby="ofc"><div className="wrap"><div className="head-row"><h2 id="ofc" className="d2"><Words>Our corporate office</Words></h2><p className="lead">{site.office.lines.join(', ')}.</p></div>
