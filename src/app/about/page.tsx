@@ -7,6 +7,11 @@ import tD from '@/media/team-d.webp';
 import sections from '@/media/site-sections.webp';
 import desk from '@/media/store-desk.webp';
 import front from '@/media/store-front.webp';
+import director from '@/media/director.webp';
+import cabin from '@/media/office-cabin.webp';
+import door from '@/media/office-door.webp';
+import hallway from '@/media/office-hall.webp';
+import lounge from '@/media/office-lounge.webp';
 import hall from '@/media/site-hall.webp';
 import { Store } from '@/components/home/Store';
 import { Btn, Notes, Ref } from '@/components/ui';
@@ -17,6 +22,7 @@ import './about.css';
 import { Words } from '@/components/ui/Words';
 export const metadata = meta('About us', 'Swipetrend Pvt. Ltd. is a Patna-based HVAC company, established in 2022, with a Hitachi Exclusive Brand Store and more than 50 projects.', '/about');
 const team = [[tA, 'A member of the Swipetrend team at the store'], [tB, 'Two of the site team in Swipetrend shirts'], [tC, 'A member of the site team'], [tD, 'A member of the site team in a safety helmet']] as const;
+const office = [[door, 'Wooden front door of the corporate office, with plants on both sides', 'Entrance'], [cabin, 'The director’s cabin, with a white desk and a marble wall', 'Director’s cabin'], [lounge, 'A black sofa and coffee table by the window', 'Waiting area'], [hallway, 'A bright corridor with a wooden ceiling and plants', 'Corridor']] as const;
 const stats = [['2022', 'Started in Patna'], ['50+', 'Projects'], ['20+', 'People in the team'], ['₹4 crore+', 'Reported turnover']] as const;
 export default function Page() {
   return (
@@ -26,7 +32,9 @@ export default function Page() {
         <div className="ab__pics"><Image src={desk} alt="The front desk of the Swipetrend store, with its red wall and shelves" priority sizes="(max-width: 900px) 92vw, 44vw" placeholder="blur" /><Image src={front} alt="The red Hitachi store front at Sobha Palace, Patna" sizes="(max-width: 900px) 46vw, 20vw" placeholder="blur" /></div>
       </div>
         <div className="wrap"><dl className="ab__stats">{stats.map(([n, t]) => <div key={t}><dt>{t}</dt><dd>{n}</dd></div>)}</dl></div></section>
-      <section className="sec sec--white" aria-labelledby="who"><div className="wrap ab__who"><h2 id="who" className="d2"><Words>One team, from the first call to the last check</Words></h2><div><p className="lead">From one bedroom to a multi-floor building, we help you choose the right system, plan the site, and coordinate the work until it runs.</p><p className="muted">{site.legal} is led by its director, Mr. Pankaj Singh. We run a Hitachi Exclusive Brand Store on Danapur–Khagaul Road and an office on Boring Road, both in Patna.</p></div></div></section>
+      <section className="sec sec--white" aria-labelledby="who"><div className="wrap ab__who"><h2 id="who" className="d2"><Words>One team, from the first call to the last check</Words></h2><div><p className="lead">From one bedroom to a multi-floor building, we help you choose the right system, plan the site, and coordinate the work until it runs.</p><p className="muted">We run a Hitachi Exclusive Brand Store on Danapur–Khagaul Road and a corporate office on Boring Road, both in Patna.</p></div></div></section>
+      <section className="sec sec--night" id="director" aria-labelledby="dir"><div className="wrap ab__dir"><Image src={director} alt="Mr. Pankaj Singh, director of Swipetrend, at his desk in the corporate office" sizes="(max-width: 900px) 92vw, 46vw" placeholder="blur" />
+        <div><p className="ab__role">Director, {site.legal}</p><h2 id="dir" className="d1">Mr. Pankaj Singh</h2><p className="lead">He leads a team of more than 20 people from our corporate office in Patna, serving homes, businesses and institutions across Bihar.</p><div className="btns"><Btn href="/contact" variant="brand">Get in touch</Btn><Btn href="#office" variant="line">See the office</Btn></div></div></div></section>
       <section className="sec" aria-label="Vision and mission"><div className="wrap ab__two">
         <div className="ab__card ab__card--red"><h2 className="d3">Our vision</h2><p>To become a trusted HVAC partner known for quality-minded execution, customer confidence and dependable support, contributing to comfortable, productive and energy-conscious spaces throughout Bihar and beyond.</p></div>
         <div className="ab__card"><h2 className="d3">Our mission</h2><p>To provide air-conditioning solutions that are thoughtfully selected, professionally coordinated and suited to what our clients actually need, and to build long-term relationships along the way.</p></div>
@@ -36,7 +44,10 @@ export default function Page() {
         <ul className="team">{team.map(([img, alt]) => <li key={alt}><Image src={img} alt={alt} sizes="(max-width: 800px) 46vw, 23vw" placeholder="blur" /></li>)}</ul></div></section>
       <section className="sec sec--night" aria-labelledby="wk"><div className="wrap ab__work"><Image src={hall} alt="The BP Palace banquet hall, with a hidden AC and long ceiling grilles" sizes="(max-width: 900px) 92vw, 52vw" placeholder="blur" /><div><h2 id="wk" className="d2"><Words>Work you can go and see</Words></h2><p className="lead">At BP Palace, the AC is hidden above the ceiling of the wedding hall. We have also worked with banks, hotels, hospitals and schools across Bihar.</p><div className="btns"><Btn href="/projects" variant="brand">See our projects</Btn></div></div></div></section>
       <Store facts={false} />
-      <section className="sec sec--white" aria-labelledby="hit"><div className="wrap split"><h2 id="hit" className="d2"><Words>Why Hitachi</Words></h2><div className="prose"><p className="lead">Hitachi Cooling &amp; Heating has over 90 years of experience in heating and cooling. Its Indian factory and global R&amp;D centre are at Kadi, Gujarat.<Ref n={1} /></p><p className="muted">The products are made and sold by Bosch Home Comfort Group, which uses the Hitachi name under licence from Hitachi, Ltd. {site.legal} is an authorised dealer.</p><div className="btns"><Btn href="/air-conditioners">See the range</Btn><Btn href="/contact" variant="line">Talk to us</Btn></div></div></div></section>
+      <section className="sec sec--white" id="office" aria-labelledby="ofc"><div className="wrap"><div className="head-row"><h2 id="ofc" className="d2"><Words>Our corporate office</Words></h2><p className="lead">{site.office.lines.join(', ')}.</p></div>
+        <ul className="ab__office">{office.map(([img, alt, cap]) => <li key={cap}><Image src={img} alt={alt} sizes="(max-width: 700px) 46vw, 31vw" placeholder="blur" /><span>{cap}</span></li>)}</ul>
+        <div className="btns ab__obtn"><Btn href={site.office.map} variant="line">Open in Maps</Btn></div></div></section>
+      <section className="sec" aria-labelledby="hit"><div className="wrap split"><h2 id="hit" className="d2"><Words>Why Hitachi</Words></h2><div className="prose"><p className="lead">Hitachi Cooling &amp; Heating has over 90 years of experience in heating and cooling. Its Indian factory and global R&amp;D centre are at Kadi, Gujarat.<Ref n={1} /></p><p className="muted">The products are made and sold by Bosch Home Comfort Group, which uses the Hitachi name under licence from Hitachi, Ltd. {site.legal} is an authorised dealer.</p><div className="btns"><Btn href="/air-conditioners">See the range</Btn><Btn href="/contact" variant="line">Talk to us</Btn></div></div></div></section>
       <Notes ids={['company']} />
     </>
   );

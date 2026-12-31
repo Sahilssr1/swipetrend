@@ -1,6 +1,7 @@
 import { Suspense } from 'react';
 import Image from 'next/image';
 import interior from '@/media/store-interior.webp';
+import cabin from '@/media/office-cabin.webp';
 import front from '@/media/store-front.webp';
 import { EnquiryForm } from '@/components/product/EnquiryForm';
 import { Btn } from '@/components/ui';
@@ -36,12 +37,11 @@ export default function Page() {
         <div className="ct__card"><Suspense fallback={<p>Loading the form…</p>}><EnquiryForm /></Suspense></div>
       </div></section>
       <section className="sec sec--white" id="visit" aria-labelledby="vis"><div className="wrap">
-        <div className="head-row"><h2 id="vis" className="d2"><Words>Find the store</Words></h2><p className="lead">Look for the red Hitachi front on Sobha Palace, near Tribhuvan More.</p></div>
+        <div className="head-row"><h2 id="vis" className="d2"><Words>Find us</Words></h2><p className="lead">For the store, look for the red Hitachi front on Sobha Palace.</p></div>
         <div className="ct__map">
           <div className="ct__frame"><p>If the map doesn’t load, <a className="link" href={site.store.map} target="_blank" rel="noreferrer">open it in Google Maps</a>.</p><iframe src={site.store.embed} title="Google map showing the Swipetrend store in Patna" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen /></div>
-          <div className="ct__sign"><Image src={front} alt="The front of the store at Sobha Palace, with a red Hitachi sign across the windows" sizes="(max-width: 900px) 92vw, 30vw" placeholder="blur" /></div>
-          <address className="ct__place"><h3 className="d4">{site.store.title}</h3><p>{site.store.lines.join(', ')} 801105</p><p><a className="link" href={site.store.map} target="_blank" rel="noreferrer">Rated {site.store.google.rating} on Google, {site.store.google.reviews} reviews</a></p><div className="btns"><Btn href={site.store.directions} variant="brand" small>Get directions</Btn><Btn href="/showroom" variant="line" small>See it in 3D</Btn></div></address>
-          <address className="ct__place"><h3 className="d4">{site.office.title}</h3><p>{site.office.lines.join(', ')}</p><div className="btns"><Btn href={site.office.map} variant="line" small>Open in Maps</Btn></div></address>
+          <address className="ct__place"><Image src={front} alt="The front of the store at Sobha Palace, with a red Hitachi sign across the windows" sizes="(max-width: 900px) 92vw, 30vw" placeholder="blur" /><h3 className="d4">{site.store.title}</h3><p>{site.store.lines.join(', ')} 801105</p><p><a className="link" href={site.store.map} target="_blank" rel="noreferrer">Rated {site.store.google.rating} on Google, {site.store.google.reviews} reviews</a></p><div className="btns"><Btn href={site.store.directions} variant="brand" small>Get directions</Btn><Btn href="/showroom" variant="line" small>See it in 3D</Btn></div></address>
+          <address className="ct__place"><Image src={cabin} alt="Inside the corporate office: a white desk in front of a marble wall" sizes="(max-width: 900px) 92vw, 30vw" placeholder="blur" /><h3 className="d4">{site.office.title}</h3><p>{site.office.lines.join(', ')}</p><div className="btns"><Btn href={site.office.map} variant="line" small>Open in Maps</Btn></div></address>
         </div></div></section>
       <section className="sec"><div className="wrap end"><h2 className="d2"><Words>Need help with an AC you own?</Words></h2><div className="btns"><Btn href="/support">Support</Btn><Btn href="/faqs" variant="line">FAQs</Btn></div></div></section>
     </>
