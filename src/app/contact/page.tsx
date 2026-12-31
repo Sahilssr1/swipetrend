@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
 import Image from 'next/image';
-import interior from '@/media/store-interior.webp';
+import desk from '@/media/store-desk.webp';
 import cabin from '@/media/office-cabin.webp';
 import front from '@/media/store-front.webp';
 import { EnquiryForm } from '@/components/product/EnquiryForm';
@@ -27,7 +27,8 @@ const ways: { k: keyof typeof icon; title: string; text: string; href: string }[
 export default function Page() {
   return (
     <>
-      <section className="hero-img ct__hero" data-hdr="dark"><Image src={interior} alt="The front desk and AC displays inside the Swipetrend store in Patna" fill priority sizes="100vw" placeholder="blur" /><div className="wrap"><h1 className="d1">Talk to us,<br />or walk in.</h1><p className="lead">A real store in Patna, with people who can help you choose, fit and look after your AC.</p></div></section>
+      <section className="wrap ct__hero"><div className="ct__say"><h1 className="d1">Talk to us,<br />or walk in.</h1><p className="lead">A real store in Patna, with people who can help you choose, fit and look after your AC.</p><div className="btns"><Btn href="#ask" variant="brand">Get a quote</Btn><Btn href="#visit" variant="line">Find the store</Btn></div></div>
+        <Image src={desk} alt="The front desk of the Swipetrend store in Patna, with its red wall and shelves" priority sizes="(max-width: 900px) 92vw, 48vw" placeholder="blur" /></section>
       <div className="wrap"><ul className="ct__ways">{ways.map(w => <li key={w.k}><a href={w.href} {...(w.href.startsWith('http') && { target: '_blank', rel: 'noreferrer' })}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{icon[w.k]}</svg><span><b>{w.title}</b><span>{w.text}</span></span></a></li>)}</ul></div>
       <section className="sec ct__ask" id="ask" aria-labelledby="ask-h"><div className="wrap ct__grid">
         <div className="ct__side"><h2 id="ask-h" className="d2"><Words>Get a quote</Words></h2><p className="lead">Tell us about the room or the building. Your message opens in your own WhatsApp or email, ready to send.</p>
