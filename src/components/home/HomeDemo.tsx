@@ -1,4 +1,5 @@
 'use client';
+import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import shut from '@/media/demo-off.webp';
@@ -7,8 +8,10 @@ import remote from '@/media/demo-remote.webp';
 import wide from '@/media/demo-remote-wide.webp';
 import frame from '@/media/demo-phone.webp';
 import Counter from '@/components/reactbits/Counter';
+import { useReducedMotion, useWebGL } from '@/lib/hooks';
 import './home.css';
 import './demo.css';
+const DemoAir = dynamic(() => import('@/components/three/DemoAir'), { ssr: false });
 const modes = ['Cool', 'Dry', 'Fan'] as const; const speeds = ['Low', 'Medium', 'High'] as const;
 type Mode = (typeof modes)[number]; type From = 'phone' | 'remote';
 const START = 31;
@@ -18,8 +21,8 @@ const K = [0, 1, 2, 3, 4].map(i => [44 + i * 22.6, 5, 20, 22]);
 /** A phone and a remote that both run the same AC. A demonstration: it doesn't reach a real one, and it isn't the app's real screen. */
 export function HomeDemo() {
   const [on, setOn] = useState(true); const [t, setT] = useState(24); const [mode, setMode] = useState<Mode>('Cool'); const [fan, setFan] = useState(1);
-  const [room, setRoom] = useState(START); const [last, setLast] = useState<{ from: From; text: string; n: number } | null>(null); const box = useRef<HTMLDivElement>(null); const [seen, setSeen] = useState(false);
-  useEffect(() => { const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { threshold: 0.3 }); io.observe(box.current!); return () => io.disconnect(); }, []);
+  const [room, setRoom] = useState(START); const [last, setLast] = useState<{ from: From; text: string; n: number } | null>(null); const box = useRef<HTMLDivElement>(null); const [seen, setSeen] = useState(false); const [near, setNear] = useState(false); const gl = useWebGL(); const still = useReducedMotion();
+  useEffect(() => { const io = new IntersectionObserver(([e]) => { setSeen(e.isIntersecting); if (e.isIntersecting) setNear(true); }, { threshold: 0.15 }); io.observe(box.current!); return () => io.disconnect(); }, []);
   // The room drifts to the set temperature while the AC cools, and warms up again when it doesn't.
   const goal = on && mode !== 'Fan' ? t + (mode === 'Dry' ? 1 : 0) : START;
   useEffect(() => { if (!seen || room === goal) return; const id = setTimeout(() => setRoom(r => r + Math.sign(goal - r)), goal > room ? 1400 : 1300 - fan * 350); return () => clearTimeout(id); }, [seen, room, goal, fan]);
@@ -29,12 +32,12 @@ export function HomeDemo() {
   const wind = (from: From, f: number) => { setFan(f); say(from, `Fan ${speeds[f].toLowerCase()}`); };
   const power = (from: From) => { setOn(!on); say(from, on ? 'Switched off' : 'Switched on'); };
   return (
-    <div ref={box} className="demo" data-on={on || undefined} data-mode={mode} style={{ '--v': `${[2.6, 1.7, 1][fan]}s`, '--warm': Math.min(1, Math.max(0, (room - 24) / 7)) } as CSSProperties}>
+    <div ref={box} className="demo" data-on={on || undefined} data-mode={mode} style={{ '--warm': Math.min(1, Math.max(0, (room - 24) / 7)) } as CSSProperties}>
       <div className="demo__room">
         <div className="demo__plate"><Image src={shut} alt="Hitachi split AC on a sunlit wall, 3D illustration" sizes="(max-width: 1100px) 94vw, 44rem" /><Image className="demo__open" src={open} alt="" sizes="(max-width: 1100px) 94vw, 44rem" /></div>
         <div className="demo__ac">
           <span className="demo__led" aria-hidden="true">{on ? (mode === 'Fan' ? 'FAN' : t) : ''}</span><i className="demo__lamp" key={last?.n} />
-          <div className="demo__air" aria-hidden="true">{Array.from({ length: 9 }, (_, i) => <i key={i} style={{ '--i': i - 4 } as CSSProperties} />)}</div>
+          <div className="demo__air" aria-hidden="true">{gl && near && <DemoAir flow={[0.5, 0.8, 1.15][fan] * (mode === 'Dry' ? 0.75 : 1)} run={seen && on} still={still} />}</div>
         </div>
         <p className="demo__say" role="status">{last ? <><b>{last.text}</b> from the {last.from}</> : 'Tap the phone or the remote'}</p>
         <div className="demo__temp"><span>Room now</span><b><Counter value={room} suffix="°" fontSize="1em" motionBlur={false} fade={0.05} /></b></div>
