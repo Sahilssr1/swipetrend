@@ -2,6 +2,8 @@ import type { StaticImageData } from 'next/image';
 import Image from 'next/image';
 import front from '@/media/site-bp-front.webp';
 import hall from '@/media/site-hall.webp';
+import meeting from '@/media/hiphoto-cassette-fixed-2.webp';
+import home from '@/media/hiphoto-toushi-plus-2.webp';
 import room from '@/media/site-room.webp';
 import ducts from '@/media/site-ducts.webp';
 import sections from '@/media/site-sections.webp';
@@ -17,6 +19,7 @@ export const metadata = meta('Projects', 'Swipetrend project references across B
 type Shot = { title: string; text: string; alt: string; ratio: number } & ({ clip: 'work-roof' | 'work-pipes' | 'work-delivery'; size: [number, number] } | { img: StaticImageData });
 const clip = (name: 'work-roof' | 'work-pipes' | 'work-delivery', size: [number, number], title: string, text: string, alt: string): Shot => ({ clip: name, size, ratio: size[0] / size[1], title, text, alt });
 const photo = (img: StaticImageData, title: string, text: string, alt: string): Shot => ({ img, ratio: img.width / img.height, title, text, alt });
+const sectorPics = [[hall, 'Hotels and halls', 'Banquet hall with pink ceiling lights and a flower stage'], [meeting, 'Offices', 'Glass-walled meeting room with a ceiling cassette'], [home, 'Homes', 'Split AC on a dark living room wall']] as const;
 const rows: Shot[][] = [
   [
     clip('work-roof', [464, 832], 'VRF on the roof', 'A Hitachi air365 outdoor unit in place, with the next one still boxed.', 'Video: a Hitachi air365 outdoor unit on a rooftop'),
@@ -43,7 +46,8 @@ export default function Page() {
           {'clip' in x ? <Clip name={x.clip} size={x.size} label={x.alt} /> : <Image src={x.img} alt={x.alt} sizes="(max-width: 1100px) 92vw, 60vw" placeholder="blur" />}
           <h3 className="d4">{x.title}</h3><p className="muted">{x.text}</p></li>)}</ul>)}
       </div></section>
-      <section className="sec sec--white" aria-labelledby="sec"><div className="wrap split"><h2 id="sec" className="d2"><Words>Every sector cools differently</Words></h2><ul className="rows">{sectors.map(([t, b]) => <li key={t}><h3 className="d4">{t}</h3><p className="muted" style={{ marginTop: '.3rem' }}>{b}</p></li>)}</ul></div></section>
+      <section className="sec sec--white" aria-labelledby="sec"><div className="wrap split"><div className="beside"><h2 id="sec" className="d2"><Words>Every sector cools differently</Words></h2>
+        <ul className="trio">{sectorPics.map(([img, name, alt]) => <li key={name}><Image src={img} alt={alt} sizes="(max-width: 860px) 92vw, 44vw" placeholder="blur" /><span>{name}</span></li>)}</ul></div><ul className="rows">{sectors.map(([t, b]) => <li key={t}><h3 className="d4">{t}</h3><p className="muted" style={{ marginTop: '.3rem' }}>{b}</p></li>)}</ul></div></section>
       <section className="sec"><div className="wrap end"><h2 className="d2"><Words>Planning a building?</Words></h2><div className="btns"><Btn href="/contact?topic=business" variant="brand">Discuss a project</Btn><Btn href="/business" variant="line">See the systems</Btn></div></div></section>
     </>
   );

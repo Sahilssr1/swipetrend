@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import ducts from '@/media/site-ducts.webp';
 import { central, room } from '@/data/controllers';
 import { listings } from '@/data/listings';
 import { groups, lines, tables } from '@/data/commercial';
@@ -48,7 +49,7 @@ export default function Page() {
       </div></section>
       <section aria-label="Rooftop installation" className="scene-b"><div style={{ position: 'relative', height: 'min(80svh, 50rem)' }}><Image src={scenes.roof} alt="Four SideSmart modules in a row on a rooftop at dusk" fill sizes="100vw" placeholder="blur" style={{ objectFit: 'cover' }} /></div></section>
       <section className="sec" aria-labelledby="whyv"><div className="wrap split"><h2 id="whyv" className="d2"><Words>Why a side-flow system</Words></h2><ul className="rows">{why.map(([t, b]) => <li key={t}><h3 className="d4">{t}</h3><p className="muted" style={{ marginTop: '.4rem' }}>{b}</p></li>)}</ul></div></section>
-      <section className="sec sec--white" id="piping" aria-labelledby="pip"><div className="wrap split"><div><h2 id="pip" className="d2"><Words>What goes behind the wall matters</Words></h2><p className="muted" style={{ marginTop: '1rem' }}>From Hitachi’s material specification for VRF and Set Free installations. We can share the list of approved makes with your quotation.</p></div><ul className="rows">{piping.map(([t, b]) => <li key={t}><h3 className="d4">{t}</h3><p className="muted" style={{ marginTop: '.4rem' }}>{b}</p></li>)}</ul></div></section>
+      <section className="sec sec--white" id="piping" aria-labelledby="pip"><div className="wrap split"><div className="beside"><div><h2 id="pip" className="d2"><Words>What goes behind the wall matters</Words></h2><p className="muted" style={{ marginTop: '1rem' }}>From Hitachi’s material specification for VRF and Set Free installations. We can share the list of approved makes with your quotation.</p></div><div className="beside__img"><Image src={ducts} alt="Insulated copper pipes and ducts hung from a ceiling on one of our sites" sizes="(max-width: 860px) 92vw, 40vw" placeholder="blur" /></div></div><ul className="rows">{piping.map(([t, b]) => <li key={t}><h3 className="d4">{t}</h3><p className="muted" style={{ marginTop: '.4rem' }}>{b}</p></li>)}</ul></div></section>
       <Notes ids={['vrf']} />
     </>
   );

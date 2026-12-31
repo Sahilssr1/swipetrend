@@ -146,6 +146,8 @@ select.input { appearance: none; padding-right: 2.6rem; background-image: url("d
 /* two-column rows: heading beside content */
 .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem clamp(2rem, 4.8vw, 6.02rem); }
 @media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
+/* beside a long list the heading stays in view */
+@media (min-width: 861px) { .split > h2:first-child, .split > div:first-child:not(.beside) { position: sticky; top: calc(var(--top) + 2rem); align-self: start; } }
 .rows > * { border-top: 1px solid var(--line); padding-block: 1.35rem; }
 .rows > *:last-child { border-bottom: 1px solid var(--line); }
 

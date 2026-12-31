@@ -18,15 +18,15 @@ export function Footer() {
             <span className="ftr__logo" role="img" aria-label="Swipetrend Pvt. Ltd."><Logo /></span>
             {site.phones.map(p => <p key={p.href}><a className="ftr__phone num" href={p.href}>{p.label}</a></p>)}
             <p><a className="link ftr__mail" href={`mailto:${site.email}`}>{site.email}</a></p>
+            <div className="ftr__places">{[site.store, site.office].map(p => <address key={p.title}><b>{p.title}</b><a href={p.map} target="_blank" rel="noreferrer">{p.lines.join(', ')}<span className="sr"> (map, opens in a new tab)</span></a></address>)}</div>
           </div>
-          {footerNav.map(col => (
+          <div className="ftr__navs">{footerNav.map(col => (
             <nav key={col.title} aria-label={col.title}>
               <h3 className="d4">{col.title}</h3>
               <ul>{col.links.map(l => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}</ul>
             </nav>
-          ))}
+          ))}</div>
         </div>
-        <div className="ftr__places">{[site.store, site.office].map(p => <address key={p.title}><b>{p.title}</b>{p.lines.join(', ')}</address>)}</div>
         <div className="ftr__legal muted small">
           <p>{site.legal} is an authorised dealer of Hitachi air conditioners. This is the dealer’s own website, not Hitachi’s. Hitachi is a trademark of Hitachi, Ltd.; Hitachi Cooling &amp; Heating products are made by Bosch Home Comfort Group.</p>
           <p>Product photos are Hitachi’s; 3D views and some room pictures are our own illustrations. Specifications can change without notice, so please confirm them with us before you buy.</p>
