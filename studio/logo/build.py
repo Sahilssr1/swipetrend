@@ -1,45 +1,40 @@
-"""Swipetrend 'Crossflow' logo: a 200-unit tile, radius 48, cut by two mirrored 15° air channels. Name in Outfit SemiBold with a cut dot."""
-import math,os
-from shapely.geometry import Polygon,box
-from shapely.affinity import rotate,translate,scale
-from shapely.ops import unary_union
-from fontTools.ttLib import TTFont
-from fontTools.pens.svgPathPen import SVGPathPen
-from fontTools.pens.transformPen import TransformPen
-from fontTools.pens.boundsPen import BoundsPen
-NAVY='#06316e'; H=os.path.dirname(os.path.abspath(__file__)); f=lambda v:('%.2f'%v).rstrip('0').rstrip('.')
-def path(g):
-    o=''
-    for p in (g.geoms if hasattr(g,'geoms') else [g]):
-        for r in [p.exterior,*p.interiors]: o+='M'+'L'.join(f'{f(x)} {f(y)}' for x,y in list(r.simplify(.04).coords)[:-1])+'Z'
-    return o
-def rr(x0,y0,x1,y1,r): return box(x0+r,y0+r,x1-r,y1-r).buffer(r,quad_segs=20)
-def channels(w0=20,w1=40,x=62,y=75,rad=9):
-    a=math.tan(math.radians(15)); c=Polygon([(x,y),(290,y-(290-x)*a),(290,y-(290-x)*a+w0+(w1-w0)*(290-x)/198),(x,y+w0)]).buffer(-rad).buffer(rad,quad_segs=16); return unary_union([c,rotate(c,180,origin=(100,100))])
-tile=rr(0,0,200,200,48)
-mark=tile.difference(channels()); small=tile.difference(channels(27,50,56,70,10)); rev=tile.difference(channels(21.5,42,61,74.4,9.6))
-def word(xh,x,base,tr):
-    F=TTFont(H+'/outfit.ttf'); gs=F.getGlyphSet(); cm=F.getBestCmap(); b=BoundsPen(gs); gs[cm[ord('x')]].draw(b); k=xh/b.bounds[3]; pen=SVGPathPen(gs,f); ex='' ; mx=0
-    def tb(n,t): q=BoundsPen(gs); gs[n].draw(TransformPen(q,t)); return q.bounds
-    for c in 'Swipetrend':
-        n='dotlessi' if c=='i' and 'dotlessi' in gs else cm[ord(c)]; t=(k,0,0,-k,x,base); gs[n].draw(TransformPen(pen,t)); q=tb(n,t); mx=max(mx,q[2])
-        if c=='i':  # the dot is one slip of moving air, cut at the same 15 degrees as the mark
-            w=q[2]-q[0]; h=w*.98; y1=q[1]-w*.52; s=math.tan(math.radians(15))*w; ex=path(Polygon([(q[0]-w*.06,y1),(q[0]-w*.06,y1-h+s*.5),(q[2]+w*.10,y1-h-s*.5),(q[2]+w*.10,y1-s)]))
-        x+=F['hmtx'][cm[ord(c)]][0]*k+tr
-    return pen.getCommands()+ex,mx
-def svg(n,w,h,body,fill,bg=''): open(f'{H}/{n}.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {f(w)} {f(h)}"><title>Swipetrend</title>{bg}<g fill="{fill}">{body}</g></svg>')
-P=lambda g:f'<path fill-rule="evenodd" d="{path(g)}"/>'
-wd,wx=word(104,246,158,-1.2); W=wx
-for n,m,c in (('',mark,NAVY),('-white',rev,'#ffffff'),('-black',mark,'#000000')):
-    svg('swipetrend-horizontal'+n,W,200,P(m)+f'<path d="{wd}"/>',c); svg('swipetrend-symbol'+n,200,200,P(m),c)
-    sw,sx=word(46,0,0,-.6); svg('swipetrend-stacked'+n,sx,326,P(translate(m,sx/2-100,0))+f'<path transform="translate(0 304)" d="{sw}"/>',c)
-svg('swipetrend-symbol-small',200,200,P(small),NAVY)
-full=box(0,0,200,200); fc=channels(24,46,58,72,9.6)
-svg('swipetrend-app-icon',200,200,P(fc.intersection(full)),'#ffffff',f'<rect width="200" height="200" fill="{NAVY}"/>')
-open(H+'/Logo.tsx','w').write(f'''/** The Swipetrend logo (Crossflow) as vectors: a tile cut by two streams of air, which leave an S. Takes the text colour. Built by studio/logo/build.py. */
-const mark = '{path(mark)}';
-const word = '{wd}';
-export function Logo() {{
-  return <svg className="logo" viewBox="0 0 {f(W)} 200" fill="currentColor" aria-hidden="true"><path fillRule="evenodd" d={{mark}} /><path d={{word}} /></svg>;
-}}
-'''); print('W',W,'S',sx)
+"""The Swipetrend logo, "Happy AC": an air conditioner whose breeze is a smile. Chosen by the client on 31 Dec 2026.
+Writes every file in this folder and src/components/ui/logo-paths.ts. Then run export.js for the PNG, PDF and site icons.
+word.txt is "swipetrend" in Plus Jakarta Sans Bold (SIL OFL), outlined: x-height 100, baseline at y = 0."""
+import math, os, re
+H = os.path.dirname(os.path.abspath(__file__)); K, R, W = '#111111', '#b3142b', '#ffffff'; RL = '#e0384f'  # red for dark grounds
+n = lambda v: ('%.2f' % v).rstrip('0').rstrip('.')
+def pill(x, y, w, h, r, rev=False):
+    if rev: return f'M{n(x+r)} {n(y)}A{r} {r} 0 0 0 {n(x+r)} {n(y+h)}H{n(x+w-r)}A{r} {r} 0 0 0 {n(x+w-r)} {n(y)}Z'
+    return f'M{n(x+r)} {n(y)}H{n(x+w-r)}A{r} {r} 0 0 1 {n(x+w)} {n(y+r)}V{n(y+h-r)}A{r} {r} 0 0 1 {n(x+w-r)} {n(y+h)}H{n(x+r)}A{r} {r} 0 0 1 {n(x)} {n(y+h-r)}V{n(y+r)}A{r} {r} 0 0 1 {n(x+r)} {n(y)}Z'
+def smile(cx, cy, r, w, a):
+    p = lambda q, t: f'{n(cx+q*math.cos(math.radians(t)))} {n(cy+q*math.sin(math.radians(t)))}'; o, i, h = r+w/2, r-w/2, n(w/2)
+    return f'M{p(o,a)}A{n(o)} {n(o)} 0 0 1 {p(o,180-a)}A{h} {h} 0 0 1 {p(i,180-a)}A{n(i)} {n(i)} 0 0 0 {p(i,a)}A{h} {h} 0 0 1 {p(o,a)}Z'
+# drawn on 240 x 191; the small cut has a thicker slot and smile for 32 px and under
+BODY, SMILE, SH = pill(0, 0, 240, 92, 30) + pill(37, 57, 166, 14, 7, True), smile(120, 72, 104, 30, 34), 191
+BODY_S, SMILE_S, SH_S = pill(0, 0, 240, 100, 30) + pill(34, 56, 172, 22, 11, True), smile(120, 84, 100, 40, 36), 204
+def move(d, dx, dy, k=1):
+    """Move and scale an outline made of absolute M L H V Q C Z commands."""
+    out = ''
+    for c, a in re.findall(r'([MLHVQCZ])([^MLHVQCZ]*)', d):
+        v = [float(x) for x in re.findall(r'-?\d*\.?\d+', a)]
+        out += c + ' '.join(n(x*k + (dx if c == 'H' or (c not in 'HV' and i % 2 == 0) else dy)) for i, x in enumerate(v))
+    return out
+word = open(os.path.join(H, 'word.txt')).read(); xs = 1010.27
+svg = lambda vb, body, t='Swipetrend': f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}"><title>{t}</title>{body}</svg>\n'
+sym = lambda a, b, x=0, y=0, k=1, small=False: f'<g transform="translate({n(x)} {n(y)}) scale({n(k)})"><path fill="{a}" d="{BODY_S if small else BODY}"/><path fill="{b}" d="{SMILE_S if small else SMILE}"/></g>'
+w_path = lambda c, x, y, k=1: f'<path fill="{c}" d="{move(word, x, y, k)}"/>'
+WX, BASE, WW = 258, 140, 0
+WW = float(open(os.path.join(H, 'word-width.txt')).read())
+def horizontal(a, b, bg=''): return svg(f'0 0 {n(WX+WW)} 180', bg + sym(a, b, 0, 6, .88) + w_path(a, WX, BASE))
+def stacked(a, b): return svg(f'0 0 {n(WW)} 494', sym(a, b, WW/2-165, 0, 1.375) + w_path(a, 0, 455))
+def symbol(a, b): return svg('0 0 256 256', sym(a, b, 24, 45.2, .8667))
+def tile(bg, a, b, r=0): return svg('0 0 512 512', f'<rect width="512" height="512" rx="{r}" fill="{bg}"/>' + sym(a, b, 96, 120, 1.3333, True))
+F = {}
+for name, fn in (('horizontal', horizontal), ('stacked', stacked), ('symbol', symbol)):
+    F[f'{name}'] = fn(K, R); F[f'{name}-on-black'] = fn(W, RL); F[f'{name}-white'] = fn(W, W); F[f'{name}-black'] = fn(K, K)
+F['app-icon'] = tile(R, W, W); F['app-icon-black'] = tile(K, W, RL); F['symbol-small'] = svg('0 0 256 256', sym(K, R, 24, 39.6, .8667, True))
+for k, v in F.items(): open(os.path.join(H, f'swipetrend-{k}.svg'), 'w').write(v)
+sc = lambda x: move(x, 0, 0)
+open(os.path.join(H, '../../src/components/ui/logo-paths.ts'), 'w').write(f"/* Written by studio/logo/build.py. */\nexport const box = '0 0 {n(WX+WW)} 180';\nexport const body = '{BODY}';\nexport const smile = '{SMILE}';\nexport const word = '{move(word, WX, BASE)}';\n")
+print(len(F), 'files')

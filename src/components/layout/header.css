@@ -4,7 +4,7 @@
 .hdr__logo { flex: none; display: block; padding: 0.3rem 0; }
 /* the logo's own navy on light grounds; white over dark pictures */
 .logo { display: block; height: 2.3rem; width: auto; color: var(--logo); }
-body:has([data-hdr='dark']) .hdr:not([data-solid]) .logo { color: #fff; }
+body:has([data-hdr='dark']) .hdr:not([data-solid]) .logo { color: #fff; --smile: #e0384f; }
 .hdr__nav { display: flex; gap: clamp(0.9rem, 1.36vw, 1.63rem); }
 .hdr__nav a, .hdr__cmp { position: relative; text-decoration: none; font-weight: 500; font-size: 0.98rem; padding: 0.6rem 0; }
 .hdr__nav a::after { content: ''; position: absolute; inset: auto 0 0.4rem; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0.35s var(--ease); }
