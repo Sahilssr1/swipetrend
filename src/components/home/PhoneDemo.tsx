@@ -7,7 +7,7 @@ const modes = ['Cool', 'Dry', 'Fan'] as const;
 export function PhoneDemo() {
   const [t, setT] = useState(24); const [on, setOn] = useState(true); const [mode, setMode] = useState<(typeof modes)[number]>('Cool');
   return (
-    <div className={`ph ${on ? '' : 'ph__off'}`} role="group" aria-label="Phone remote illustration" style={{ '--h': Math.min(1, Math.max(0, (t - 20) / 10)) } as CSSProperties}>
+    <div className={`ph ${on ? '' : 'ph__off'}`} role="group" aria-label="Phone remote illustration" style={{ '--h': Math.min(1, Math.max(0, (t - 24) / 6)) } as CSSProperties}>
       <div className="ph__s">
         <div className="ph__top"><span>Living room</span><span>{on ? mode : 'Off'}</span></div>
         <div><div className="ph__t"><Counter value={t} suffix="°" fontSize="1em" motionBlur={false} fade={0.05} /></div><p className="ph__cap" aria-live="polite">{on ? 'Illustration: tap to try' : 'Switched off from the sofa'}</p></div>
