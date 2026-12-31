@@ -9,7 +9,7 @@ import './finishes.css';
 import { Words } from '@/components/ui/Words';
 
 const list: { id: Finish; name: string; body: string; tone: string; ink: string; sw: string }[] = [
-  { id: 'grey', name: 'Magnum Grey', body: 'For dark walls, home theatres and anyone who has ever painted around an AC.', tone: '#262c31', ink: '#eef2f2', sw: 'linear-gradient(160deg,#6b727a,#2b3035)' },
+  { id: 'grey', name: 'Magnum Grey', body: 'For dark walls, home theatres and anyone who has ever painted around an AC.', tone: '#232323', ink: '#eef2f2', sw: 'linear-gradient(160deg,#6b727a,#2b3035)' },
   { id: 'silver', name: 'Brushed Silver', body: 'Sits comfortably with steel, glass and concrete.', tone: '#aab4b8', ink: '#12171a', sw: 'linear-gradient(170deg,#eef0f1,#8d9397 45%,#d9dcde)' },
   { id: 'marble', name: 'Marble', body: 'Grey veining on white, for rooms that already have stone in them.', tone: '#dcd9d3', ink: '#12171a', sw: 'center/900% url(/marble.webp)' },
 ];
