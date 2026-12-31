@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   robots: site.indexable ? undefined : { index: false, follow: false },
   formatDetection: { telephone: false },
 };
-export const viewport: Viewport = { themeColor: '#0b1f38', width: 'device-width', initialScale: 1 };
+export const viewport: Viewport = { themeColor: '#191919', width: 'device-width', initialScale: 1 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

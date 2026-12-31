@@ -1,24 +1,25 @@
 :root {
-  --wall: #e4e8e8;
-  --wall-2: #eff2f2;
-  --wall-3: #d6dcdc;
-  --white: #fbfcfc;
-  --ink: #0f1b2a;
-  --ink-2: #475565;
+  --wall: #f6f6f5;
+  --wall-2: #ffffff;
+  --wall-3: #e6e6e4;
+  --white: #ffffff;
+  --ink: #161616;
+  --ink-2: #565656;
   --line: rgb(18 23 26 / 0.16);
   --line-2: rgb(18 23 26 / 0.08);
-  --logo: #000; --brand: #0b2545;
-  --ice: #cfe1ea;          /* hover fills and small badges, always with navy text */
-  --accent-ink: #34556f;   /* hover text */
-  --accent: #0b2545;       /* rules, markers and chosen states */
-  --glass: rgb(255 255 255 / 0.5);      /* frosted, on bright pictures, navy text */
+  --logo: #000; --brand: #1a1a1a;
+  --ice: #e9e9e6;          /* hover fills and small badges, always with dark text */
+  --accent-ink: #a01226;   /* hover text */
+  --red: #b3142b; --red-2: #8f0f21; /* the main button and its hover; white text */
+  --accent: #b3142b;       /* rules, markers and chosen states */
+  --glass: rgb(255 255 255 / 0.5);      /* frosted, on bright pictures, dark text */
   --glass-dark: rgb(255 255 255 / 0.16); /* frosted, on dark pictures, white text */
-  --night: #0b1f38;
-  --night-2: #143050;
-  --night-ink: #e9eeee;
-  --night-ink-2: #a9bacd;
+  --night: #191919;
+  --night-2: #262626;
+  --night-ink: #f3f3f1;
+  --night-ink-2: #b5b5b2;
   --hot: #e39a6f;
-  --cold: #c3d5dd;
+  --cold: #e6e6e4;
   --r: 6px;
   --r-lg: 14px;
   --gut: clamp(1.15rem, 3.2vw, 3.44rem);
@@ -84,13 +85,13 @@ p { text-wrap: pretty; }
 .btn:hover { background: var(--ice); color: var(--brand); }
 .btn:active { transform: translateY(1px); }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-.btn--brand { --bg: var(--brand); }
+.btn--brand { --bg: var(--red); --fg: #fff; } .btn--brand:hover { background: var(--red-2); color: #fff; }
 .btn--line { background: transparent; color: inherit; box-shadow: inset 0 0 0 1px currentColor; }
 .btn--line:hover { background: var(--ink); color: #fff; box-shadow: inset 0 0 0 1px var(--ink); }
 .sec--night .btn--line:hover { background: var(--night-ink); color: var(--ink); }
 .sec--night .btn:not(.btn--line, .btn--brand) { --bg: var(--night-ink); --fg: var(--ink); }
-.sec--night .btn--brand { --bg: #fff; --fg: #0b1f38; } .sec--night .btn--brand:hover { background: var(--ice); color: #0b1f38; }
-.sec--night .btn:not(.btn--line, .btn--brand):hover { background: var(--ice); color: #0b1f38; }
+.sec--night .btn--brand { --bg: var(--red); --fg: #fff; } .sec--night .btn--brand:hover { background: #c91a34; color: #fff; }
+.sec--night .btn:not(.btn--line, .btn--brand):hover { background: var(--ice); color: var(--ink); }
 .btn--sm { min-height: 2.6rem; padding: 0.5rem 1rem; font-size: 0.93rem; }
 .btns { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .link { font-weight: 560; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); transition: text-decoration-color 0.2s, color 0.2s; }
@@ -160,7 +161,7 @@ thead th { font-weight: 600; border-bottom-color: var(--line); }
 .notes li { display: grid; grid-template-columns: 1.6rem 1fr; }
 .notes li:target { color: var(--ink); }
 .notes h2 { font-size: 1rem; letter-spacing: 0; color: var(--ink); margin-bottom: 1rem; }
-/* the navy accents turn light wherever the ground is dark */
+/* the red accents turn white wherever the ground is dark */
 .sec--night, .ftr, body:has([data-hdr='dark']) .hdr:not([data-solid]) { --accent: #fff; --accent-ink: var(--ice); }
 /* Hitachi's photos are opaque, on white: white cards, no shadow round the rectangle */
 img[src*='hiphoto-'] { filter: none !important; }

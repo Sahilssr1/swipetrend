@@ -1,7 +1,7 @@
 .ctl__first { padding-top: 1.5rem; } [data-top] > nav { padding-top: calc(var(--top) + 1.2rem); }
 .ctl { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(0.75rem, 1.12vw, 1.2rem); }
 .ctl > li { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); gap: 1.6rem; align-items: center; background: var(--wall-2); border-radius: var(--r-lg); padding: clamp(1.2rem, 2vw, 2.2rem); scroll-margin-top: calc(var(--top) + 1rem); }
-.ctl__img { height: 14rem; } .ctl__img img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 14px 16px rgb(11 31 56 / 0.22)); }
+.ctl__img { height: 14rem; } .ctl__img img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 14px 16px rgb(20 20 20 / 0.22)); }
 .ctl__txt { display: grid; gap: 0.35rem; justify-items: start; } .ctl__txt ul { margin: 0.5rem 0; font-size: 0.96rem; display: grid; gap: 0.35rem; } .ctl__txt ul li { padding-left: 1rem; position: relative; color: var(--ink-2); } .ctl__txt ul li::before { content: ''; position: absolute; left: 0; top: 0.65em; width: 0.4rem; height: 1.5px; background: currentColor; }
 .ctl[data-small] { grid-template-columns: repeat(5, minmax(0, 1fr)); } .ctl[data-small] > li { grid-template-columns: 1fr; align-content: start; gap: 1.2rem; } .ctl[data-small] .ctl__img { height: 10rem; }
 .ctl__h { margin-bottom: 2rem; } .ctl__note { margin-top: 1.2rem; max-width: 60rem; } .ctl__table td { white-space: normal; } .ctl__src { padding-block: 2rem; }

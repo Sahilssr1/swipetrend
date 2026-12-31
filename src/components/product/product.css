@@ -48,8 +48,8 @@
 .crumbs li + li::before { content: '/'; margin-right: 0.6rem; }
 .crumbs a { text-decoration: none; padding: 0.3rem 0; } .crumbs a:hover { color: var(--accent-ink); }
 .pdp__top { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(20rem, 1fr); gap: 2rem clamp(2rem, 4vw, 4.73rem); padding-block: 1.6rem var(--sec); align-items: start; }
-.pdp__view { position: sticky; top: calc(var(--top) + 1rem); height: min(72vh, 44rem); border-radius: var(--r-lg); overflow: hidden; background: linear-gradient(180deg, #c5ced0, #dfe4e4 62%, #cdd4d5); display: grid; place-items: center; }
-.pdp__view[data-dark] { background: linear-gradient(180deg, #5b656b, #87929a 62%, #6e7980); }
+.pdp__view { position: sticky; top: calc(var(--top) + 1rem); height: min(72vh, 44rem); border-radius: var(--r-lg); overflow: hidden; background: linear-gradient(180deg, #d2d2cf, #e9e9e7 62%, #d8d8d5); display: grid; place-items: center; }
+.pdp__view[data-dark] { background: linear-gradient(180deg, #5e5e5d, #8e8e8c 62%, #747472); }
 .pdp__view > img { position: absolute; inset: 11% 10%; width: 80%; height: 78%; object-fit: contain; filter: drop-shadow(0 40px 34px rgb(18 23 26 / 0.3)); }
 .pdp__view canvas { cursor: grab; touch-action: pan-y; } .pdp__view canvas:active { cursor: grabbing; }
 .pdp__3d { position: absolute; inset: 0; }
