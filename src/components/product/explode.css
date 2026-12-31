@@ -8,3 +8,11 @@
 .xp__img button[aria-pressed='true'] { z-index: 2; } .xp__img button[aria-pressed='true'] span { background: var(--ice); color: var(--brand); }
 .xp__cap { max-width: 34em; font-size: clamp(1.1rem, 1.2vw, 1.2rem); line-height: 1.4; min-height: 4.3em; margin-top: 1rem; }
 @media (max-width: 700px) { .xp__img button:not([aria-pressed='true']) span { opacity: 0; } }
+
+/* live model */
+.xp__img { aspect-ratio: 1.75; } .xp3 { position: absolute; inset: -2% 0; opacity: 0; } .xp__img[data-live] .xp3 { opacity: 1; transition: opacity 0.5s; } .xp3 canvas { cursor: grab; touch-action: pan-y; } .xp3 canvas:active { cursor: grabbing; }
+.xp__img .xp3 .xp3__pin { position: relative; transform: none; } .xp__ctl { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.9rem 1.6rem; margin-top: 0.5rem; }
+.xp__range { display: flex; align-items: center; gap: 0.8rem; font-weight: 560; font-size: 0.95rem; } .xp__range input { width: clamp(10rem, 18vw, 16rem); accent-color: var(--red); height: 2.75rem; }
+.xp__parts { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem; } .xp__parts button { min-height: 2.6rem; padding: 0.3rem 0.85rem; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); font-size: 0.93rem; font-weight: 540; } .xp__parts button[aria-pressed='true'] { background: var(--ink); color: #fff; }
+.xp__cap { margin-inline: auto; text-align: center; } .xp__tip { display: block; margin-top: 0.4rem; }
+@media (max-width: 700px) { .xp__img { aspect-ratio: 1.15; } .xp__img > img { height: 100%; object-fit: contain; } .xp__range { width: 100%; } .xp__range input { flex: 1; } }
