@@ -32,7 +32,7 @@ export const footerNav = [
   { title: 'Residential', links: [
     { href: '/air-conditioners?type=inverter', label: 'Inverter split ACs' }, { href: '/air-conditioners?type=fixed', label: 'Non-inverter split ACs' }, { href: '/air-conditioners?has=hotcold', label: 'Hot & cold ACs' }, { href: '/air-conditioners?type=window', label: 'Window ACs' }, { href: '/air-conditioners?type=cassette', label: 'Cassette ACs' }, { href: '/aircloud-go', label: 'airCloud Go app' }] },
   { title: 'Commercial', links: [
-    { href: '/business#split', label: 'Commercial split systems' }, { href: '/business#vrf', label: 'VRF systems' }, { href: '/business#indoor', label: 'VRF indoor units' }, { href: '/business#air', label: 'Indoor air quality' }, { href: '/projects', label: 'Our projects' }] },
+    { href: '/business#split', label: 'Commercial split systems' }, { href: '/business#vrf', label: 'VRF systems' }, { href: '/business#indoor', label: 'VRF indoor units' }, { href: '/business/controllers', label: 'Controllers' }, { href: '/business#air', label: 'Indoor air quality' }, { href: '/business#chillers', label: 'Chillers' }, { href: '/projects', label: 'Our projects' }] },
   { title: 'Choose', links: [
     { href: '/size-finder', label: 'Find your size' }, { href: '/compare', label: 'Compare models' }, { href: '/technology', label: 'Technology' }, { href: '/features', label: 'Features' }] },
   { title: 'Swipetrend', links: [

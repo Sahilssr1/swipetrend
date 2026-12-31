@@ -1,0 +1,4 @@
+.more { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; padding-block: 1.5rem clamp(4rem, 7vw, 7rem); }
+.more__pic { display: grid; place-items: center; align-content: center; gap: 1.2rem; min-height: min(30rem, 60svh); border-radius: var(--r-lg); background: var(--wall-2); color: var(--brand); } .more__pic .sketch { width: min(15rem, 48%); }
+.more__info { display: grid; gap: 1.4rem; }
+@media (max-width: 900px) { .more { grid-template-columns: 1fr; } .more__pic { min-height: 15rem; } .more__pic .sketch { width: 8rem; } }
