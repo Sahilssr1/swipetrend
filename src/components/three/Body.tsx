@@ -20,7 +20,7 @@ function bandMap(name: string) {
   const t = new THREE.DataTexture(d, n, 1, THREE.RGBAFormat, THREE.FloatType); t.needsUpdate = true; return t;
 }
 /** The same finishes for models that need no baked shading. */
-export function bodyMaterial(name: string) { const [c, rough, metal, coat = 0] = M[name] ?? M.panel; const m = new THREE.MeshPhysicalMaterial({ roughness: rough, metalness: metal, clearcoat: coat, clearcoatRoughness: 0.2, side: THREE.DoubleSide }); m.color.setRGB(...c, THREE.LinearSRGBColorSpace); return m; }
+export function bodyMaterial(name: string) { const [c, rough, metal] = M[name] ?? M.panel; const m = new THREE.MeshStandardMaterial({ roughness: rough, metalness: metal, side: THREE.DoubleSide }); m.color.setRGB(...c, THREE.LinearSRGBColorSpace); return m; }
 export const bodyFiles = (id: string) => [`/ac3d/${id}.glb`, `/ac3d/${id}.webp`] as const;
 
 export function Body({ id, scale = [1, 1, 1] }: { id: string; scale?: [number, number, number] }) {

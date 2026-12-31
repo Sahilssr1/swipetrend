@@ -53,9 +53,9 @@
 .lines .small { margin-top: auto; }
 @media (max-width: 900px) { .lines { grid-template-columns: 1fr; } .lines li { min-height: 0; } }
 
-.contact { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 3rem clamp(2rem, 4.8vw, 6.02rem); align-items: start; }
+
 .form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.3rem 1.2rem; } .form .full { grid-column: 1 / -1; }
-@media (max-width: 900px) { .contact { grid-template-columns: 1fr; } } @media (max-width: 560px) { .form { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .form { grid-template-columns: 1fr; } }
 .offices { columns: 3 18rem; column-gap: 3rem; } .offices li { break-inside: avoid; padding: 1rem 0; border-top: 1px solid var(--line); } .offices b { font-weight: 600; display: block; }
 .prose { max-width: 44rem; display: grid; gap: 1.1rem; } .prose h2 { margin-top: 1.8rem; } .prose ul { list-style: disc; padding-left: 1.2rem; display: grid; gap: 0.5rem; }
 .steps-wrap { display: grid; justify-items: center; }
@@ -78,3 +78,5 @@
 /* phones: shorter banners, less empty sky */
 @media (max-width: 700px) { .hero-img { min-height: min(66svh, 32rem); } .scene { height: 17rem; } .scene-b > div { height: 17rem !important; } }
 @media (max-width: 700px) { .toc { margin-bottom: 1.4rem; } }
+/* far-off technologies aren't laid out until they are near */
+.tech { content-visibility: auto; contain-intrinsic-size: auto 34rem; }

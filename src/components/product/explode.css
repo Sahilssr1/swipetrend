@@ -16,3 +16,6 @@
 .xp__parts { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem; } .xp__parts button { min-height: 2.6rem; padding: 0.3rem 0.85rem; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); font-size: 0.93rem; font-weight: 540; } .xp__parts button[aria-pressed='true'] { background: var(--ink); color: #fff; }
 .xp__cap { margin-inline: auto; text-align: center; } .xp__tip { display: block; margin-top: 0.4rem; }
 @media (max-width: 700px) { .xp__img { aspect-ratio: 1.15; } .xp__img > img { height: 100%; object-fit: contain; } .xp__range { width: 100%; } .xp__range input { flex: 1; } }
+/* short screens (laptops, phones held sideways): the AC and its controls fit together */
+.xp__img { max-height: max(16rem, calc(100svh - 15rem)); } .xp__img > img { height: 100%; object-fit: contain; }
+@media (max-height: 520px) { .xp__img button:not([aria-pressed='true']) span { opacity: 0; } }

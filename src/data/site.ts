@@ -8,7 +8,8 @@ export const site = {
   phones: [{ label: '+91 98357 43417', href: 'tel:+919835743417' }, { label: '+91 99731 46145', href: 'tel:+919973146145' }],
   whatsappId: '919835743417',
   email: 'swipetrendhitachisalesb2022@gmail.com',
-  store: { title: 'Hitachi Exclusive Brand Store', lines: ['Sobha Palace, near Tribhuvan More', 'Danapur–Khagaul Road, Mustafpur', 'Patna, Bihar'], map: 'https://www.google.com/maps/search/?api=1&query=Swipetrend+Hitachi+Sobha+Palace+Tribhuvan+More+Danapur+Khagaul+Road+Mustafpur+Patna' },
+  // cid is the store's own Google listing ("hitachi swipe trend"), taken from the link the client sent.
+  store: { title: 'Hitachi Exclusive Brand Store', lines: ['Sobha Palace, near Tribhuvan More', 'Danapur–Khagaul Road, Mustafpur', 'Patna, Bihar'], map: 'https://www.google.com/maps?cid=13722684297078197513', google: { rating: '5.0', reviews: 43 /* read off the listing on 31 Dec 2026; update both together */ }, directions: 'https://www.google.com/maps/dir/?api=1&destination=Sobha+Palace%2C+Danapur+Khagaul+Road%2C+Tribhuwan+More%2C+Mustafapur%2C+Patna%2C+Bihar+801105', embed: 'https://www.google.com/maps?cid=13722684297078197513&output=embed' },
   office: { title: 'Corporate office', lines: ['182B, S.K. Puri, Boring Road', 'Patna 800001, Bihar'], map: 'https://www.google.com/maps/search/?api=1&query=182B+SK+Puri+Boring+Road+Patna+800001' },
   /** Hitachi's own service channels, for product warranty and complaints. */
   hitachi: {
