@@ -35,6 +35,6 @@ export const sectors: [string, string][] = [
 export const references: { group: string; items: [string, string?][] }[] = [
   { group: 'Banking and finance', items: [['Bank of Baroda', 'Including a training centre'], ['Punjab National Bank'], ['Bank of India'], ['Canara Bank'], ['NABARD']] },
   { group: 'Government and institutional', items: [['Secretariat training centre', 'Gaya'], ['Training centre', 'Patliputra'], ['Railway site', 'Maurya Lok'], ['Government hospital', 'Gaya'], ['Hospital site', 'Khagaul']] },
-  { group: 'Hotels and commercial', items: [['Patliputra Hotel', 'Patna, ongoing'], ['PKS Hotel', 'Buxar'], ['JD Mall'], ['BOB Salon'], ['Dadan Handi']] },
+  { group: 'Hotels and commercial', items: [['BP Palace', 'Hotel and banquet hall'], ['Patliputra Hotel', 'Patna, ongoing'], ['PKS Hotel', 'Buxar'], ['JD Mall'], ['BOB Salon'], ['Dadan Handi']] },
   { group: 'Education and residential', items: [['Schools and colleges', 'Darbhanga'], ['Educational premises', 'Patna'], ['Apartment projects', 'More than five']] },
 ];
