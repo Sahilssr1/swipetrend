@@ -22,3 +22,13 @@
 @media (max-width: 1100px) { .tile--cut { grid-column: span 6; } }
 @media (max-width: 900px) { .tile--a, .tile--b { grid-column: 1 / -1; min-height: 29rem; } .range__cta { justify-self: start; } }
 @media (max-width: 560px) { .tile--cut { grid-column: 1 / -1; } }
+.cats { margin-top: clamp(2.2rem, 4vw, 4rem); }
+.cats__bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.4rem; }
+.cats__tabs { display: flex; gap: 0.3rem; padding: 0.3rem; border-radius: 12px; background: var(--wall); } .cats__tabs button { min-height: 2.75rem; padding: 0.4rem 1.3rem; border-radius: 9px; font-weight: 560; } .cats__tabs button[aria-pressed='true'] { background: var(--brand); color: #fff; }
+.cats__grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(0.75rem, 1.12vw, 1.2rem); } .cats__grid[data-n='4'] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.cats__grid > li { display: flex; flex-direction: column; background: var(--wall); border-radius: var(--r-lg); padding: 1.2rem; animation: cat 0.5s var(--ease) backwards; } .cats__grid > li:nth-child(2) { animation-delay: 0.05s; } .cats__grid > li:nth-child(3) { animation-delay: 0.1s; } .cats__grid > li:nth-child(4) { animation-delay: 0.15s; } .cats__grid > li:nth-child(5) { animation-delay: 0.2s; }
+@keyframes cat { from { opacity: 0; transform: translateY(16px); } }
+.cats__top { display: grid; gap: 0.25rem; text-decoration: none; padding-bottom: 0.9rem; } .cats__img { height: 9rem; display: block; margin-bottom: 0.7rem; } .cats__img img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 12px 12px rgb(18 23 26 / 0.18)); transition: transform 0.5s var(--ease); } .cats__top:hover img { transform: translateY(-4px); }
+.cats__grid ul a { display: flex; justify-content: space-between; align-items: center; gap: 0.8rem; min-height: 2.6rem; border-top: 1px solid var(--line-2); text-decoration: none; font-weight: 500; font-size: 0.96rem; } .cats__grid ul svg { flex: none; opacity: 0.55; transition: transform 0.3s var(--ease); } .cats__grid ul a:hover svg { transform: translateX(4px); opacity: 1; }
+@media (max-width: 1100px) { .cats__grid, .cats__grid[data-n='4'] { grid-template-columns: 1fr 1fr 1fr; } } @media (max-width: 760px) { .cats__grid, .cats__grid[data-n='4'] { grid-template-columns: 1fr; } .cats__img { height: 8rem; } }
+@media (prefers-reduced-motion: reduce) { .cats__grid > li { animation: none; } }

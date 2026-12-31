@@ -13,6 +13,7 @@ const why = [
   ['Keeps going', 'In multi-module systems, compressor rotation shares the wear and a backup function lowers the risk of a full stop.'],
   ['Easy to service', 'Every screw is on the front panel, so checks don’t need access from the side.'],
 ];
+const ANCHOR: Record<string, string> = { 'Commercial split systems': 'split', 'VRF systems': 'vrf', 'VRF indoor units': 'indoor', 'Indoor air quality': 'air' };
 const piping = [
   ['Copper pipe', 'Seamless, de-oxidised copper for R410A, tested to JIS H3300. It must arrive clean inside, with both ends capped.'],
   ['Brazing', 'Phosphor-copper solder with 2 to 4% silver.'],
@@ -26,10 +27,10 @@ const total = lines.reduce((n, l) => n + tables[l.id].rows.length + (tables[l.id
 export default function Page() {
   return (
     <>
-      <section className="hero-img" data-top><Image src={scenes.office} alt="Meeting room with ceiling cassettes above a long table" fill priority sizes="100vw" placeholder="blur" /><div className="wrap"><h1 className="d1">Cooling for rooms<br />with a rota.</h1><p className="lead">Shops, clinics, offices, hotels. Ducted air for a floor, VRF for a building.</p></div></section>
+      <section className="hero-img" data-top><Image src={scenes.office} alt="Meeting room with ceiling cassettes above a long table" fill priority sizes="100vw" placeholder="blur" /><div className="wrap"><h1 className="d1">Cooling for shops,<br />offices and buildings.</h1><p className="lead">Commercial split systems for a floor, VRF for a whole building.</p></div></section>
       <section className="sec" id="systems" aria-labelledby="sys"><div className="wrap">
         <div className="head-row"><h2 id="sys" className="d2"><Words>Pick the system that fits the building</Words></h2><p className="lead">{lines.length} product lines and {total} models from Hitachi India’s commercial catalogues. Open any of them to turn it in 3D.</p></div>
-        {groups.map(g => <div className="kitgroup" key={g}><h3 className="d3">{g}</h3><Kit list={lines.filter(l => l.group === g)} /></div>)}
+        {groups.map(g => <div className="kitgroup" key={g} id={ANCHOR[g]}><h3 className="d3">{g}</h3><Kit list={lines.filter(l => l.group === g)} /></div>)}
       </div></section>
       <section className="sec sec--white" id="cassette" aria-labelledby="cas"><div className="wrap split"><h2 id="cas" className="d2"><Words>A single shop or office?</Words></h2><div className="prose"><p className="lead">A ceiling cassette may be all you need. Twelve models from 1.5 to 4 tons: inverter, one-way and fixed speed.</p><div className="btns"><Btn href="/air-conditioners?type=cassette" variant="brand">See cassettes</Btn><Btn href="/size-finder" variant="line">Find your size</Btn></div></div></div></section>
       <section className="sec sec--night" id="sidesmart" aria-labelledby="ss"><div className="wrap">

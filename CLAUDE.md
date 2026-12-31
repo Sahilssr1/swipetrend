@@ -4,6 +4,7 @@ See README.md for commands and layout. Rules that are easy to break:
 
 - **No invented claims.** Every specification or performance figure needs a published Hitachi source, a note in `src/data/notes.ts`, and a `<Ref>` where it appears. No testimonials, prices or awards.
 - **Model data** is typed from Hitachi India’s 2026 catalogues in `studio/catalogue.py`, which writes `src/data/models.json` and `commercial.json`. Edit the script, never the JSON. `null` means the catalogue gives no value: say so or leave the row out, never fill it in.
+- **Categories** follow Hitachi India's own grouping (Residential and Commercial) and live once in `src/data/categories.ts`. The desktop drop-downs (`layout/Mega.tsx`), the phone menu, the home page tabs (`home/Categories.tsx`) all read from it; the groups on `/business` come from `data/commercial.ts`.
 - **3D models**: one builder per body in `studio/bodies.py` gives both the picture (`src/media/body-*.webp`) and the web model (`public/ac3d`). Wall units use `three/Viewer`, everything else `three/Studio`.
 - The site belongs to **Swipetrend Pvt. Ltd.**, an authorised Hitachi dealer. Write as "we" for Swipetrend, never as Hitachi. Company facts come only from the company profile (`src/data/company.ts`).
 - Keep the footer line saying this is the dealer's website, not Hitachi's.

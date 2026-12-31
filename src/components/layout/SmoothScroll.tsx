@@ -15,7 +15,7 @@ export function SmoothScroll() {
   useEffect(() => {
     if (reduced) return;
     gsap.registerPlugin(ScrollTrigger);
-    const lenis = new Lenis({ lerp: 0.1, anchors: { offset: -90 } });
+    const lenis = new Lenis({ lerp: 0.1, anchors: { offset: 0 } });
     window.__lenis = lenis;
     lenis.on('scroll', ScrollTrigger.update);
     const tick = (t: number) => lenis.raf(t * 1000);
@@ -24,7 +24,11 @@ export function SmoothScroll() {
   }, [reduced]);
   useEffect(() => {
     if (!window.location.hash) window.__lenis?.scrollTo(0, { immediate: true, force: true });
-    const id = setTimeout(() => { window.__lenis?.resize(); ScrollTrigger.refresh(); }, 400);
+    const id = setTimeout(() => { window.__lenis?.resize(); ScrollTrigger.refresh();
+      // a link to a section on another page: go there once the page has its full height
+      const el = window.location.hash && document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+      if (el && Math.abs(el.getBoundingClientRect().top - 90) > 40) { if (window.__lenis) window.__lenis.scrollTo(el, { immediate: true, force: true }); else el.scrollIntoView(); }
+    }, 400);
     return () => clearTimeout(id);
   }, [path]);
   return null;

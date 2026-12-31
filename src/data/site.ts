@@ -19,21 +19,22 @@ export const site = {
 } as const;
 
 export const nav = [
-  { href: '/air-conditioners', label: 'Range', hint: 'Splits, windows and cassettes' },
+  { href: '/air-conditioners', label: 'Residential', hint: 'ACs for homes and small shops', menu: 'residential' },
+  { href: '/business', label: 'Commercial', hint: 'Ducted, multi-room and VRF', menu: 'commercial' },
   { href: '/showroom', label: 'Showroom', hint: 'Walk through our store in 3D' },
   { href: '/services', label: 'Services', hint: 'Choosing, fitting and upkeep' },
   { href: '/projects', label: 'Projects', hint: 'Banks, hotels and homes' },
-  { href: '/business', label: 'Business', hint: 'Ducted, multi-room and VRF' },
   { href: '/technology', label: 'Technology', hint: 'How the cooling works' },
   { href: '/about', label: 'About', hint: 'A Patna company since 2022' },
-] as const;
+] as const satisfies readonly { href: string; label: string; hint: string; menu?: 'residential' | 'commercial' }[];
 
 export const footerNav = [
-  { title: 'Hitachi range', links: [
-    { href: '/air-conditioners/signature', label: 'Signature Series' }, { href: '/air-conditioners/sumo', label: 'Sumo' }, { href: '/air-conditioners/yoshi', label: 'Yoshi' }, { href: '/air-conditioners/izen', label: 'iZen' }, { href: '/air-conditioners/toushi-plus', label: 'Toushi+' },
-    { href: '/air-conditioners?type=window', label: 'Window ACs' }, { href: '/air-conditioners?type=cassette', label: 'Cassettes' }, { href: '/business/toushi-pro', label: 'Ducted systems' }, { href: '/business/air365-max', label: 'air365 Max VRF' }] },
+  { title: 'Residential', links: [
+    { href: '/air-conditioners?type=inverter', label: 'Inverter split ACs' }, { href: '/air-conditioners?type=fixed', label: 'Non-inverter split ACs' }, { href: '/air-conditioners?has=hotcold', label: 'Hot & cold ACs' }, { href: '/air-conditioners?type=window', label: 'Window ACs' }, { href: '/air-conditioners?type=cassette', label: 'Cassette ACs' }, { href: '/aircloud-go', label: 'airCloud Go app' }] },
+  { title: 'Commercial', links: [
+    { href: '/business#split', label: 'Commercial split systems' }, { href: '/business#vrf', label: 'VRF systems' }, { href: '/business#indoor', label: 'VRF indoor units' }, { href: '/business#air', label: 'Indoor air quality' }, { href: '/projects', label: 'Our projects' }] },
   { title: 'Choose', links: [
-    { href: '/size-finder', label: 'Find your size' }, { href: '/compare', label: 'Compare models' }, { href: '/technology', label: 'Technology' }, { href: '/features', label: 'Features' }, { href: '/aircloud-go', label: 'airCloud Go app' }] },
+    { href: '/size-finder', label: 'Find your size' }, { href: '/compare', label: 'Compare models' }, { href: '/technology', label: 'Technology' }, { href: '/features', label: 'Features' }] },
   { title: 'Swipetrend', links: [
-    { href: '/showroom', label: '3D showroom' }, { href: '/services', label: 'Services' }, { href: '/projects', label: 'Projects' }, { href: '/about', label: 'About' }, { href: '/contact', label: 'Contact' }, { href: '/support', label: 'Support' }, { href: '/faqs', label: 'FAQs' }, { href: '/about-this-site', label: 'Sources and pictures' }, { href: '/privacy', label: 'Privacy' }] },
+    { href: '/showroom', label: '3D showroom' }, { href: '/services', label: 'Services' }, { href: '/about', label: 'About' }, { href: '/contact', label: 'Contact' }, { href: '/support', label: 'Support' }, { href: '/faqs', label: 'FAQs' }, { href: '/about-this-site', label: 'Sources and pictures' }, { href: '/privacy', label: 'Privacy' }] },
 ] as const;

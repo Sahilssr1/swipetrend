@@ -29,10 +29,10 @@ export default async function Page({ params }: Props) {
   const others = [...families.filter(x => x.id !== f.id && x.kind === f.kind), ...families.filter(x => x.kind !== f.kind)].slice(0, 4);
   return (
     <>
-      <JsonLd data={crumbs([['Home', '/'], ['Air conditioners', '/air-conditioners'], [f.name, `/air-conditioners/${f.id}`]])} />
+      <JsonLd data={crumbs([['Home', '/'], ['Residential', '/air-conditioners'], [f.name, `/air-conditioners/${f.id}`]])} />
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'ProductGroup', name: `Hitachi ${f.name}`, description: f.intro, brand: { '@type': 'Brand', name: 'Hitachi' }, productGroupID: f.id, url: `${site.url}/air-conditioners/${f.id}`, hasVariant: list.map(m => ({ '@type': 'Product', name: `Hitachi ${m.name}`, mpn: m.code, sku: m.code, additionalProperty: [{ '@type': 'PropertyValue', name: 'ISEER', value: m.iseer }, { '@type': 'PropertyValue', name: 'BEE star rating', value: m.stars }] })) }} />
       <div className="pdp">
-        <nav className="wrap" aria-label="Breadcrumb"><ol className="crumbs"><li><Link href="/">Home</Link></li><li><Link href="/air-conditioners">Air conditioners</Link></li><li aria-current="page">{f.name}</li></ol></nav>
+        <nav className="wrap" aria-label="Breadcrumb"><ol className="crumbs"><li><Link href="/">Home</Link></li><li><Link href="/air-conditioners">Residential</Link></li><li aria-current="page">{f.name}</li></ol></nav>
         <Suspense fallback={<View family={f} list={list} m={list[0]} energyNote={1} throwNote={2} />}><ProductView family={f} energyNote={1} throwNote={2} /></Suspense>
       </div>
       <section className="sec sec--night" aria-labelledby="why-title">

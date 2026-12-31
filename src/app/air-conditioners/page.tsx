@@ -7,11 +7,11 @@ import { Words } from '@/components/ui/Words';
 import { JsonLd } from '@/components/ui/JsonLd';
 import { crumbs, meta } from '@/lib/seo';
 
-export const metadata = meta('All air conditioners', `Filter ${models.length} Hitachi split, window and cassette air conditioners by size, star rating, energy use and features.`, '/air-conditioners');
+export const metadata = meta('Residential air conditioners', `Filter ${models.length} Hitachi split, window and cassette air conditioners by size, star rating, energy use and features.`, '/air-conditioners');
 export default function Page() {
   return (
     <>
-      <JsonLd data={crumbs([['Home', '/'], ['Air conditioners', '/air-conditioners']])} />
+      <JsonLd data={crumbs([['Home', '/'], ['Residential', '/air-conditioners']])} />
       <div className="wrap">
         <header className="intro"><h1 className="d1">Pick by what matters to you.</h1><p className="lead">{models.length} models from Hitachi India’s 2026 catalogues, each one in 3D. Energy use is per year, by BEE norms.<Ref n={1} /></p></header>
         <Suspense fallback={<div className="grid">{models.slice(0, 9).map(m => <ProductCard key={m.id} m={m} />)}</div>}><Browser /></Suspense>

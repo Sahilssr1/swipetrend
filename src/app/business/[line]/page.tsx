@@ -23,10 +23,10 @@ export default async function Page({ params }: Props) {
   const near = [...lines.filter(x => x.group === l.group && x.id !== l.id), ...lines.filter(x => x.group !== l.group)].slice(0, 4);
   return (
     <>
-      <JsonLd data={crumbs([['Home', '/'], ['Business', '/business'], [l.name, `/business/${l.id}`]])} />
+      <JsonLd data={crumbs([['Home', '/'], ['Commercial', '/business'], [l.name, `/business/${l.id}`]])} />
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'ProductGroup', name: `Hitachi ${l.name}`, description: l.intro, brand: { '@type': 'Brand', name: 'Hitachi' }, productGroupID: l.id, url: `${site.url}/business/${l.id}`, hasVariant: t.rows.map(r => ({ '@type': 'Product', name: `Hitachi ${l.name} ${r.code}`, mpn: r.code, sku: r.code })) }} />
       <div className="pdp">
-        <nav className="wrap" aria-label="Breadcrumb"><ol className="crumbs"><li><Link href="/">Home</Link></li><li><Link href="/business">Business</Link></li><li aria-current="page">{l.name}</li></ol></nav>
+        <nav className="wrap" aria-label="Breadcrumb"><ol className="crumbs"><li><Link href="/">Home</Link></li><li><Link href="/business">Commercial</Link></li><li aria-current="page">{l.name}</li></ol></nav>
         <Suspense fallback={<LineBody line={l} row={t.rows[0]} />}><LineView line={l} /></Suspense>
       </div>
       <section className="sec sec--night" aria-labelledby="why"><div className="wrap"><div className="head-row"><h2 id="why" className="d1"><Words>{l.line}</Words></h2></div><ul className="pts">{l.points.map(p => <li key={p}>{p}</li>)}</ul></div></section>

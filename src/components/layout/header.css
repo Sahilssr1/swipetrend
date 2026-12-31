@@ -42,3 +42,26 @@ body:has([data-hdr='dark']) .hdr:not([data-solid]) .hdr__cta:hover { background:
 /* short phones: keep every row and the quote button on one screen */
 @media (max-width: 760px) and (max-height: 700px) { .menu__row { padding-block: 0.42rem; } .menu__icon { width: 2.5rem; height: 2.5rem; } .menu nav { gap: 0.6rem; padding-block: 0.2rem 1rem; } }
 @media (max-width: 760px) and (max-height: 600px) { .menu__row { padding-block: 0.25rem; } .menu__text span { font-size: 0.8rem; } .menu__foot a { font-size: 0.7rem; letter-spacing: 0.06em; min-height: 2.2rem; } .menu__end { gap: 0.2rem; } .menu nav { gap: 0.2rem; padding-block: 0 0.6rem; } }
+/* Residential and Commercial: drop-downs on desktop */
+.hdr__nav button { position: relative; display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 500; font-size: 0.98rem; padding: 0.6rem 0; }
+.hdr__nav button::after { content: ''; position: absolute; inset: auto 0 0.4rem; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0.35s var(--ease); }
+.hdr__nav button:hover::after, .hdr__nav button[aria-expanded='true']::after, .hdr__nav button[data-current]::after { transform: none; }
+.chev { transition: transform 0.3s var(--ease); } [aria-expanded='true'] > .chev, [aria-expanded='true'] .menu__arrow--v .chev { transform: rotate(180deg); }
+.mega { position: absolute; inset: 100% 0 auto; max-height: calc(100dvh - var(--top)); overflow: auto; background: color-mix(in srgb, var(--wall) 97%, transparent); color: var(--ink); border-top: 1px solid var(--line); box-shadow: 0 30px 50px rgb(11 31 56 / 0.16); }
+.mega__in { padding-block: 1.6rem 1.3rem; }
+.mega__cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem 1.6rem; } .mega__cols[data-n='4'] { grid-template-columns: 1fr 1fr 1.7fr 1fr; }
+.mega__cat { display: grid; gap: 0.1rem; text-decoration: none; padding-bottom: 0.7rem; margin-bottom: 0.4rem; border-bottom: 1px solid var(--line); } .mega__cat b { font-weight: 600; font-size: 1.04rem; } .mega__cat > span:last-child { font-size: 0.87rem; color: var(--ink-2); } .mega__cat:hover b { color: var(--accent-ink); }
+.mega__img { height: 6.2rem; display: flex; align-items: center; border-radius: 12px; background: var(--wall-2); padding: 0.7rem; margin-bottom: 0.6rem; } .mega__img img { width: 100%; height: 100%; object-fit: contain; transition: transform 0.5s var(--ease); } .mega__cat:hover img { transform: scale(1.05); }
+.mega__cols ul a { display: block; padding: 0.3rem 0; font-size: 0.95rem; text-decoration: none; } .mega__cols ul a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+.mega__cols li[data-long] ul { columns: 2; column-gap: 1.2rem; } .mega__cols li[data-long] ul li { break-inside: avoid; }
+.mega__foot { display: flex; gap: 2rem; align-items: center; margin-top: 1.1rem; padding-top: 0.9rem; border-top: 1px solid var(--line); font-weight: 500; } .mega__foot a { text-decoration: none; padding: 0.3rem 0; } .mega__foot a:hover { color: var(--accent-ink); } .mega__all { display: inline-flex; align-items: center; gap: 0.6rem; }
+@media (max-width: 1120px) { .mega { display: none; } }
+/* and rows that open in the phone menu */
+button.menu__row { width: 100%; text-align: left; } .menu__row[aria-expanded='true'] .menu__icon, .menu__row[data-current] .menu__icon { background: var(--brand); border-color: var(--brand); color: #fff; }
+button.menu__row:hover .menu__arrow { transform: none; }
+.menu__sub { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.4s var(--ease); } .menu__sub[data-open] { grid-template-rows: 1fr; } .menu__sub > div { overflow: hidden; }
+.menu__cat { padding: 0.7rem 0 0.5rem; margin-left: 3.7rem; border-bottom: 1px solid var(--line-2); } .menu__cat > a { display: block; text-decoration: none; padding: 0.25rem 0; } .menu__cat b { font-weight: 600; } .menu__cat p { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.35rem 0 0.4rem; }
+.menu__cat p a { display: inline-flex; align-items: center; min-height: 2.3rem; padding: 0.3rem 0.75rem; border-radius: 999px; background: var(--wall-2); box-shadow: inset 0 0 0 1px var(--line); font-size: 0.9rem; text-decoration: none; }
+.menu__all { display: inline-flex; align-items: center; gap: 0.6rem; margin: 0.6rem 0 0.9rem 3.7rem; min-height: 2.6rem; font-weight: 600; text-decoration: none; }
+@media (max-width: 420px) { .menu__cat, .menu__all { margin-left: 0.2rem; } }
+@media (prefers-reduced-motion: reduce) { .menu__sub, .chev { transition: none; } }
