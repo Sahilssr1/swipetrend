@@ -20,15 +20,6 @@
 .uses h3 + p { margin-top: 0.7rem; color: var(--night-ink-2); }
 @media (max-width: 900px) { .uses { grid-template-columns: 1fr; } .uses .spotlight-card { min-height: 0; } }
 
-.finder { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 2.5rem clamp(2rem, 4vw, 5.16rem); align-items: start; }
-.room { background: var(--wall-2); border-radius: var(--r-lg); padding: clamp(1rem, 2vw, 1.72rem); }
-.room svg { width: 100%; height: auto; max-height: 34rem; }
-.room text { font: 560 15px var(--f); fill: var(--ink); }
-.finder__ctl { display: grid; gap: 1.2rem; }
-.finder__ctl .num { font-size: 1.25rem; font-weight: 540; }
-.finder__out { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 2rem; border-block: 1px solid var(--line); padding-block: 1.3rem; }
-.finder__out b { display: block; font-size: clamp(2.2rem, 3.52vw, 3.44rem); font-weight: 460; letter-spacing: -0.045em; line-height: 1; }
-@media (max-width: 900px) { .finder { grid-template-columns: 1fr; } }
 
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem 2rem; }
 .stats li { border-top: 2px solid currentColor; padding-top: 1rem; line-height: 1.35; } .stats b { display: block; font-size: clamp(2.8rem, 4.48vw, 4.82rem); font-weight: 460; letter-spacing: -0.04em; line-height: 1; margin-bottom: 0.5rem; }
