@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { listingById, listings } from '@/data/listings';
 import { Btn } from '@/components/ui';
 import { JsonLd } from '@/components/ui/JsonLd';
+import { Clip } from '@/components/ui/Clip';
 import { Shots } from '@/components/ui/Shots';
 import { linePhotos } from '@/media/pick';
 import { crumbs, meta } from '@/lib/seo';
@@ -35,6 +36,7 @@ export default async function Page({ params }: Props) {
         </section>
       </div>
       <section className="sec sec--night" aria-labelledby="why"><div className="wrap"><div className="head-row"><h2 id="why" className="d2">{l.line}</h2></div><ul className="pts">{l.points.map(p => <li key={p}>{p}</li>)}</ul></div></section>
+      {l.id === 'airpoint-room-700' && <section className="sec sec--white" aria-labelledby="clip"><div className="wrap split"><h2 id="clip" className="d2">Tap your phone to set it up</h2><Clip name="airpoint-room-700" label="Animation: a phone taps the airPoint Room 700 and its settings open on the phone" /></div></section>}
       <Shots list={pics.slice(1)} />
       <section className="sec" aria-labelledby="near"><div className="wrap split"><h2 id="near" className="d2">Related pages</h2><ul className="rows">{l.near.map(([n, href]) => <li key={href}><Link href={href} className="d4 link">{n}</Link></li>)}</ul></div></section>
     </>

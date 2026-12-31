@@ -51,6 +51,7 @@ P = {
  'heat-exchanger': (Q+'/Total Heat Exchanger', [(1,'cut','Total heat exchanger, slim size'),(2,'cut','Total heat exchanger with square openings'),(3,'cut','Total heat exchanger with round openings')]),
  'dx-kit': (Q+'/DX-Kit', [(3,'room','DX-Kit control box and expansion valve box'),(1,'room','DX-Kit control box'),(2,'room','DX-Kit expansion valve box with its cable')]),
  'station-ex': (N+'/Central Station EX', [(2,'room','A hand using the Central Station EX touchscreen'),(1,'room','Central Station EX from the front'),(3,'plan','Drawing: Central Station EX, 372 by 227.2 mm'),(4,'plan','Drawing: Central Station EX from the side')]),
+ 'central-stations': (N+'/Central stations', [(1,'cut','Central Station touchscreen with every zone on one screen')]),
  'station-ez': (N+'/Central Station EZ', [(1,'room','Central Station EZ from the front'),(2,'plan','Drawing: Central Station EZ, 250 by 170 mm'),(3,'plan','Drawing: Central Station EZ from the side')]),
  'station-mini': (N+'/Central Station Mini', [(1,'room','Central Station mini from the front'),(2,'plan','Drawing: Central Station mini, 140 by 120 mm'),(3,'plan','Drawing: Central Station mini from the side')]),
  'aircloud-pro': (N+'/airCloud Pro', [(1,'room','airCloud Pro on a laptop and a phone'),(2,'room','airCloud Pro on a phone in a hand'),(3,'room','A facility manager using airCloud Pro at a desk'),(4,'room','Outdoor units on a balcony, with airCloud Pro on a phone'),(5,'room','A restaurant, with airCloud Pro on a phone')]),

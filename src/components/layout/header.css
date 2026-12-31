@@ -51,7 +51,6 @@ body:has([data-hdr='dark']) .hdr:not([data-solid]) .hdr__cta:hover { background:
 .mega__in { padding-block: 1.6rem 1.3rem; }
 .mega__cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem 1.6rem; } .mega__cols[data-n='4'] { grid-template-columns: 1fr 1fr 1.7fr 1fr; }
 .mega__cat { display: grid; gap: 0.1rem; text-decoration: none; padding-bottom: 0.7rem; margin-bottom: 0.4rem; border-bottom: 1px solid var(--line); } .mega__cat b { font-weight: 600; font-size: 1.04rem; } .mega__cat > span:last-child { font-size: 0.87rem; color: var(--ink-2); } .mega__cat:hover b { color: var(--accent-ink); }
-.mega__img { height: 6.2rem; display: flex; align-items: center; border-radius: 12px; background: #fff; padding: 0.6rem; margin-bottom: 0.6rem; overflow: hidden; } .mega__img img { width: 100%; height: 100%; object-fit: contain; transition: transform 0.5s var(--ease); } .mega__cat:hover img { transform: scale(1.05); }
 .mega__cols ul a { display: block; padding: 0.3rem 0; font-size: 0.95rem; text-decoration: none; } .mega__cols ul a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 .mega__cols li[data-long] ul { columns: 2; column-gap: 1.2rem; } .mega__cols li[data-long] ul li { break-inside: avoid; }
 .mega__foot { display: flex; gap: 2rem; align-items: center; margin-top: 1.1rem; padding-top: 0.9rem; border-top: 1px solid var(--line); font-weight: 500; } .mega__foot a { text-decoration: none; padding: 0.3rem 0; } .mega__foot a:hover { color: var(--accent-ink); } .mega__all { display: inline-flex; align-items: center; gap: 0.6rem; }
@@ -68,4 +67,11 @@ button.menu__row:hover .menu__arrow { transform: none; }
 .mega__cols[data-menu='commercial'] { grid-template-columns: 1fr 1.15fr 1.55fr 1fr 1fr; grid-template-rows: auto 1fr; } .mega__cols[data-menu='commercial'] > li { grid-row: 1 / span 2; } .mega__cols[data-menu='commercial'] > [data-id='air'] { grid-area: 1 / 5; } .mega__cols[data-menu='commercial'] > [data-id='chillers'] { grid-area: 2 / 5; }
 .mega__sub { font-size: 0.85rem; font-weight: 600; color: var(--ink-2); padding: 0.45rem 0 0.1rem; } .menu__subh { width: 100%; font-size: 0.85rem; font-weight: 600; color: var(--ink-2); }
 
-.mega__cols[data-menu='residential'] { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem 1.3rem; } .mega__cols[data-menu='commercial'] > [data-id='chillers'] .mega__img { display: none; }
+.mega__cols[data-menu='residential'] { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem 1.3rem; } 
+
+/* every product with its own picture */
+.thumb { flex: none; width: 3.3rem; height: 2.55rem; object-fit: contain; background: #fff; border-radius: 7px; } .tag-new { font-style: normal; font-size: 0.75rem; font-weight: 600; margin-left: 0.45rem; padding: 0.1rem 0.4rem; border-radius: 5px; background: var(--ice); color: var(--brand); }
+.mega__cols ul a { display: flex; align-items: center; gap: 0.65rem; padding: 0.2rem 0; font-size: 0.9rem; line-height: 1.2; }
+.mega__cols[data-menu='commercial'] { grid-template-columns: 1fr 1.05fr 2.15fr 2fr 1.05fr; gap: 0.9rem 1.2rem; } .mega__cols[data-menu='commercial'] .mega__sub { padding-top: 0.3rem; }
+@media (max-width: 1340px) { .mega .thumb { width: 2.5rem; height: 2rem; } .mega__cols ul a { font-size: 0.84rem; gap: 0.5rem; } .mega__cols[data-menu='commercial'] { gap: 0.8rem 0.9rem; } }
+.menu__cat p { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; } .menu__cat p a { display: flex; gap: 0.6rem; padding: 0.35rem; border-radius: 10px; line-height: 1.2; font-size: 0.86rem; min-height: 3.2rem; } .menu__subh { grid-column: 1 / -1; }

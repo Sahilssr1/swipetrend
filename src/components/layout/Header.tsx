@@ -8,6 +8,7 @@ import { Logo } from '@/components/ui/Logo';
 import { Arrow } from '@/components/ui';
 import { menus, type MenuId } from '@/data/categories';
 import { Mega } from './Mega';
+import { Thumb } from './Thumb';
 import { MenuIcon } from './MenuIcon';
 import { useCompare } from '@/lib/compare';
 import './header.css';
@@ -88,7 +89,7 @@ export function Header() {
                       <span className="menu__arrow menu__arrow--v" aria-hidden="true"><Chevron /></span>
                       </button>
                       <div className="menu__sub" data-open={sub === n.menu || undefined} inert={sub !== n.menu}><div>
-                        {menus[n.menu].list.map(c => <div key={c.id} className="menu__cat"><Link href={c.href} onClick={() => setOpen(false)}><b>{c.title}</b></Link><p>{c.items.map(([l, h]) => h ? <Link key={l} href={h} onClick={() => setOpen(false)}>{l}</Link> : <span key={l} className="menu__subh">{l}</span>)}</p></div>)}
+                        {menus[n.menu].list.map(c => <div key={c.id} className="menu__cat"><Link href={c.href} onClick={() => setOpen(false)}><b>{c.title}</b></Link><p>{c.items.map(([l, h, t, tag]) => h ? <Link key={l} href={h} onClick={() => setOpen(false)}><Thumb id={t} /><span>{l}{tag && <> <em className="tag-new">{tag}</em></>}</span></Link> : <span key={l} className="menu__subh">{l}</span>)}</p></div>)}
                         <Link href={menus[n.menu].all[1]} className="menu__all" onClick={() => setOpen(false)}>{menus[n.menu].all[0]} <Arrow /></Link>
                       </div></div>
                     </> : (

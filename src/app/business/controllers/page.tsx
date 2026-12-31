@@ -4,6 +4,7 @@ import { central, centralCols, room, roomCols, type Controller } from '@/data/co
 import { Btn } from '@/components/ui';
 import { JsonLd } from '@/components/ui/JsonLd';
 import { Words } from '@/components/ui/Words';
+import { Clip } from '@/components/ui/Clip';
 import { Shots } from '@/components/ui/Shots';
 import { photos } from '@/media/photos';
 import { crumbs, meta } from '@/lib/seo';
@@ -28,11 +29,11 @@ export default function Page() {
         <div className="head-row"><h1 id="ct" className="d1">One place to run every AC.</h1><p className="lead">A central controller switches, schedules and checks every indoor unit in a Hitachi VRF building.</p></div>
         <h2 className="sr">Central controllers</h2>
         <Cards list={central} />
-        <div className="ctl__shots"><Shots bare list={['aircloud-pro', 'station-ex', 'station-ez', 'station-mini', 'aircloud-pro-adapter'].flatMap(k => photos[k])} /></div>
+        <div className="ctl__shots"><Shots bare list={['aircloud-pro', 'station-ex', 'central-stations', 'station-ez', 'station-mini', 'aircloud-pro-adapter'].flatMap(k => photos[k])} /></div>
       </div></section>
       <section className="sec sec--white" aria-labelledby="cc"><div className="wrap"><h2 id="cc" className="d2 ctl__h"><Words>Central controllers, side by side</Words></h2><Compare list={central} cols={centralCols} label="Central controllers compared" /><p className="small muted ctl__note">Central Station EX controls 160 indoor and 64 outdoor units by itself. Each extension adapter (PSC-AD128EX3) adds the same again, up to 15 adapters. You can join any number of airCloud Pro gateways in one project.</p></div></section>
       <section className="sec" id="room" aria-labelledby="rm"><div className="wrap"><div className="head-row"><h2 id="rm" className="d2"><Words>Controllers for each room</Words></h2><p className="lead">Three that fix to the wall, and two handheld remotes.</p></div><Cards list={room} small /><div className="ctl__shots"><Shots bare list={[...photos['eco-compact'], ...photos['remote-controllers']]} /></div><div className="ctl__h" style={{ marginTop: 'clamp(3rem,5vw,5rem)' }} /><Compare list={room} cols={roomCols} label="Room controllers compared" /><p className="small muted ctl__note">Some indoor units need a receiver kit before a wireless remote works. We check that when we quote.</p></div></section>
-      <section className="sec sec--night" id="tap" aria-labelledby="taph"><div className="wrap split"><h2 id="taph" className="d2"><Words>Set up a controller by tapping it</Words></h2><div className="prose"><p className="lead">With Hitachi’s free airCloud Tap app, an installer holds a phone against the controller to read its settings, changes them on the phone, and taps again to save.</p><p>Copy one room’s settings to the next, look up fault codes, and type room names on a real keyboard. It works with the Advanced colour and Eco-Compact controllers.</p><div className="btns"><Btn href="/contact?topic=business" variant="brand">Plan your controls with us</Btn></div></div></div><div className="wrap ctl__shots"><Shots bare list={photos['aircloud-tap']} /></div></section>
+      <section className="sec sec--night" id="tap" aria-labelledby="taph"><div className="wrap split"><h2 id="taph" className="d2"><Words>Set up a controller by tapping it</Words></h2><div className="prose"><p className="lead">With Hitachi’s free airCloud Tap app, an installer holds a phone against the controller to read its settings, changes them on the phone, and taps again to save.</p><p>Copy one room’s settings to the next, look up fault codes, and type room names on a real keyboard. It works with the Advanced colour and Eco-Compact controllers.</p><div className="btns"><Btn href="/contact?topic=business" variant="brand">Plan your controls with us</Btn></div></div></div><div className="wrap ctl__shots"><Clip name="aircloud-tap" label="Animation: a phone taps an outdoor unit, then a wall controller, and the airCloud Tap menu opens" /><div className="ctl__shots"><Shots bare list={photos['aircloud-tap']} /></div></div></section>
       <div className="wrap ctl__src small muted">From Hitachi India’s air365 Max VRF catalogue. Specifications can change without notice, so we confirm them in your quotation.</div>
     </>
   );

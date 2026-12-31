@@ -20,6 +20,7 @@ const config: NextConfig = {
   async redirects() {
     return [
       { source: '/products', destination: '/air-conditioners', permanent: true },
+      { source: '/more/ducted-high-pressure', destination: '/business#indoor', permanent: false },
       { source: '/faq', destination: '/faqs', permanent: true },
     ];
   },

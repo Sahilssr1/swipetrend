@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
 import { menus, type Category, type MenuId } from '@/data/categories';
+import { Thumb } from '@/components/layout/Thumb';
 import { Arrow, Btn } from '@/components/ui';
 const links = (c: Category) => c.items.filter(i => i[1]);
 const TABS: [MenuId, string][] = [['residential', 'Residential'], ['commercial', 'Commercial']];
@@ -15,7 +16,7 @@ export function Categories() {
       <ul className="cats__grid" key={id} data-n={m.list.length}>{m.list.map(c => (
         <li key={c.id}>
           <Link href={c.href} className="cats__top"><span className="cats__img"><Image src={c.img} alt="" sizes="(max-width: 700px) 80vw, 24rem" /></span><h3 className="d4">{c.title}</h3><span className="muted">{c.line}</span></Link>
-          <ul>{links(c).slice(0, 5).map(([n, h]) => <li key={h}><Link href={h!}>{n}<Arrow /></Link></li>)}{links(c).length > 5 && <li><Link href={c.href}>{links(c).length - 5} more<Arrow /></Link></li>}</ul>
+          <ul>{links(c).map(([n, h, t]) => <li key={n}><Link href={h!}><Thumb id={t} /><span>{n}</span><Arrow /></Link></li>)}</ul>
         </li>
       ))}</ul>
     </div>

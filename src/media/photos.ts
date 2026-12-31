@@ -94,44 +94,45 @@ import p91 from './hiphoto-station-ex-1.webp';
 import p92 from './hiphoto-station-ex-2.webp';
 import p93 from './hiphoto-station-ex-3.webp';
 import p94 from './hiphoto-station-ex-4.webp';
-import p95 from './hiphoto-station-ez-1.webp';
-import p96 from './hiphoto-station-ez-2.webp';
-import p97 from './hiphoto-station-ez-3.webp';
-import p98 from './hiphoto-station-mini-1.webp';
-import p99 from './hiphoto-station-mini-2.webp';
-import p100 from './hiphoto-station-mini-3.webp';
-import p101 from './hiphoto-aircloud-pro-1.webp';
-import p102 from './hiphoto-aircloud-pro-2.webp';
-import p103 from './hiphoto-aircloud-pro-3.webp';
-import p104 from './hiphoto-aircloud-pro-4.webp';
-import p105 from './hiphoto-aircloud-pro-5.webp';
-import p106 from './hiphoto-aircloud-pro-adapter-1.webp';
-import p107 from './hiphoto-aircloud-select-1.webp';
-import p108 from './hiphoto-aircloud-select-2.webp';
-import p109 from './hiphoto-aircloud-select-3.webp';
-import p110 from './hiphoto-aircloud-select-4.webp';
-import p111 from './hiphoto-aircloud-select-5.webp';
-import p112 from './hiphoto-aircloud-tap-1.webp';
-import p113 from './hiphoto-aircloud-tap-2.webp';
-import p114 from './hiphoto-aircloud-tap-3.webp';
-import p115 from './hiphoto-aircloud-tap-4.webp';
-import p116 from './hiphoto-airpoint-room-700-1.webp';
-import p117 from './hiphoto-airpoint-room-700-2.webp';
-import p118 from './hiphoto-airpoint-room-700-3.webp';
-import p119 from './hiphoto-airpoint-room-700-4.webp';
-import p120 from './hiphoto-airpoint-room-700-5.webp';
-import p121 from './hiphoto-airpoint-room-700-6.webp';
-import p122 from './hiphoto-eco-compact-1.webp';
-import p123 from './hiphoto-eco-compact-2.webp';
-import p124 from './hiphoto-eco-compact-3.webp';
-import p125 from './hiphoto-eco-compact-4.webp';
-import p126 from './hiphoto-remote-controllers-1.webp';
-import p127 from './hiphoto-aircloud-go-adapter-1.webp';
-import p128 from './hiphoto-aircloud-go-adapter-2.webp';
-import p129 from './hiphoto-aircloud-go-adapter-3.webp';
-import p130 from './hiphoto-aircloud-go-adapter-4.webp';
-import p131 from './hiphoto-aircloud-go-adapter-5.webp';
-import p132 from './hiphoto-aircloud-go-adapter-6.webp';
+import p95 from './hiphoto-central-stations-1.webp';
+import p96 from './hiphoto-station-ez-1.webp';
+import p97 from './hiphoto-station-ez-2.webp';
+import p98 from './hiphoto-station-ez-3.webp';
+import p99 from './hiphoto-station-mini-1.webp';
+import p100 from './hiphoto-station-mini-2.webp';
+import p101 from './hiphoto-station-mini-3.webp';
+import p102 from './hiphoto-aircloud-pro-1.webp';
+import p103 from './hiphoto-aircloud-pro-2.webp';
+import p104 from './hiphoto-aircloud-pro-3.webp';
+import p105 from './hiphoto-aircloud-pro-4.webp';
+import p106 from './hiphoto-aircloud-pro-5.webp';
+import p107 from './hiphoto-aircloud-pro-adapter-1.webp';
+import p108 from './hiphoto-aircloud-select-1.webp';
+import p109 from './hiphoto-aircloud-select-2.webp';
+import p110 from './hiphoto-aircloud-select-3.webp';
+import p111 from './hiphoto-aircloud-select-4.webp';
+import p112 from './hiphoto-aircloud-select-5.webp';
+import p113 from './hiphoto-aircloud-tap-1.webp';
+import p114 from './hiphoto-aircloud-tap-2.webp';
+import p115 from './hiphoto-aircloud-tap-3.webp';
+import p116 from './hiphoto-aircloud-tap-4.webp';
+import p117 from './hiphoto-airpoint-room-700-1.webp';
+import p118 from './hiphoto-airpoint-room-700-2.webp';
+import p119 from './hiphoto-airpoint-room-700-3.webp';
+import p120 from './hiphoto-airpoint-room-700-4.webp';
+import p121 from './hiphoto-airpoint-room-700-5.webp';
+import p122 from './hiphoto-airpoint-room-700-6.webp';
+import p123 from './hiphoto-eco-compact-1.webp';
+import p124 from './hiphoto-eco-compact-2.webp';
+import p125 from './hiphoto-eco-compact-3.webp';
+import p126 from './hiphoto-eco-compact-4.webp';
+import p127 from './hiphoto-remote-controllers-1.webp';
+import p128 from './hiphoto-aircloud-go-adapter-1.webp';
+import p129 from './hiphoto-aircloud-go-adapter-2.webp';
+import p130 from './hiphoto-aircloud-go-adapter-3.webp';
+import p131 from './hiphoto-aircloud-go-adapter-4.webp';
+import p132 from './hiphoto-aircloud-go-adapter-5.webp';
+import p133 from './hiphoto-aircloud-go-adapter-6.webp';
 export interface Photo { img: StaticImageData; kind: 'cut' | 'room' | 'plan'; alt: string }
 export const photos: Record<string, Photo[]> = {
   'signature': [{ img: p1, kind: 'cut', alt: 'Signature Series in a textured grey finish' }, { img: p2, kind: 'cut', alt: 'Signature Series in marble, close up' }, { img: p3, kind: 'cut', alt: 'Signature Series in smooth grey, close up' }],
@@ -177,14 +178,15 @@ export const photos: Record<string, Photo[]> = {
   'heat-exchanger': [{ img: p85, kind: 'cut', alt: 'Total heat exchanger, slim size' }, { img: p86, kind: 'cut', alt: 'Total heat exchanger with square openings' }, { img: p87, kind: 'cut', alt: 'Total heat exchanger with round openings' }],
   'dx-kit': [{ img: p88, kind: 'room', alt: 'DX-Kit control box and expansion valve box' }, { img: p89, kind: 'room', alt: 'DX-Kit control box' }, { img: p90, kind: 'room', alt: 'DX-Kit expansion valve box with its cable' }],
   'station-ex': [{ img: p91, kind: 'room', alt: 'A hand using the Central Station EX touchscreen' }, { img: p92, kind: 'room', alt: 'Central Station EX from the front' }, { img: p93, kind: 'plan', alt: 'Drawing: Central Station EX, 372 by 227.2 mm' }, { img: p94, kind: 'plan', alt: 'Drawing: Central Station EX from the side' }],
-  'station-ez': [{ img: p95, kind: 'room', alt: 'Central Station EZ from the front' }, { img: p96, kind: 'plan', alt: 'Drawing: Central Station EZ, 250 by 170 mm' }, { img: p97, kind: 'plan', alt: 'Drawing: Central Station EZ from the side' }],
-  'station-mini': [{ img: p98, kind: 'room', alt: 'Central Station mini from the front' }, { img: p99, kind: 'plan', alt: 'Drawing: Central Station mini, 140 by 120 mm' }, { img: p100, kind: 'plan', alt: 'Drawing: Central Station mini from the side' }],
-  'aircloud-pro': [{ img: p101, kind: 'room', alt: 'airCloud Pro on a laptop and a phone' }, { img: p102, kind: 'room', alt: 'airCloud Pro on a phone in a hand' }, { img: p103, kind: 'room', alt: 'A facility manager using airCloud Pro at a desk' }, { img: p104, kind: 'room', alt: 'Outdoor units on a balcony, with airCloud Pro on a phone' }, { img: p105, kind: 'room', alt: 'A restaurant, with airCloud Pro on a phone' }],
-  'aircloud-pro-adapter': [{ img: p106, kind: 'room', alt: 'airCloud Pro adapter' }],
-  'aircloud-select': [{ img: p107, kind: 'room', alt: 'Two engineers planning a system on a screen' }, { img: p108, kind: 'room', alt: 'Two designers looking at a drawing on a monitor' }, { img: p109, kind: 'room', alt: 'airCloud Select: a VRF system with its units' }, { img: p110, kind: 'room', alt: 'airCloud Select: units placed on a floor plan' }, { img: p111, kind: 'room', alt: 'airCloud Select: the project list' }],
-  'aircloud-tap': [{ img: p112, kind: 'room', alt: 'A phone held against a controller, with airCloud Tap open' }, { img: p113, kind: 'room', alt: 'airCloud Tap: starting a test run' }, { img: p114, kind: 'room', alt: 'airCloud Tap: service settings' }, { img: p115, kind: 'room', alt: 'airCloud Tap: date and time' }],
-  'airpoint-room-700': [{ img: p116, kind: 'cut', alt: 'airPoint Room 700 controller' }, { img: p117, kind: 'cut', alt: 'airPoint Room 700 in heating mode' }, { img: p118, kind: 'cut', alt: 'airPoint Room 700 showing a schedule' }, { img: p119, kind: 'room', alt: 'airPoint Room 700 with a phone running airCloud Tap' }, { img: p120, kind: 'room', alt: 'An installer using airCloud Tap on a phone' }, { img: p121, kind: 'plan', alt: 'Drawing: airPoint Room 700 from the front and side' }],
-  'eco-compact': [{ img: p122, kind: 'room', alt: 'Eco-Compact controller on a wall next to a kitchen' }, { img: p123, kind: 'room', alt: 'Eco-Compact controller with a phone' }, { img: p124, kind: 'room', alt: 'A phone with controller settings' }, { img: p125, kind: 'plan', alt: 'Drawing: Eco-Compact controller, 90 by 90 mm' }],
-  'remote-controllers': [{ img: p126, kind: 'cut', alt: 'A Hitachi wired controller with a dial pad' }],
-  'aircloud-go-adapter': [{ img: p127, kind: 'room', alt: 'airCloud Go on a phone, with an AC on the wall' }, { img: p128, kind: 'cut', alt: 'airCloud Go adapter' }, { img: p129, kind: 'room', alt: 'airCloud Go adapter with its cable' }, { img: p130, kind: 'room', alt: 'Adapter fitted under an AC' }, { img: p131, kind: 'cut', alt: 'Back of the airCloud Go adapter' }, { img: p132, kind: 'plan', alt: 'Drawing: the adapter is 80 by 40 mm' }],
+  'central-stations': [{ img: p95, kind: 'cut', alt: 'Central Station touchscreen with every zone on one screen' }],
+  'station-ez': [{ img: p96, kind: 'room', alt: 'Central Station EZ from the front' }, { img: p97, kind: 'plan', alt: 'Drawing: Central Station EZ, 250 by 170 mm' }, { img: p98, kind: 'plan', alt: 'Drawing: Central Station EZ from the side' }],
+  'station-mini': [{ img: p99, kind: 'room', alt: 'Central Station mini from the front' }, { img: p100, kind: 'plan', alt: 'Drawing: Central Station mini, 140 by 120 mm' }, { img: p101, kind: 'plan', alt: 'Drawing: Central Station mini from the side' }],
+  'aircloud-pro': [{ img: p102, kind: 'room', alt: 'airCloud Pro on a laptop and a phone' }, { img: p103, kind: 'room', alt: 'airCloud Pro on a phone in a hand' }, { img: p104, kind: 'room', alt: 'A facility manager using airCloud Pro at a desk' }, { img: p105, kind: 'room', alt: 'Outdoor units on a balcony, with airCloud Pro on a phone' }, { img: p106, kind: 'room', alt: 'A restaurant, with airCloud Pro on a phone' }],
+  'aircloud-pro-adapter': [{ img: p107, kind: 'room', alt: 'airCloud Pro adapter' }],
+  'aircloud-select': [{ img: p108, kind: 'room', alt: 'Two engineers planning a system on a screen' }, { img: p109, kind: 'room', alt: 'Two designers looking at a drawing on a monitor' }, { img: p110, kind: 'room', alt: 'airCloud Select: a VRF system with its units' }, { img: p111, kind: 'room', alt: 'airCloud Select: units placed on a floor plan' }, { img: p112, kind: 'room', alt: 'airCloud Select: the project list' }],
+  'aircloud-tap': [{ img: p113, kind: 'room', alt: 'A phone held against a controller, with airCloud Tap open' }, { img: p114, kind: 'room', alt: 'airCloud Tap: starting a test run' }, { img: p115, kind: 'room', alt: 'airCloud Tap: service settings' }, { img: p116, kind: 'room', alt: 'airCloud Tap: date and time' }],
+  'airpoint-room-700': [{ img: p117, kind: 'cut', alt: 'airPoint Room 700 controller' }, { img: p118, kind: 'cut', alt: 'airPoint Room 700 in heating mode' }, { img: p119, kind: 'cut', alt: 'airPoint Room 700 showing a schedule' }, { img: p120, kind: 'room', alt: 'airPoint Room 700 with a phone running airCloud Tap' }, { img: p121, kind: 'room', alt: 'An installer using airCloud Tap on a phone' }, { img: p122, kind: 'plan', alt: 'Drawing: airPoint Room 700 from the front and side' }],
+  'eco-compact': [{ img: p123, kind: 'room', alt: 'Eco-Compact controller on a wall next to a kitchen' }, { img: p124, kind: 'room', alt: 'Eco-Compact controller with a phone' }, { img: p125, kind: 'room', alt: 'A phone with controller settings' }, { img: p126, kind: 'plan', alt: 'Drawing: Eco-Compact controller, 90 by 90 mm' }],
+  'remote-controllers': [{ img: p127, kind: 'cut', alt: 'A Hitachi wired controller with a dial pad' }],
+  'aircloud-go-adapter': [{ img: p128, kind: 'room', alt: 'airCloud Go on a phone, with an AC on the wall' }, { img: p129, kind: 'cut', alt: 'airCloud Go adapter' }, { img: p130, kind: 'room', alt: 'airCloud Go adapter with its cable' }, { img: p131, kind: 'room', alt: 'Adapter fitted under an AC' }, { img: p132, kind: 'cut', alt: 'Back of the airCloud Go adapter' }, { img: p133, kind: 'plan', alt: 'Drawing: the adapter is 80 by 40 mm' }],
 };

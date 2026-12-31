@@ -1,5 +1,6 @@
 import { PhoneDemo } from '@/components/home/PhoneDemo';
 import { SetupSteps } from '@/components/product/SetupSteps';
+import { Clip } from '@/components/ui/Clip';
 import { Btn, Notes, Out, Ref } from '@/components/ui';
 import { site } from '@/data/site';
 import { meta } from '@/lib/seo';
@@ -19,6 +20,7 @@ export default function Page() {
   return (
     <>
       <section className="sec--night" data-hdr="dark" style={{ paddingTop: 'calc(var(--top) + 3rem)', paddingBottom: 'var(--sec)' }}><div className="wrap duo"><div><h1 className="d1">Your AC, minus the remote hunt.</h1><p className="lead">airCloud Go is Hitachi’s free app for iOS and Android. It controls any number of ACs, in any number of homes.</p><div className="btns"><Btn href="#setup">How to set it up</Btn><Btn href="/air-conditioners?has=wifi" variant="line">Models with Wi-Fi</Btn></div></div><div style={{ justifySelf: 'center', width: 'min(21rem, 100%)', justifyItems: 'stretch' }}><PhoneDemo /></div></div></section>
+      <section className="sec sec--white" aria-labelledby="see"><div className="wrap split"><h2 id="see" className="d2"><Words>See it switch on an AC</Words></h2><Clip name="aircloud-go" label="Animation: the airCloud Go app on a phone switches on an AC and sets it to 27 degrees" /></div></section>
       <section className="sec" aria-labelledby="what"><div className="wrap split"><h2 id="what" className="d2"><Words>What it’s good at</Words></h2><ul className="rows">{what.map(([t, b, n]) => <li key={t}><h3 className="d4">{t}</h3><p className="muted" style={{ marginTop: '.4rem' }}>{b}{n && <Ref n={n} />}</p></li>)}</ul></div></section>
       <section id="setup" className="sec sec--white" aria-labelledby="set"><div className="wrap split"><div><h2 id="set" className="d2"><Words>Pair it in seven steps</Words></h2><p className="lead" style={{ marginTop: '1.2rem' }}>For ACs with built-in Wi-Fi. If yours uses an adapter, follow the <Out href={site.hitachi.aircloud}>adapter instructions</Out> instead.</p></div><SetupSteps /></div></section>
       <Notes ids={['cost']} />
