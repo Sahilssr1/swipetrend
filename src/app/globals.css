@@ -24,7 +24,7 @@
   --r-lg: 14px;
   --gut: clamp(1.15rem, 3.2vw, 3.44rem);
   --max: 104rem;
-  --sec: clamp(5.5rem, 9.6vw, 9.89rem);
+  --sec: clamp(3.2rem, 9.6vw, 9.89rem);
   --head: 4.25rem;
   --top: 4.25rem;
   --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
